@@ -433,38 +433,32 @@ export const products: Product[] = [
     name: "Gemini Pro",
     slug: "gemini-pro",
     category: "ai-tools",
-    shortDescription: "Gemini Pro extended 18-month access.",
+    shortDescription: "Gemini Pro access with 6-month and 12-month options.",
     description:
-      "Get Gemini Pro access with an extended 18-month plan.",
-    aboutThisProduct: "Gemini premium access options with 6-month and 12-month plans, alongside the existing 18-month plan.",
+      "Choose a 6-month or 12-month Gemini Pro plan.",
+    aboutThisProduct: "Gemini premium access with 6-month and 12-month options.",
     whatsIncluded: ["6-month option: redemption link, no card required, 400 GB storage as described","12-month option: 400 GB storage, family sharing up to 5, and 250 Flow credits monthly","12-month activation requires a payment method and India-region activation"],
     howItWorks: ["For 6 months, open the redemption link, sign in and accept the offer","For 12 months, follow the supplied region and payment setup instructions"],
     logo: "/products/gemini-pro/logo.webp",
     coverImage: "/products/gemini-pro/cover.webp",
     plans: [
       {
-        id: "18-months",
-        name: "18 Months",
-        duration: "18 Months",
-        price: 650,
-      },
-      {
         id: "gemini-plus-6-months",
         name: "Gemini Plus - 6 Months",
         duration: "6 Months",
-        price: 700,
+        price: 800,
         details: ["Direct Google redemption link", "No payment card required", "400 GB storage as described in the offer"],
       },
       {
         id: "gemini-plus-12-months",
         name: "Gemini Plus - 12 Months",
         duration: "12 Months",
-        price: 900,
+        price: 700,
         details: ["400 GB storage", "Family sharing for up to 5", "250 Flow credits monthly", "Activation requires payment method and India-region setup"],
       }
     ],
     features: [
-      "18-month access",
+      "6-month and 12-month options",
       "Premium AI tools",
       "Digital delivery",
     ],
@@ -474,9 +468,9 @@ export const products: Product[] = [
     whatsappMessage:
       "Hello, I want to order Gemini Pro from SastaStore. Please confirm availability and plan details.",
     seo: {
-      title: "Gemini Pro 18 Months Pakistan | SastaStore",
+      title: "Gemini Pro 6 and 12 Months Pakistan | SastaStore",
       description:
-        "Buy Gemini Pro 18-month access at an affordable price from SastaStore.",
+        "Choose Gemini Pro 6-month or 12-month access from SastaStore.",
     },
   },
 
@@ -496,12 +490,12 @@ export const products: Product[] = [
       {
         id: "1-billion-tokens",
         name: "1 Billion Tokens",
-        price: 1100,
+        price: 550,
       },
       {
         id: "5-billion-tokens",
         name: "5 Billion Tokens",
-        price: 750,
+        price: 700,
         details: ["Ready-made account", "Email and password provided", "Mailbox access included", "No card required", "US or Canada IP required"],
       }
     ],
