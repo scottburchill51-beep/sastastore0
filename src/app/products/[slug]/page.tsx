@@ -63,6 +63,12 @@ function getDiscount(
 
 const getCurrentProducts = cache(
   async (): Promise<Product[]> => {
+    // Preview detail pages use the prepared branch catalogue too, so
+    // stale shared database rows cannot hide newly updated subscription plans.
+    if (process.env.VERCEL_ENV === "preview") {
+      return preparedProducts;
+    }
+
     const response = await backend(
       "/rest/v1/store_products?select=payload&order=created_at.desc",
       { method: "GET" },
