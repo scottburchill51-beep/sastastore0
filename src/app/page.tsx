@@ -116,7 +116,7 @@ export default function HomePage() {
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 sm:gap-7">
             <div className="flex items-start gap-3 border-r border-[#dce8df] pr-3 sm:pl-2">
               <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf4ec] text-[#267253] sm:flex"><BadgeCheck className="h-5 w-5" /></span>
-              <div><p className="text-xl font-black text-[#17372e] sm:text-2xl">48 Products</p><p className="mt-1 text-xs text-[#64748b]">36 currently in stock</p></div>
+              <div><p className="text-xl font-black text-[#17372e] sm:text-2xl">48 Products</p><p className="mt-1 text-xs text-[#64748b]">Total products currently in stock</p></div>
             </div>
             <div className="flex items-start gap-3 border-r border-[#dce8df] pr-3 sm:pl-2">
               <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf4ec] text-[#267253] sm:flex"><Zap className="h-5 w-5" /></span>
@@ -124,14 +124,14 @@ export default function HomePage() {
             </div>
             <div className="flex items-start gap-3 border-r border-[#dce8df] pr-3 sm:pl-2">
               <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf4ec] text-[#267253] sm:flex"><CheckCircle2 className="h-5 w-5" /></span>
-              <div><p className="text-xl font-black text-[#17372e] sm:text-2xl">Instant</p><p className="mt-1 text-xs text-[#64748b]">Delivered the moment you pay</p></div>
+              <div><p className="text-xl font-black text-[#17372e] sm:text-2xl">10–15 Minutes</p><p className="mt-1 text-xs text-[#64748b]">After payment</p></div>
             </div>
             <div className="flex items-start gap-3 sm:pl-2">
               <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf4ec] text-[#267253] sm:flex"><Headphones className="h-5 w-5" /></span>
               <div>
                 <p className="text-xl font-black text-[#17372e] sm:text-2xl">Live support</p>
                 <div className="mt-1 flex flex-wrap items-center gap-3 text-xs">
-                  <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-[#267253] hover:underline"><MessageCircle className="h-3.5 w-3.5" /> Chat</a>
+                  <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-[#267253] hover:underline"><MessageCircle className="h-3.5 w-3.5" /> WhatsApp</a>
                   <a href="https://t.me/Techboyy0" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-[#267253] hover:underline"><Send className="h-3.5 w-3.5" /> Telegram</a>
                 </div>
               </div>
