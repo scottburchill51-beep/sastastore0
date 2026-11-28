@@ -4,6 +4,7 @@ export const siteConfig = {
   description:
     "Digital tools, AI tools, apps and premium subscriptions at affordable prices in Pakistan.",
   url: "https://sastastore.store",
+  email: "scottburchill51@gmail.com",
 
   whatsapp: {
     number: "923136093501",
