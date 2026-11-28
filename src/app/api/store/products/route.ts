@@ -11,6 +11,20 @@ type ProductRow = {
 };
 
 export async function GET() {
+  // Preview must use the branch's prepared catalogue so stale shared
+  // database rows cannot hide newly added or updated plans. Production
+  // continues to use the database as its source of truth.
+  if (process.env.VERCEL_ENV === "preview") {
+    return NextResponse.json(
+      {
+        products: preparedProducts,
+        count: preparedProducts.length,
+        source: "prepared-preview",
+      },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   try {
     const response = await backend(
       "/rest/v1/store_products?select=payload&order=created_at.desc",
