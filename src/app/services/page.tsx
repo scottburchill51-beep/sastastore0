@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
@@ -283,6 +284,18 @@ export default function ServicesPage() {
               >
                 <div className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-emerald-100/70 blur-3xl" />
 
+                {service.title === "Video Editing" && (
+                  <div className="relative mb-5 overflow-hidden rounded-2xl border border-slate-100">
+                    <Image
+                      src="/images/video-editing-cover.jpg"
+                      alt="Video editor working on a professional video editing project"
+                      width={738}
+                      height={333}
+                      className="h-44 w-full object-cover"
+                    />
+                  </div>
+                )}
+
                 <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-700 to-emerald-600 text-base font-extrabold text-white shadow-md shadow-emerald-100">
                   {service.short}
                 </div>
@@ -315,6 +328,16 @@ export default function ServicesPage() {
                   ))}
                 </div>
 
+                {service.title === "Video Editing" && (
+                  <a
+                    href="#video-editing-work"
+                    className="relative mt-7 inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-3.5 text-sm font-extrabold text-emerald-800 transition hover:bg-emerald-100"
+                  >
+                    See Our Work
+                    <ArrowIcon />
+                  </a>
+                )}
+
                 <a
                   href={createWhatsAppUrl(
                     `Hello SastaStore, I am interested in your ${service.title} service. I would like to discuss my project requirements and request a quotation.`,
@@ -324,6 +347,33 @@ export default function ServicesPage() {
                   className="relative mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-emerald-800"
                 >
                   Get Details & Quote
+                  <ArrowIcon />
+                </a>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Video Editing Portfolio */}
+      <section id="video-editing-work" className="scroll-mt-24 border-y border-emerald-100 bg-white/70 py-16 sm:py-20">
+        <Container>
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">Video Editing Portfolio</p>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">See Our Work</h2>
+            <p className="mt-4 text-sm leading-7 text-slate-600">Explore selected video editing projects. Open each project to view the work.</p>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {[
+              { title: "Video Editing Project 01", url: "https://drive.google.com/file/d/1sT-Qp1Txlu569K5VFAjjAE9esCFXFVmH/view?usp=drivesdk" },
+              { title: "Video Editing Project 02", url: "https://drive.google.com/file/d/1xtLHjCXuXyzm9c5yrNwdsYCMJWWzKlsk/view?usp=drivesdk" },
+              { title: "Video Editing Project 03", url: "https://drive.google.com/file/d/1gdj4CeVz_FK9hXDwLdiSOcvD0bsYM29W/view?usp=drivesdk" },
+            ].map((project, index) => (
+              <article key={project.url} className="rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-sm font-extrabold text-emerald-800">0{index + 1}</div>
+                <h3 className="mt-5 text-lg font-extrabold">{project.title}</h3>
+                <a href={project.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-emerald-800">
+                  View Project
                   <ArrowIcon />
                 </a>
               </article>
