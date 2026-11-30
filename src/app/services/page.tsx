@@ -287,10 +287,11 @@ export default function ServicesPage() {
                 {service.title === "Video Editing" && (
                   <div className="relative mb-5 overflow-hidden rounded-2xl border border-slate-100">
                     <Image
-                      src="/images/video-editing-cover.jpg"
+                      src="/images/video-editing-cover.avif"
                       alt="Video editor working on a professional video editing project"
-                      width={738}
-                      height={333}
+                      width={900}
+                      height={506}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="h-44 w-full object-cover"
                     />
                   </div>
@@ -361,7 +362,13 @@ export default function ServicesPage() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">Video Editing Portfolio</p>
             <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">See Our Work</h2>
-            <p className="mt-4 text-sm leading-7 text-slate-600">Explore selected video editing projects. Open each project to view the work.</p>
+            <p className="mt-4 text-sm leading-7 text-slate-600">Explore the completed video editing projects shared with SastaStore.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a href="#video-editing-work" className="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-bold text-emerald-800">Video Editing</a>
+            <a href="#advertising-accounts-work" className="rounded-full border border-emerald-200 bg-white px-4 py-2 text-sm font-bold text-emerald-800 hover:bg-emerald-50">Advertising Accounts</a>
+            <a href="#graphic-design-work" className="rounded-full border border-emerald-200 bg-white px-4 py-2 text-sm font-bold text-emerald-800 hover:bg-emerald-50">Graphic Design</a>
+            <a href="#website-development-work" className="rounded-full border border-emerald-200 bg-white px-4 py-2 text-sm font-bold text-emerald-800 hover:bg-emerald-50">Website Development</a>
+          </div>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {[
@@ -378,6 +385,39 @@ export default function ServicesPage() {
                 </a>
               </article>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Advertising Accounts Portfolio */}
+      <section id="advertising-accounts-work" className="scroll-mt-24 border-b border-emerald-100 bg-white/70 py-14 sm:py-16">
+        <Container>
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">Advertising Accounts Portfolio</p>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Advertising Accounts Work</h2>
+            <p className="mt-4 text-sm leading-7 text-slate-600">No verified completed advertising-account examples are available for this showcase yet. Only completed work will be added here.</p>
+          </div>
+        </Container>
+      </section>
+
+      {/* Graphic Design Portfolio */}
+      <section id="graphic-design-work" className="scroll-mt-24 border-b border-emerald-100 bg-white/70 py-14 sm:py-16">
+        <Container>
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">Graphic Design Portfolio</p>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Graphic Design Work</h2>
+            <p className="mt-4 text-sm leading-7 text-slate-600">No verified completed graphic-design examples are available for this showcase yet. Only completed work will be added here.</p>
+          </div>
+        </Container>
+      </section>
+
+      {/* Website Development Portfolio */}
+      <section id="website-development-work" className="scroll-mt-24 border-b border-emerald-100 bg-white/70 py-14 sm:py-16">
+        <Container>
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-700">Website Development Portfolio</p>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Website Development Work</h2>
+            <p className="mt-4 text-sm leading-7 text-slate-600">No verified completed website-development examples are available for this showcase yet. Only completed work will be added here.</p>
           </div>
         </Container>
       </section>
