@@ -78,8 +78,6 @@ export default function CartClient({ email }: { email: string }) {
         throw new Error(data.error || "Unable to create your basket order.");
       }
       const created = { id: data.order.id as string, trackingId: data.order.trackingId as string };
-      setOrder(created);
-
       const form = new FormData();
       form.append("orderId", created.id);
       form.append("reference", reference.trim());
@@ -89,6 +87,7 @@ export default function CartClient({ email }: { email: string }) {
       });
       const paymentData = await paymentResponse.json();
       if (!paymentResponse.ok) throw new Error(paymentData.error || "Order created, but payment proof could not be submitted. Use the tracking ID and contact support.");
+      setOrder(created);
       clear();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Checkout failed. Please try again.");
