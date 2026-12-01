@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { useBasket } from "@/components/cart/BasketProvider";
 
@@ -13,7 +12,6 @@ function money(value: number) {
 
 export default function CartClient({ email }: { email: string }) {
   const { items, setQuantity, removeItem, clear } = useBasket();
-  const router = useRouter();
   const [coupon, setCoupon] = useState("");
   const [couponMessage, setCouponMessage] = useState("");
   const [couponApplied, setCouponApplied] = useState(false);
@@ -61,8 +59,13 @@ export default function CartClient({ email }: { email: string }) {
     }
     setBusy(true); setError("");
     try {
-      const id = requestId.current || crypto.randomUUID();
+      let id = requestId.current;
+      if (!id) {
+        try { id = window.sessionStorage.getItem("sastastore-basket-checkout-request"); } catch {}
+      }
+      if (!id) id = crypto.randomUUID();
       requestId.current = id;
+      try { window.sessionStorage.setItem("sastastore-basket-checkout-request", id); } catch {}
       const response = await fetch("/api/orders", {
         method: "POST", credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
@@ -88,6 +91,8 @@ export default function CartClient({ email }: { email: string }) {
       const paymentData = await paymentResponse.json();
       if (!paymentResponse.ok) throw new Error(paymentData.error || "Order created, but payment proof could not be submitted. Use the tracking ID and contact support.");
       setOrder(created);
+      try { window.sessionStorage.removeItem("sastastore-basket-checkout-request"); } catch {}
+      requestId.current = null;
       clear();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Checkout failed. Please try again.");
