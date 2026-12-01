@@ -14,46 +14,53 @@ export function RecentOrderToast() {
     let cancelled = false;
     let showTimer: ReturnType<typeof setTimeout> | undefined;
     let hideTimer: ReturnType<typeof setTimeout> | undefined;
-    let cycleTimer: ReturnType<typeof setInterval> | undefined;
+    let refreshTimer: ReturnType<typeof setInterval> | undefined;
 
     async function loadOrders() {
       try {
-        const response = await fetch("/api/store/recent-orders", { cache: "no-store" });
+        const response = await fetch("/api/store/recent-orders", {
+          cache: "no-store",
+          headers: { "Cache-Control": "no-cache" },
+        });
         if (!response.ok) return;
-        const data = await response.json();
-        if (!cancelled && Array.isArray(data.orders)) {
-          const safeOrders = data.orders.filter((item: unknown): item is RecentOrder =>
+        const data: unknown = await response.json();
+        if (!cancelled && data && typeof data === "object" && Array.isArray((data as {orders?: unknown}).orders)) {
+          const safeOrders = (data as {orders: unknown[]}).orders.filter((item: unknown): item is RecentOrder =>
             !!item && typeof item === "object" &&
             typeof (item as RecentOrder).productName === "string" &&
             typeof (item as RecentOrder).createdAt === "string"
           );
           setOrders(safeOrders);
+          return safeOrders.length;
         }
       } catch {
         // Activity is optional; never show fabricated fallback notifications.
       }
+      return 0;
     }
 
-    showTimer = setTimeout(() => {
-      void loadOrders().then(() => {
-        if (cancelled) return;
-        setVisible(true);
-        hideTimer = setTimeout(() => setVisible(false), 5000);
-        cycleTimer = setInterval(() => {
-          void loadOrders();
-          setActiveIndex((current) => current + 1);
-          setVisible(true);
-          if (hideTimer) clearTimeout(hideTimer);
-          hideTimer = setTimeout(() => setVisible(false), 5000);
-        }, 30000);
-      });
+    void loadOrders();
+    showTimer = setTimeout(async () => {
+      const count = await loadOrders();
+      if (cancelled || !count) return;
+      setVisible(true);
+      hideTimer = setTimeout(() => setVisible(false), 6000);
     }, 10000);
+
+    refreshTimer = setInterval(async () => {
+      const count = await loadOrders();
+      if (cancelled || !count) return;
+      setActiveIndex((current) => (current + 1) % count);
+      setVisible(true);
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => setVisible(false), 6000);
+    }, 30000);
 
     return () => {
       cancelled = true;
       if (showTimer) clearTimeout(showTimer);
       if (hideTimer) clearTimeout(hideTimer);
-      if (cycleTimer) clearInterval(cycleTimer);
+      if (refreshTimer) clearInterval(refreshTimer);
     };
   }, []);
 
