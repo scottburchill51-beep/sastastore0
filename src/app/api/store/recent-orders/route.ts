@@ -11,7 +11,7 @@ export async function GET() {
 
   try {
     const params = new URLSearchParams({
-      payment_status: "eq.paid",
+      payment_status: "eq.approved",
       select: "product_name,created_at",
       order: "created_at.desc",
       limit: "8",
