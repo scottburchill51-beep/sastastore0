@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { Header } from "@/components/layout/Header";
+import { BasketProvider } from "@/components/cart/BasketProvider";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { Preloader } from "@/components/layout/Preloader";
@@ -40,11 +41,13 @@ export function SiteChrome({
 
   return (
     <>
-      <Preloader />
-      <Header />
-      {children}
-      <Footer />
-      <FloatingWhatsApp />
+      <BasketProvider>
+        <Preloader />
+        <Header />
+        {children}
+        <Footer />
+        <FloatingWhatsApp />
+      </BasketProvider>
     </>
   );
 }

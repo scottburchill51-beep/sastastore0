@@ -6,6 +6,7 @@ import { ProductLogo } from "@/components/product/ProductLogo";
 import { FloatingToolsHero } from "@/components/product/FloatingToolsHero";
 import { SmartProductSearch } from "@/components/product/SmartProductSearch";
 import { ProductCatalog } from "@/components/product/ProductCatalog";
+import { RecentOrderToast } from "@/components/product/RecentOrderToast";
 import { Container } from "@/components/ui/Container";
 import { products } from "@/data/products";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
@@ -43,6 +44,7 @@ export default function HomePage() {
   const whatsappUrl = createWhatsAppUrl("Hello SastaStore, I want help choosing a digital product.");
   return (
     <main className="min-h-screen overflow-hidden bg-[#f6f8f6] text-[#17372e]">
+      <RecentOrderToast />
       <div className="border-b border-[#dce8df] bg-[#edf6f0] text-[#17372e]">
         <Container>
           <div className="overflow-hidden py-1">
@@ -108,6 +110,28 @@ export default function HomePage() {
               <FloatingToolsHero products={floatingProducts} />
             </div>
           </div>
+        </Container>
+      </section>
+
+      <section className="bg-[#102f28] py-7 text-white sm:py-9">
+        <Container>
+            <div className="grid gap-6 rounded-3xl border border-white/15 bg-gradient-to-r from-[#17483a] via-[#123b32] to-[#173c56] p-6 shadow-xl sm:p-10 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
+              <div>
+                <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.2em] text-white">🎄 Christmas Sale Live</span>
+                <h2 className="mt-4 text-3xl font-black sm:text-4xl">Heavy discounts &amp; festive giveaways</h2>
+                <p className="mt-3 max-w-xl text-sm leading-7 text-white/80">Build your basket with your favourite digital tools. Get 5% off when your basket reaches Rs.3,000 with coupon <strong>SASTASALE</strong>.</p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Link href="/products" className="rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-[#123b32] hover:bg-slate-100">Shop Christmas Sale</Link>
+                  <a href="https://t.me/Techboyy0" target="_blank" rel="noreferrer" className="rounded-xl border border-white/40 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">Join channel for updates</a>
+                </div>
+              </div>
+              <div className="rounded-2xl border border-white/15 bg-white/10 p-5">
+                <p className="text-xs font-black uppercase tracking-widest text-white/70">Christmas coupon</p>
+                <p className="mt-2 text-3xl font-black tracking-wider">SASTASALE</p>
+                <p className="mt-2 text-sm text-white/80">5% OFF · Minimum basket Rs.3,000</p>
+                <p className="mt-4 text-xs text-white/60">Discount is checked and calculated by the store server at checkout.</p>
+              </div>
+            </div>
         </Container>
       </section>
 

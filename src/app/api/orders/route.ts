@@ -374,6 +374,61 @@ export async function POST(request: NextRequest) {
       return fail("Invalid JSON request.");
     }
 
+    if (Array.isArray(body.items)) {
+      const { items, couponCode, customerName, whatsappNumber, paymentMethod, checkoutRequestId } = body;
+      if (items.length < 1 || items.length > 12) return fail("Basket must contain 1 to 12 items.");
+      if (typeof customerName !== "string" || customerName.trim().length < 2 || customerName.trim().length > 120) return fail("Enter your full name.");
+      if (typeof whatsappNumber !== "string" || !/^\\+?[\\d\\s()-]{8,30}$/.test(whatsappNumber.trim())) return fail("Enter a valid WhatsApp number.");
+      if (paymentMethod !== "sadapay" && paymentMethod !== "bank_transfer") return fail("Invalid payment method.");
+      if (typeof checkoutRequestId !== "string" || !uuidPattern.test(checkoutRequestId)) return fail("Invalid checkout request. Please reload checkout.");
+      if (couponCode !== undefined && typeof couponCode !== "string") return fail("Invalid coupon code.");
+      const cleanItems: Array<{ productSlug: string; planId: string; quantity: number }> = [];
+      for (const item of items) {
+        if (!item || typeof item !== "object" || Array.isArray(item)) return fail("Invalid basket item.");
+        const entry = item as Record<string, unknown>;
+        if (typeof entry.productSlug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.productSlug)) return fail("Invalid product in basket.");
+        if (typeof entry.planId !== "string" || !entry.planId.trim() || entry.planId.length > 100) return fail("Invalid plan in basket.");
+        if (!Number.isInteger(entry.quantity) || Number(entry.quantity) < 1 || Number(entry.quantity) > 10) return fail("Each basket quantity must be between 1 and 10.");
+        cleanItems.push({ productSlug: entry.productSlug, planId: entry.planId, quantity: Number(entry.quantity) });
+      }
+      const basketResponse = await backend("/rest/v1/rpc/place_store_basket_order_once", {
+        method: "POST",
+        cache: "no-store",
+        body: JSON.stringify({
+          p_items: cleanItems,
+          p_coupon_code: typeof couponCode === "string" ? couponCode.trim() : "",
+          p_customer_name: customerName.trim(),
+          p_whatsapp_number: whatsappNumber.trim(),
+          p_payment_method: paymentMethod,
+          p_checkout_request_id: checkoutRequestId,
+        }),
+      }, token);
+      if (!basketResponse.ok) {
+        const details = await basketResponse.text();
+        console.error("Basket order RPC failed:", basketResponse.status, details);
+        if (details.includes("Checkout request ID belongs to another basket")) return fail("This checkout request was already used for a different basket. Check My Account.", 409);
+        if (details.includes("SASTASALE requires a minimum basket")) return fail("SASTASALE requires a minimum basket subtotal of Rs.3,000.");
+        if (details.includes("Invalid coupon code")) return fail("Coupon code is not valid.");
+        return fail("Unable to validate the basket. Please refresh your basket and try again.", 400);
+      }
+      const basketResult = await basketResponse.json();
+      const basketRecord = Array.isArray(basketResult) ? basketResult[0] : basketResult;
+      if (!basketRecord?.order_id || !basketRecord?.tracking_id) return fail("Order confirmation unavailable. Check My Account before retrying.", 502);
+      await notifyNewOrder(basketRecord.order_id, user.id);
+      return NextResponse.json({
+        order: {
+          id: basketRecord.order_id,
+          trackingId: basketRecord.tracking_id,
+          subtotal: Number(basketRecord.subtotal_pkr),
+          discount: Number(basketRecord.discount_pkr),
+          amount: Number(basketRecord.amount_pkr),
+          couponCode: basketRecord.coupon_code,
+          orderStatus: "pending_payment",
+          paymentStatus: "pending",
+        },
+      }, { status: 201, headers: { "Cache-Control": "no-store" } });
+    }
+
     const {
       productSlug,
       planId,

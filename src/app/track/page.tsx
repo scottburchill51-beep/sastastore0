@@ -22,6 +22,9 @@ type OrderRecord = {
   created_at: string;
   subscription_activated_at: string | null;
   subscription_expires_at: string | null;
+  subtotal_pkr?: number;
+  discount_pkr?: number;
+  coupon_code?: string | null;
 };
 
 function formatDate(value: string | null | undefined) {
@@ -138,6 +141,7 @@ export default async function TrackingPage({
   const { user, token } = await getSession();
 
   let order: OrderRecord | null = null;
+  let orderItems: Array<{ product_name: string; plan_name: string; quantity: number; unit_price_pkr: number; line_total_pkr: number }> = [];
   let error = "";
 
   if (
@@ -152,7 +156,7 @@ export default async function TrackingPage({
       tracking_id: `eq.${tracking}`,
       user_id: `eq.${user.id}`,
       select:
-        "id,tracking_id,product_name,plan_name,amount_pkr,payment_method,payment_status,order_status,created_at,subscription_activated_at,subscription_expires_at",
+        "id,tracking_id,product_name,plan_name,amount_pkr,subtotal_pkr,discount_pkr,coupon_code,payment_method,payment_status,order_status,created_at,subscription_activated_at,subscription_expires_at",
       limit: "1",
     });
 
@@ -174,6 +178,16 @@ export default async function TrackingPage({
 
         if (Array.isArray(result) && result.length > 0) {
           order = result[0] as OrderRecord;
+          const itemQuery = new URLSearchParams({
+            order_id: `eq.${order.id}`,
+            select: "product_name,plan_name,quantity,unit_price_pkr,line_total_pkr",
+            order: "created_at.asc",
+          });
+          const itemResponse = await backend(`/rest/v1/store_order_items?${itemQuery.toString()}`, { method: "GET", cache: "no-store" }, token);
+          if (itemResponse.ok) {
+            const itemResult: unknown = await itemResponse.json();
+            if (Array.isArray(itemResult)) orderItems = itemResult as typeof orderItems;
+          }
         } else {
           error =
             "No order found with this Tracking ID in your account.";
