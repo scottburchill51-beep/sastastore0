@@ -111,6 +111,44 @@ export default function HomePage() {
         </Container>
       </section>
 
+      <section className="bg-[#102f28] py-10 text-white sm:py-14">
+        <Container>
+          <div className="grid gap-6 rounded-3xl border border-white/15 bg-gradient-to-r from-[#17483a] via-[#123b32] to-[#173c56] p-6 shadow-xl sm:p-10 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
+            <div>
+              <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.2em] text-white">🎄 Christmas Sale Live</span>
+              <h2 className="mt-4 text-3xl font-black sm:text-4xl">Heavy discounts &amp; festive giveaways</h2>
+              <p className="mt-3 max-w-xl text-sm leading-7 text-white/80">Build your basket with your favourite digital tools. Get 5% off when your basket reaches Rs.3,000 with coupon <strong>SASTASALE</strong>.</p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link href="/products" className="rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-[#123b32] hover:bg-slate-100">Shop Christmas Sale</Link>
+                <a href="https://t.me/Techboyy0" target="_blank" rel="noreferrer" className="rounded-xl border border-white/40 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">Join channel for updates</a>
+              </div>
+            </div>
+            <div className="rounded-2xl border border-white/15 bg-white/10 p-5">
+              <p className="text-xs font-black uppercase tracking-widest text-white/70">Christmas coupon</p>
+              <p className="mt-2 text-3xl font-black tracking-wider">SASTASALE</p>
+              <p className="mt-2 text-sm text-white/80">5% OFF · Minimum basket Rs.3,000</p>
+              <p className="mt-4 text-xs text-white/60">Discount is checked and calculated by the store server at checkout.</p>
+            </div>
+          </div>
+          <div className="mt-8 rounded-2xl border border-white/10 bg-white p-5 text-[#17372e] sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div><h3 className="text-lg font-black">Recent Shopping Activity</h3><p className="mt-1 text-xs text-slate-500">Illustrative sample activity — not verified customer orders.</p></div>
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold text-slate-600">DEMO PREVIEW</span>
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              {[
+                ["CapCut Pro","Recently added"],
+                ["Canva Pro","Sample activity"],
+                ["ChatGPT Plus","Sample activity"],
+                ["Gemini Pro","Sample activity"],
+                ["Notion Plus","Sample activity"],
+                ["ElevenLabs","Sample activity"],
+              ].map(([product, label]) => <div key={product} className="rounded-xl border border-slate-200 bg-slate-50 p-3"><p className="text-sm font-extrabold">{product}</p><p className="mt-1 text-[10px] text-slate-500">{label}</p></div>)}
+            </div>
+          </div>
+        </Container>
+      </section>
+
       <section className="relative z-10 -mt-1 border-b border-[#dce8df] bg-white py-5 shadow-[0_8px_24px_rgba(18,59,50,.05)]">
         <Container>
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 sm:gap-7">
