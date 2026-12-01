@@ -72,9 +72,9 @@ export function RecentOrderToast() {
       <div className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-[#dce8df] bg-white p-4 shadow-[0_16px_50px_rgba(18,59,50,.18)]">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf6f0] text-[#267253]"><ShoppingBag className="h-5 w-5" /></span>
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#267253]">Recent verified order</p>
+          <p className="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#267253]">Verified customer purchase</p>
           <p className="mt-1 truncate text-sm font-extrabold text-[#17372e]">{order.productName}</p>
-          <p className="mt-1 text-xs text-slate-500">A customer recently completed this purchase.</p>
+          <p className="mt-1 text-xs text-slate-500">A verified customer purchased {order.productName}.</p>
         </div>
         <button type="button" onClick={() => setVisible(false)} aria-label="Dismiss recent order notification" className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><X className="h-4 w-4" /></button>
       </div>
