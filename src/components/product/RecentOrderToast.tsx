@@ -61,7 +61,7 @@ export function RecentOrderToast() {
   const order = orders[activeIndex % orders.length];
 
   return (
-    <div className="pointer-events-none fixed bottom-4 left-4 z-[70] w-[min( calc(100vw-2rem),360px)] sm:bottom-6 sm:left-6" aria-live="polite">
+    <div className="pointer-events-none fixed bottom-4 left-4 z-[70] w-[calc(100vw-2rem)] max-w-[360px] sm:bottom-6 sm:left-6" aria-live="polite">
       <div className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-[#dce8df] bg-white p-4 shadow-[0_16px_50px_rgba(18,59,50,.18)]">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf6f0] text-[#267253]"><ShoppingBag className="h-5 w-5" /></span>
         <div className="min-w-0 flex-1">
