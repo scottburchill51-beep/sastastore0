@@ -15,6 +15,7 @@ export default function CartClient({ email }: { email: string }) {
   const [coupon, setCoupon] = useState("");
   const [couponMessage, setCouponMessage] = useState("");
   const [couponApplied, setCouponApplied] = useState(false);
+  const [couponCopied, setCouponCopied] = useState(false);
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [method, setMethod] = useState<"sadapay" | "bank_transfer">("sadapay");
@@ -29,6 +30,16 @@ export default function CartClient({ email }: { email: string }) {
   const eligible = couponApplied && coupon.trim().toUpperCase() === "SASTASALE" && subtotal >= 3000;
   const discount = eligible ? Math.round(subtotal * 0.05 * 100) / 100 : 0;
   const total = subtotal - discount;
+
+  async function copyCoupon() {
+    try {
+      await navigator.clipboard.writeText("SASTASALE");
+      setCouponCopied(true);
+      window.setTimeout(() => setCouponCopied(false), 2000);
+    } catch {
+      setCouponMessage("Please select and copy SASTASALE manually.");
+    }
+  }
 
   function applyCoupon() {
     if (coupon.trim().toUpperCase() !== "SASTASALE") {
@@ -168,7 +179,8 @@ export default function CartClient({ email }: { email: string }) {
       <div className="mt-3 border-t pt-4 text-lg font-black flex justify-between"><span>Total</span><span>Rs. {money(total)}</span></div>
       <div className="mt-6 rounded-2xl bg-blue-50 p-4">
         <p className="font-black">Christmas offer</p>
-        <p className="mt-1 text-xs text-slate-600">SASTASALE · 5% off when the server-verified basket subtotal is at least Rs.3,000.</p>
+        <div className="mt-1 flex flex-wrap items-center gap-2"><span className="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-sm font-extrabold tracking-wide text-blue-800">SASTASALE</span><button type="button" onClick={copyCoupon} className="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100">{couponCopied ? "Copied!" : "Copy code"}</button></div>
+        <p className="mt-2 text-xs text-slate-600">5% off when the server-verified basket subtotal is at least Rs.3,000.</p>
         <div className="mt-3 flex gap-2">
           <input aria-label="Coupon code" value={coupon} onChange={e => { setCoupon(e.target.value.toUpperCase()); setCouponApplied(false); setCouponMessage(""); }} placeholder="SASTASALE" className="min-w-0 flex-1 rounded-lg border bg-white px-3 py-2 text-sm" />
           <button type="button" onClick={applyCoupon} className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-bold text-white">Apply</button>
