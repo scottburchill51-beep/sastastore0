@@ -22,6 +22,9 @@ type OrderRecord = {
   created_at: string;
   subscription_activated_at: string | null;
   subscription_expires_at: string | null;
+  subtotal_pkr?: number;
+  discount_pkr?: number;
+  coupon_code?: string | null;
 };
 
 function formatDate(value: string | null | undefined) {
@@ -138,6 +141,7 @@ export default async function TrackingPage({
   const { user, token } = await getSession();
 
   let order: OrderRecord | null = null;
+  let orderItems: Array<{ product_name: string; plan_name: string; quantity: number; unit_price_pkr: number; line_total_pkr: number }> = [];
   let error = "";
 
   if (
