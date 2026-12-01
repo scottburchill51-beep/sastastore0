@@ -400,7 +400,7 @@ export function ProductCatalog() {
             {filteredProducts.map((product) => (
               <div
                 key={product.slug}
-                className="min-w-0"
+                className="h-full min-w-0"
               >
                 <ProductCard product={product} />
               </div>
