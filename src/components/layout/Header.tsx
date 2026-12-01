@@ -11,6 +11,7 @@ import {
 
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
+import { useBasket } from "@/components/cart/BasketProvider";
 
 const announcements = [
   "Premium Digital Tools at Sasta Prices",
@@ -55,6 +56,7 @@ if (!navigation.some((item) => item.href === "/track")) {
 
 export function Header() {
   const pathname = usePathname();
+  const { count } = useBasket();
 
   const [menuOpen, setMenuOpen] =
     useState(false);
@@ -363,6 +365,10 @@ export function Header() {
                 })}
               </nav>
 
+              <Link href="/cart" aria-label={`Shopping basket with ${count} items`} className="relative inline-flex shrink-0 items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2.5 text-sm font-extrabold text-blue-700 hover:bg-blue-100">
+                <span aria-hidden="true">🛒</span> Basket
+                <span className="rounded-full bg-blue-600 px-2 py-0.5 text-xs text-white">{count}</span>
+              </Link>
               <Link href="/track" aria-current={isActive("/track") ? "page" : undefined} className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-[#267253] bg-[#267253] px-3 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#1f5e43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#267253]">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /></svg>
                 Track Order
@@ -477,6 +483,7 @@ export function Header() {
                 })}
               </nav>
 
+              <Link href="/cart" onClick={() => setMenuOpen(false)} className="mb-3 flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 py-3 text-sm font-bold text-blue-700">🛒 Basket ({count})</Link>
               <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
                 {session === null ? (
                   <p className="py-3 text-center text-sm text-slate-400">
