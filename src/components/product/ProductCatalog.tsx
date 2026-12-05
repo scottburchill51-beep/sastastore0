@@ -397,12 +397,12 @@ export function ProductCatalog() {
         !error &&
         filteredProducts.length > 0 && (
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredProducts.map((product) => (
+            {filteredProducts.map((product, index) => (
               <div
                 key={product.slug}
                 className="h-full min-w-0"
               >
-                <ProductCard product={product} />
+                <ProductCard product={product} priority={index < 8} />
               </div>
             ))}
           </div>
