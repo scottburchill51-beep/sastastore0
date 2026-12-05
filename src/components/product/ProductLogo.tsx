@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 type ProductLogoProps = {
   name: string;
   logo: string;
@@ -7,9 +9,7 @@ type ProductLogoProps = {
   priority?: boolean;
 };
 
-// The catalog stores .webp paths, but the repository's verified assets
-// are PNG files. Resolve the correct file immediately instead of making
-// the browser request a missing .webp file first.
+// A few legacy product records use a capitalized asset filename.
 const exactLogoPaths: Record<string, string> = {
   "/products/muse-ai/logo.webp": "/products/muse-ai/Logo.png",
   "/products/outlook-hotmail-pva/logo.webp": "/products/outlook-hotmail-pva/Logo.png",
@@ -35,13 +35,23 @@ function initials(name: string) {
 export function ProductLogo({ name, logo, size = "small", priority = false }: ProductLogoProps) {
   const dimensions = size === "large" ? 64 : 48;
   const src = resolveLogoPath(logo);
+  const [tryOriginal, setTryOriginal] = useState(false);
+  const [failed, setFailed] = useState(!src);
+
+  useEffect(() => {
+    setTryOriginal(false);
+    setFailed(!src);
+  }, [src]);
+
+  const imageSrc = tryOriginal ? logo : src;
 
   return (
     <div className={`flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#dce8df] bg-white ${size === "large" ? "h-16 w-16" : "h-12 w-12"}`}>
-      {src ? (
+      {!failed && imageSrc ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={src}
+          key={imageSrc}
+          src={imageSrc}
           alt={`${name} logo`}
           width={dimensions}
           height={dimensions}
@@ -49,19 +59,24 @@ export function ProductLogo({ name, logo, size = "small", priority = false }: Pr
           fetchPriority={priority ? "high" : "auto"}
           decoding="async"
           className={`h-full w-full object-contain ${size === "large" ? "p-2" : "p-1.5"}`}
-          onError={(event) => {
-            event.currentTarget.style.display = "none";
-            const fallback = event.currentTarget.nextElementSibling as HTMLElement | null;
-            if (fallback) fallback.style.display = "flex";
+          onError={() => {
+            // If the optimized local PNG is missing, also try the original
+            // database URL once. Never leave an empty logo tile.
+            if (!tryOriginal && logo && logo !== src) {
+              setTryOriginal(true);
+            } else {
+              setFailed(true);
+            }
           }}
         />
-      ) : null}
-      <span
-        aria-label={`${name} logo`}
-        className="hidden h-full w-full items-center justify-center bg-gradient-to-br from-[#e8f5ed] to-[#c8ead5] font-extrabold text-[#176344]"
-      >
-        {initials(name)}
-      </span>
+      ) : (
+        <span
+          aria-label={`${name} logo`}
+          className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#e8f5ed] to-[#c8ead5] font-extrabold text-[#176344]"
+        >
+          {initials(name)}
+        </span>
+      )}
     </div>
   );
 }
