@@ -16,17 +16,34 @@ const exactLogoPaths: Record<string, string> = {
   "/products/telegram-pva/logo.webp": "/products/telegram-pva/Logo.png",
 };
 
+const supabaseStorageBase = process.env.NEXT_PUBLIC_SUPABASE_URL
+  ? `${process.env.NEXT_PUBLIC_SUPABASE_URL.replace(/\\/+$/, "")}/storage/v1/object/public/product-images/`
+  : "";
+
 function resolveLogoPath(path: string) {
   const value = (path || "").trim();
+  if (!value) return "";
+  if (/^https?:\\/\\//i.test(value)) return value;
   if (exactLogoPaths[value]) return exactLogoPaths[value];
-  if (value.startsWith("/") && /\.webp(?=$|[?#])/i.test(value)) {
-    return value.replace(/\.webp(?=$|[?#])/i, ".png");
+  if (value.startsWith("/") && /\\.webp(?=$|[?#])/i.test(value)) {
+    return value.replace(/\\.webp(?=$|[?#])/i, ".png");
   }
+
+  // Some older product payloads store only the UUID filename even though
+  // the image itself lives in Supabase Storage's public product-images bucket.
+  if (
+    supabaseStorageBase &&
+    !value.startsWith("/") &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.png$/i.test(value)
+  ) {
+    return `${supabaseStorageBase}${encodeURIComponent(value)}`;
+  }
+
   return value;
 }
 
 function initials(name: string) {
-  const words = name.trim().split(/\s+/).filter(Boolean);
+  const words = name.trim().split(/\\s+/).filter(Boolean);
   return (words.length > 1
     ? words.slice(0, 2).map((word) => word[0]).join("")
     : (words[0] || "S").slice(0, 2)).toUpperCase();
@@ -60,9 +77,10 @@ export function ProductLogo({ name, logo, size = "small", priority = false }: Pr
           decoding="async"
           className={`h-full w-full object-contain ${size === "large" ? "p-2" : "p-1.5"}`}
           onError={() => {
-            // If the optimized local PNG is missing, also try the original
-            // database URL once. Never leave an empty logo tile.
-            if (!tryOriginal && logo && logo !== src) {
+            // Retry the original only for normalized local asset paths.
+            // A failed Supabase URL should fall through instead of requesting
+            // the same UUID filename as a broken relative URL.
+            if (!tryOriginal && logo && logo !== src && logo.startsWith("/")) {
               setTryOriginal(true);
             } else {
               setFailed(true);
