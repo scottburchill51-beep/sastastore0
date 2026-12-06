@@ -594,7 +594,7 @@ export default async function ProductPage({
                             </div>
                           )}
 
-                          {isOutOfStock ? (
+                          {planUnavailable ? (
                             <div className="mt-6 flex min-h-12 items-center justify-center rounded-xl bg-slate-200 px-5 py-3 text-sm font-bold text-slate-600">
                               Currently Unavailable
                             </div>
@@ -610,7 +610,7 @@ export default async function ProductPage({
                             </Link>
                           )}
 
-                          {!isOutOfStock && (
+                          {!planUnavailable && (
                             <p className="mt-3 text-center text-xs text-slate-500">
                               {user
                                 ? "Continue to checkout"
