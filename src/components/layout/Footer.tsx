@@ -66,7 +66,7 @@ export function Footer() {
         <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1fr] lg:gap-12 lg:py-16">
           <div>
             <Link href="/" className="inline-flex items-center gap-3" aria-label="SastaStore homepage">
-              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#a6f1cb]/55 bg-[linear-gradient(145deg,#246a55,#0a2d26)] text-[32px] font-black italic leading-none text-[#d6ffe7] shadow-[0_0_18px_rgba(83,214,155,0.18),inset_0_0_14px_rgba(160,241,197,0.1)]">S</span>
+              <img src="/images/Futuristic%20Gradient%20S%20Logo.png" alt="SastaStore" width="48" height="48" loading="eager" decoding="async" className="h-12 w-12 shrink-0 rounded-xl object-contain" />
               <span className="text-2xl font-black tracking-tight text-[#24352b]">Sasta<span className="text-[#267253]">Store</span></span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-7 text-[#405747]">Premium digital tools at Sasta prices. Explore software, AI tools and subscriptions for your everyday work.</p>
