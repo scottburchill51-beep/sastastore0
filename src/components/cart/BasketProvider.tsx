@@ -56,8 +56,8 @@ export function BasketProvider({ children }: { children: ReactNode }) {
   const addItem = useCallback((product: Product, planId?: string) => {
     if (product.availability === "out-of-stock") return;
     const plan = planId
-      ? product.plans.find((entry) => entry.id === planId)
-      : [...product.plans].filter((entry) => Number(entry.price) > 0)
+      ? product.plans.find((entry) => entry.id === planId && entry.available !== false)
+      : [...product.plans].filter((entry) => entry.available !== false && Number(entry.price) > 0)
           .sort((a, b) => Number(a.price) - Number(b.price))[0];
     if (!plan || !Number.isFinite(Number(plan.price)) || Number(plan.price) <= 0) return;
     setItems((current) => {

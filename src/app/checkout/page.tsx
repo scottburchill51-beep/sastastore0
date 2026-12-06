@@ -33,6 +33,7 @@ type ProductData = {
     id?: string | number;
     name?: string;
     price?: string | number;
+    available?: boolean;
   }>;
 };
 
@@ -156,7 +157,7 @@ export default async function CheckoutPage({
     (item) => String(item.id) === planId,
   );
 
-  if (!plan) {
+  if (!plan || plan.available === false) {
     return (
       <Unavailable message="The selected subscription plan is unavailable. Please return to the product page and choose another plan." />
     );

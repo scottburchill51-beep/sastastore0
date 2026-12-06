@@ -8,6 +8,7 @@ export type ProductPlan = {
   originalPrice?: number;
   warranty?: string;
   details?: string[];
+  available?: boolean;
 };
 
 export type Product = {

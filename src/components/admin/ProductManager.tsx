@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import type { ChangeEvent } from "react";
-import type { Product } from "@/types/product";
+import type { Product, ProductPlan } from "@/types/product";
 
 const blank: Product = {
   name: "",
@@ -40,7 +40,7 @@ async function uploadProductImage(file: File): Promise<string> {
 export function ProductManager() {
   const [list, setList] = useState<Product[]>([]);
   const [form, setForm] = useState<Product>({ ...blank });
-  const [plans, setPlans] = useState("[]");
+  const [plans, setPlans] = useState<ProductPlan[]>([]);
   const [features, setFeatures] = useState("");
   const [aboutThisProduct, setAboutThisProduct] = useState("");
   const [whatsIncluded, setWhatsIncluded] = useState("");
@@ -81,7 +81,7 @@ export function ProductManager() {
       ...product,
       seo: { ...product.seo },
     });
-    setPlans(JSON.stringify(product.plans, null, 2));
+    setPlans(product.plans.map((plan) => ({ ...plan, available: plan.available !== false })));
     setFeatures(product.features.join("\n"));
     setAboutThisProduct(product.aboutThisProduct || "");
     setWhatsIncluded((product.whatsIncluded || []).join("\n"));
@@ -146,22 +146,19 @@ export function ProductManager() {
 
     setMessage("");
 
-    let parsed: Product["plans"];
-
-    try {
-      parsed = JSON.parse(plans);
-
-      if (!Array.isArray(parsed)) {
-        throw new Error();
-      }
-    } catch {
-      setMessage("Plans must be a JSON array.");
+    if (plans.some((plan) =>
+      !plan.id.trim() ||
+      !plan.name.trim() ||
+      !Number.isFinite(Number(plan.price)) ||
+      Number(plan.price) < 0
+    )) {
+      setMessage("Every plan needs an ID, a name and a valid non-negative price.");
       return;
     }
 
     const payload: Product = {
       ...form,
-      plans: parsed,
+      plans,
       features: features
         .split("\n")
         .map((value) => value.trim())
@@ -453,15 +450,88 @@ export function ProductManager() {
           )}
         </div>
 
-        <label className="my-4 block text-sm font-medium text-slate-700">
-          Plans (JSON array with id, name, duration, price)
-          <textarea
-            rows={7}
-            value={plans}
-            onChange={(event) => setPlans(event.target.value)}
-            className="mt-2 block w-full rounded-xl border border-slate-200 bg-white p-3 font-mono text-sm"
-          />
-        </label>
+        <section className="my-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="font-bold text-slate-900">Plans & Pricing</h3>
+              <p className="mt-1 text-xs text-slate-500">Edit each plan separately. Mark a plan unavailable without deleting it.</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPlans((current) => [...current, {
+                id: `plan-${crypto.randomUUID().slice(0, 8)}`,
+                name: "New Plan",
+                duration: "",
+                price: 0,
+                warranty: "",
+                details: [],
+                available: true,
+              }])}
+              className="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-700"
+            >
+              + Add Plan
+            </button>
+          </div>
+
+          {plans.length === 0 && (
+            <p className="rounded-xl border border-dashed border-slate-300 p-5 text-sm text-slate-500">
+              No plans added yet.
+            </p>
+          )}
+
+          {plans.map((plan, index) => (
+            <article key={plan.id || index} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <p className="font-bold text-slate-900">Plan {index + 1}</p>
+                <div className="flex items-center gap-3">
+                  <label className="flex items-center gap-2 text-sm font-semibold">
+                    <input
+                      type="checkbox"
+                      checked={plan.available !== false}
+                      onChange={(event) => setPlans((current) => current.map((item, i) => i === index ? { ...item, available: event.target.checked } : item))}
+                    />
+                    Available
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setPlans((current) => current.filter((_, i) => i !== index))}
+                    className="text-sm font-semibold text-rose-600 hover:underline"
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="text-sm font-medium text-slate-700">
+                  Plan name
+                  <input value={plan.name} onChange={(event) => setPlans((current) => current.map((item, i) => i === index ? { ...item, name: event.target.value } : item))} className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5" />
+                </label>
+                <label className="text-sm font-medium text-slate-700">
+                  Plan ID
+                  <input value={plan.id} onChange={(event) => setPlans((current) => current.map((item, i) => i === index ? { ...item, id: event.target.value } : item))} className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5" />
+                </label>
+                <label className="text-sm font-medium text-slate-700">
+                  Duration
+                  <input value={plan.duration || ""} onChange={(event) => setPlans((current) => current.map((item, i) => i === index ? { ...item, duration: event.target.value } : item))} className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5" placeholder="e.g. 1 Month" />
+                </label>
+                <label className="text-sm font-medium text-slate-700">
+                  Price (PKR)
+                  <input type="number" min="0" value={plan.price} onChange={(event) => setPlans((current) => current.map((item, i) => i === index ? { ...item, price: Number(event.target.value) } : item))} className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5" />
+                </label>
+                <label className="text-sm font-medium text-slate-700 sm:col-span-2">
+                  Warranty
+                  <input value={plan.warranty || ""} onChange={(event) => setPlans((current) => current.map((item, i) => i === index ? { ...item, warranty: event.target.value } : item))} className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5" placeholder="e.g. 20 days or FW" />
+                </label>
+                <label className="text-sm font-medium text-slate-700 sm:col-span-2">
+                  Plan details (one per line)
+                  <textarea rows={3} value={(plan.details || []).join("\n")} onChange={(event) => setPlans((current) => current.map((item, i) => i === index ? { ...item, details: event.target.value.split("\n").map((line) => line.trim()).filter(Boolean) } : item))} className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5" />
+                </label>
+              </div>
+              {plan.available === false && <p className="mt-3 text-xs font-semibold text-rose-700">This plan will remain visible on the product page but customers cannot select or purchase it.</p>}
+            </article>
+          ))}
+        </section>
 
         <label className="my-4 block text-sm font-medium text-slate-700">
           Features (one per line)

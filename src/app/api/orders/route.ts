@@ -150,6 +150,42 @@ function formatAmount(amount: number) {
   }).format(amount);
 }
 
+type PlanSelection = { productSlug: string; planId: string };
+type StoredProductRow = {
+  slug: string;
+  payload: {
+    availability?: string;
+    plans?: Array<{ id?: string | number; available?: boolean }>;
+  };
+};
+
+async function verifyPlansAvailable(
+  token: string,
+  selections: PlanSelection[],
+): Promise<boolean> {
+  const slugs = [...new Set(selections.map((item) => item.productSlug))];
+  if (slugs.length === 0) return false;
+
+  const query = new URLSearchParams({
+    slug: `in.(${slugs.join(",")})`,
+    select: "slug,payload",
+  });
+  const response = await backend(
+    `/rest/v1/store_products?${query.toString()}`,
+    { method: "GET", cache: "no-store" },
+    token,
+  );
+  if (!response.ok) throw new Error("Unable to verify current plan availability.");
+
+  const rows = (await response.json()) as StoredProductRow[];
+  return selections.every((selection) => {
+    const product = rows.find((row) => row.slug === selection.productSlug)?.payload;
+    if (!product || product.availability === "out-of-stock" || !Array.isArray(product.plans)) return false;
+    const plan = product.plans.find((item) => String(item.id) === selection.planId);
+    return Boolean(plan && plan.available !== false);
+  });
+}
+
 async function sendTelegram(order: OrderRecord) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -391,6 +427,8 @@ export async function POST(request: NextRequest) {
         if (!Number.isInteger(entry.quantity) || Number(entry.quantity) < 1 || Number(entry.quantity) > 10) return fail("Each basket quantity must be between 1 and 10.");
         cleanItems.push({ productSlug: entry.productSlug, planId: entry.planId, quantity: Number(entry.quantity) });
       }
+      const basketPlansAvailable = await verifyPlansAvailable(token, cleanItems.map((item) => ({ productSlug: item.productSlug, planId: item.planId })));
+      if (!basketPlansAvailable) return fail("One or more selected plans are no longer available. Remove them from your basket and try again.", 409);
       const basketResponse = await backend("/rest/v1/rpc/place_store_basket_order_once", {
         method: "POST",
         cache: "no-store",
@@ -487,6 +525,8 @@ export async function POST(request: NextRequest) {
         "Invalid checkout request. Please reload checkout.",
       );
     }
+
+    if (!(await verifyPlansAvailable(token, [{ productSlug, planId }]))) return fail("This plan is no longer available. Please return to the product page and choose another plan.", 409);
 
     // The browser never determines the product price.
     // Supabase validates the product and selected plan.

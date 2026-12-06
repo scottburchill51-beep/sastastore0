@@ -233,7 +233,9 @@ export default async function ProductPage({
       priceCurrency: "PKR",
       price: plan.price,
       availability:
-        availabilityMap[product.availability],
+        plan.available === false || product.availability === "out-of-stock"
+          ? "https://schema.org/OutOfStock"
+          : availabilityMap[product.availability],
       seller: {
         "@type": "Organization",
         name: siteConfig.name,
@@ -503,6 +505,8 @@ export default async function ProductPage({
                         Number(plan.price),
                         plan.originalPrice,
                       );
+                      const planUnavailable =
+                        plan.available === false || isOutOfStock;
 
                       const checkoutPath =
                         `/checkout?product=${encodeURIComponent(
@@ -590,7 +594,7 @@ export default async function ProductPage({
                             </div>
                           )}
 
-                          {isOutOfStock ? (
+                          {planUnavailable ? (
                             <div className="mt-6 flex min-h-12 items-center justify-center rounded-xl bg-slate-200 px-5 py-3 text-sm font-bold text-slate-600">
                               Currently Unavailable
                             </div>
@@ -606,7 +610,7 @@ export default async function ProductPage({
                             </Link>
                           )}
 
-                          {!isOutOfStock && (
+                          {!planUnavailable && (
                             <p className="mt-3 text-center text-xs text-slate-500">
                               {user
                                 ? "Continue to checkout"
