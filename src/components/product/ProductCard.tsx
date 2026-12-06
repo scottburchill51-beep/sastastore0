@@ -68,7 +68,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
         >
           {validPlans.map((plan) => <option key={plan.id} value={plan.id}>{plan.name} · Rs. {formatPrice(plan.numericPrice)}</option>)}
         </select>
-      </label>}
+      </label> : <div aria-hidden="true" className="h-[40px] sm:h-[42px]" />}
       <button type="button" onClick={quickAdd} disabled={!selectedPlan || product.availability === "out-of-stock"} className="flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-blue-600 px-2 text-[11px] font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-[42px] sm:text-sm">
         {added ? "Added to Basket ✓" : "Add to Basket"}
       </button>
