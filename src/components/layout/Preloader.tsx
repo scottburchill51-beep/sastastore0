@@ -83,7 +83,7 @@ export function Preloader() {
           <div className="ss-orbit ss-orbit-three" />
 
           <div className="ss-logo-core">
-            <span className="ss-logo-letter" aria-hidden="true">S</span>
+            <img src="/images/sastastore-mark.svg" alt="SastaStore logo" className="ss-logo-image" width="94" height="94" />
           </div>
 
           <span className="ss-floating-particle particle-one" />
