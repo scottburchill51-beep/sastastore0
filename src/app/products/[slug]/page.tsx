@@ -233,7 +233,9 @@ export default async function ProductPage({
       priceCurrency: "PKR",
       price: plan.price,
       availability:
-        availabilityMap[product.availability],
+        plan.available === false || product.availability === "out-of-stock"
+          ? "https://schema.org/OutOfStock"
+          : availabilityMap[product.availability],
       seller: {
         "@type": "Organization",
         name: siteConfig.name,
@@ -503,6 +505,8 @@ export default async function ProductPage({
                         Number(plan.price),
                         plan.originalPrice,
                       );
+                      const planUnavailable =
+                        plan.available === false || isOutOfStock;
 
                       const checkoutPath =
                         `/checkout?product=${encodeURIComponent(
