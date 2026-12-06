@@ -173,7 +173,7 @@ export default function HomePage() {
               <div className="grid items-center gap-7 p-6 sm:p-9 lg:grid-cols-[.85fr_1.15fr] lg:p-11">
                 <div className="flex min-h-[230px] items-center justify-center rounded-2xl bg-[#edf6f0] p-8">
                   <div className="rounded-2xl bg-white p-6 shadow-[0_12px_35px_rgba(22,54,34,.09)] transition duration-500 hover:scale-105">
-                    <ProductLogo name={spotlightProduct.name} logo={spotlightProduct.logo} size="large" priority />
+                    <ProductLogo name={spotlightProduct.name} slug={spotlightProduct.slug} logo={spotlightProduct.logo} size="large" priority />
                   </div>
                 </div>
                 <div>
