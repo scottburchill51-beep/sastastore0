@@ -72,7 +72,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
       <button type="button" onClick={quickAdd} disabled={!selectedPlan || product.availability === "out-of-stock"} className="flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-blue-600 px-2 text-[11px] font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-[42px] sm:text-sm">
         {added ? "Added to Basket ✓" : "Add to Basket"}
       </button>
-      <span className="flex min-h-[28px] items-center justify-center text-center text-[10px] leading-4 text-slate-500">{hasMultiplePlans ? "Adds {selectedPlan?.name || "selected plan"}" : "\u00a0"}</span>
+      <span className="flex min-h-[28px] items-center justify-center text-center text-[10px] leading-4 text-slate-500">{hasMultiplePlans ? `Adds ${selectedPlan?.name || "selected plan"}` : "\u00a0"}</span>
     </div>
   </article>;
 }
