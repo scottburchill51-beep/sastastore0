@@ -8,7 +8,7 @@ import { SmartProductSearch } from "@/components/product/SmartProductSearch";
 import { ProductCatalog } from "@/components/product/ProductCatalog";
 import { RecentOrderToast } from "@/components/product/RecentOrderToast";
 import { Container } from "@/components/ui/Container";
-import { products } from "@/data/products";
+import { storeProducts } from "@/lib/store-backend";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata = {
@@ -20,9 +20,6 @@ export const metadata = {
   },
 };
 
-const featuredProducts = products.filter((product) => product.featured || product.popular).slice(0, 6);
-const floatingProducts = products.slice(0, 10);
-const spotlightProduct = featuredProducts[0];
 const categories = [
   { title: "AI & Automation", subtitle: "ChatGPT, Claude, AI assistants", icon: "✦", href: "/categories?category=ai-tools", count: "AI tools" },
   { title: "Design & Video", subtitle: "Canva, CapCut, Figma and more", icon: "◈", href: "/categories?category=design-creative", count: "Creative tools" },
@@ -40,7 +37,12 @@ function formatPrice(price: number) {
   return new Intl.NumberFormat("en-PK").format(price);
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const products = await storeProducts();
+  const featuredProducts = products.filter((product) => product.featured || product.popular).slice(0, 6);
+  const floatingProducts = products.slice(0, 10);
+  const spotlightProduct = featuredProducts[0];
+  const inStockCount = products.filter((product) => product.availability !== "out-of-stock").length;
   const whatsappUrl = createWhatsAppUrl("Hello SastaStore, I want help choosing a digital product.");
   return (
     <main className="min-h-screen overflow-hidden bg-[#f6f8f6] text-[#17372e]">
@@ -140,7 +142,7 @@ export default function HomePage() {
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 sm:gap-7">
             <div className="flex items-start gap-3 border-r border-[#dce8df] pr-3 sm:pl-2">
               <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf4ec] text-[#267253] sm:flex"><BadgeCheck className="h-5 w-5" /></span>
-              <div><p className="text-xl font-black text-[#17372e] sm:text-2xl">48 Products</p><p className="mt-1 text-xs text-[#64748b]">36 currently in stock</p></div>
+              <div><p className="text-xl font-black text-[#17372e] sm:text-2xl">{products.length} Products</p><p className="mt-1 text-xs text-[#64748b]">{inStockCount} currently in stock</p></div>
             </div>
             <div className="flex items-start gap-3 border-r border-[#dce8df] pr-3 sm:pl-2">
               <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#edf4ec] text-[#267253] sm:flex"><Zap className="h-5 w-5" /></span>
