@@ -428,7 +428,8 @@ export async function POST(request: NextRequest) {
         cleanItems.push({ productSlug: entry.productSlug, planId: entry.planId, quantity: Number(entry.quantity) });
       }
       const basketPlansAvailable = await verifyPlansAvailable(token, cleanItems.map((item) => ({ productSlug: item.productSlug, planId: item.planId })));
-      if (!basketPlansAvailable) return fail("One or more selected plans are no longer available. Remove them from your basket and try again.", 409);\n      const basketResponse = await backend("/rest/v1/rpc/place_store_basket_order_once", {
+      if (!basketPlansAvailable) return fail("One or more selected plans are no longer available. Remove them from your basket and try again.", 409);
+      const basketResponse = await backend("/rest/v1/rpc/place_store_basket_order_once", {
         method: "POST",
         cache: "no-store",
         body: JSON.stringify({
