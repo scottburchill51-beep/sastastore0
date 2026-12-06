@@ -524,6 +524,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (!(await verifyPlansAvailable(token, [{ productSlug, planId }]))) return fail("This plan is no longer available. Please return to the product page and choose another plan.", 409);
+
     // The browser never determines the product price.
     // Supabase validates the product and selected plan.
     // Repeated checkout IDs return the same order.
