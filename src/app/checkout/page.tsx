@@ -33,6 +33,7 @@ type ProductData = {
     id?: string | number;
     name?: string;
     price?: string | number;
+    available?: boolean;
   }>;
 };
 
