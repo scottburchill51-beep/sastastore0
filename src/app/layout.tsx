@@ -149,6 +149,14 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased bg-background`}
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/Futuristic%20Gradient%20S%20Logo.png"
+          fetchPriority="high"
+        />
+      </head>
       <body className="flex min-h-screen flex-col bg-background text-foreground">
         <script
           type="application/ld+json"
