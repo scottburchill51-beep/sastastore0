@@ -300,7 +300,11 @@ export default function CheckoutForm({
         const data = await readJson(response);
 
         if (!response.ok) {
-          setOrderUncertain(true);
+          // A 4xx response is a confirmed validation/business-rule rejection,
+          // not an uncertain order. Only server failures need order-status checks.
+          if (response.status >= 500) {
+            setOrderUncertain(true);
+          }
 
           throw new Error(
             data?.error ||
