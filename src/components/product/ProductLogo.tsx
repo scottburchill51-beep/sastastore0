@@ -50,10 +50,18 @@ export function ProductLogo({
 }: ProductLogoProps) {
   const dimensions = size === "large" ? 64 : 48;
   const candidates = useMemo(() => {
-    const localLogo = slug
-      ? slugLogoPaths[slug] || `/products/${slug}/logo.png`
-      : "";
-    return [...new Set([localLogo, resolveLogoPath(logo), logo].filter(Boolean))];
+    const localLogos = slug
+      ? [
+          slugLogoPaths[slug],
+          `/products/${slug}/logo.png`,
+          `/products/${slug}/Logo.png`,
+          `/products/${slug}/logo.webp`,
+          `/products/${slug}/Logo.webp`,
+          `/products/${slug}/logo.jpg`,
+          `/products/${slug}/logo.jpeg`,
+        ]
+      : [];
+    return [...new Set([...localLogos, resolveLogoPath(logo), logo].filter(Boolean))];
   }, [slug, logo]);
 
   const [sourceIndex, setSourceIndex] = useState(0);
