@@ -25,6 +25,21 @@ const slugLogoPaths: Record<string, string> = {
   envato: "/products/envato-core/logo.png",
 };
 
+const brandFaviconDomains: Array<{ match: RegExp; domain: string }> = [
+  { match: /cam\s*scanner|camscanner/i, domain: "camscanner.com" },
+  { match: /miro/i, domain: "miro.com" },
+  { match: /linkedin|sales.navigator/i, domain: "linkedin.com" },
+  { match: /hostinger/i, domain: "hostinger.com" },
+];
+
+function brandFallback(name: string, slug = "") {
+  const identity = `${name} ${slug}`;
+  const match = brandFaviconDomains.find((entry) => entry.match.test(identity));
+  return match
+    ? `https://www.google.com/s2/favicons?domain=${match.domain}&sz=128`
+    : "";
+}
+
 function resolveLogoPath(path: string) {
   const value = (path || "").trim();
   if (exactLogoPaths[value]) return exactLogoPaths[value];
@@ -61,8 +76,13 @@ export function ProductLogo({
           `/products/${slug}/logo.jpeg`,
         ]
       : [];
-    return [...new Set([...localLogos, resolveLogoPath(logo), logo].filter(Boolean))];
-  }, [slug, logo]);
+    return [...new Set([
+      ...localLogos,
+      resolveLogoPath(logo),
+      logo,
+      brandFallback(name, slug),
+    ].filter(Boolean))];
+  }, [name, slug, logo]);
 
   const [sourceIndex, setSourceIndex] = useState(0);
   const [failed, setFailed] = useState(candidates.length === 0);
