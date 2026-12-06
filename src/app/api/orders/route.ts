@@ -427,7 +427,8 @@ export async function POST(request: NextRequest) {
         if (!Number.isInteger(entry.quantity) || Number(entry.quantity) < 1 || Number(entry.quantity) > 10) return fail("Each basket quantity must be between 1 and 10.");
         cleanItems.push({ productSlug: entry.productSlug, planId: entry.planId, quantity: Number(entry.quantity) });
       }
-      if (!(await verifyPlansAvailable(token, cleanItems.map((item) => ({ productSlug: item.productSlug, planId: item.planId })))) return fail("One or more selected plans are no longer available. Remove them from your basket and try again.", 409);\n      const basketResponse = await backend("/rest/v1/rpc/place_store_basket_order_once", {
+      const basketPlansAvailable = await verifyPlansAvailable(token, cleanItems.map((item) => ({ productSlug: item.productSlug, planId: item.planId })));
+      if (!basketPlansAvailable) return fail("One or more selected plans are no longer available. Remove them from your basket and try again.", 409);\n      const basketResponse = await backend("/rest/v1/rpc/place_store_basket_order_once", {
         method: "POST",
         cache: "no-store",
         body: JSON.stringify({
