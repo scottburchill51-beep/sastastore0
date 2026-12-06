@@ -15,7 +15,14 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
   const validPlans = product.plans
     .map(plan => ({ ...plan, numericPrice: Number(plan.price), numericOriginalPrice: plan.originalPrice == null ? null : Number(plan.originalPrice) }))
     .filter(plan => plan.available !== false && Number.isFinite(plan.numericPrice) && plan.numericPrice > 0);
-  const lowestPlan = validPlans.sort((a,b) => a.numericPrice-b.numericPrice)[0] || null;
+  const lowestPlan = [...validPlans].sort((a,b) => a.numericPrice-b.numericPrice)[0] || null;
+  const preferredPlan = product.slug === "chatgpt-plus"
+    ? validPlans.find((plan) => /renewal/i.test(plan.name))
+    : null;
+  const [selectedPlanId, setSelectedPlanId] = useState(
+    preferredPlan?.id || lowestPlan?.id || "",
+  );
+  const selectedPlan = validPlans.find((plan) => plan.id === selectedPlanId) || lowestPlan;
   const lowestPrice = lowestPlan?.numericPrice ?? null;
   const originalPrice = lowestPlan?.numericOriginalPrice ?? null;
   const hasDiscount = originalPrice !== null && Number.isFinite(originalPrice) && originalPrice > (lowestPrice ?? 0);
@@ -23,8 +30,8 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
   const hasMultiplePlans = product.plans.length > 1;
 
   function quickAdd() {
-    if (!lowestPlan || product.availability === "out-of-stock") return;
-    addItem(product, lowestPlan.id);
+    if (!selectedPlan || product.availability === "out-of-stock") return;
+    addItem(product, selectedPlan.id);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1400);
   }
@@ -52,10 +59,20 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     </div>
     <div className="relative mt-auto grid grid-cols-1 gap-2 pt-4 sm:pt-7">
       <Link href={`/products/${encodeURIComponent(product.slug)}`} className="flex min-h-[40px] items-center justify-center rounded-lg border border-[#123b32] px-2 text-[11px] font-bold text-[#123b32] hover:bg-[#edf6f0] sm:min-h-[42px] sm:text-sm">View Details</Link>
-      <button type="button" onClick={quickAdd} disabled={!lowestPlan || product.availability === "out-of-stock"} className="flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-blue-600 px-2 text-[11px] font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-[42px] sm:text-sm">
+      {validPlans.length > 1 && <label className="relative block">
+        <span className="sr-only">Choose {product.name} plan</span>
+        <select
+          value={selectedPlan?.id || ""}
+          onChange={(event) => setSelectedPlanId(event.target.value)}
+          className="min-h-[40px] w-full rounded-lg border border-slate-200 bg-white px-3 text-[11px] font-semibold text-slate-700 outline-none focus:border-blue-500 sm:text-sm"
+        >
+          {validPlans.map((plan) => <option key={plan.id} value={plan.id}>{plan.name} · Rs. {formatPrice(plan.numericPrice)}</option>)}
+        </select>
+      </label>}
+      <button type="button" onClick={quickAdd} disabled={!selectedPlan || product.availability === "out-of-stock"} className="flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-blue-600 px-2 text-[11px] font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-[42px] sm:text-sm">
         {added ? "Added to Basket ✓" : "Add to Basket"}
       </button>
-      <span className="flex min-h-[28px] items-center justify-center text-center text-[10px] leading-4 text-slate-500">{hasMultiplePlans ? "Adds lowest-priced plan · change from details" : "\u00a0"}</span>
+      <span className="flex min-h-[28px] items-center justify-center text-center text-[10px] leading-4 text-slate-500">{hasMultiplePlans ? "Adds {selectedPlan?.name || "selected plan"}" : "\u00a0"}</span>
     </div>
   </article>;
 }
