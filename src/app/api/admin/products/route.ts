@@ -25,19 +25,21 @@ export async function GET() {
     );
   }
 
-  // Show the updated ChatGPT plan set in preview while keeping the rest of
-  // the catalogue sourced from Supabase, so preview still includes every DB product.
+  // Show the prepared ChatGPT and Netflix plans in preview while keeping the
+  // rest of the catalogue sourced from Supabase, so every DB product remains listed.
   if (process.env.VERCEL_ENV === "preview") {
-    const preparedChatGPT = preparedProducts.find((product) => product.slug === "chatgpt-plus");
-    if (preparedChatGPT) {
-      return NextResponse.json(
-        rows.map((row) =>
-          row && typeof row === "object" && "slug" in row && row.slug === "chatgpt-plus"
-            ? { ...row, payload: preparedChatGPT }
-            : row,
-        ),
-      );
-    }
+    const preparedBySlug = new Map(
+      preparedProducts
+        .filter((product) => product.slug === "chatgpt-plus" || product.slug === "netflix")
+        .map((product) => [product.slug, product]),
+    );
+    return NextResponse.json(
+      rows.map((row) =>
+        row && typeof row === "object" && "slug" in row && typeof row.slug === "string" && preparedBySlug.has(row.slug)
+          ? { ...row, payload: preparedBySlug.get(row.slug) }
+          : row,
+      ),
+    );
   }
 
   return NextResponse.json(rows);
