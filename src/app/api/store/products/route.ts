@@ -10,15 +10,20 @@ type ProductRow = {
   payload: Product;
 };
 
+function visibleProducts(products: Product[]): Product[] {
+  return products.filter(product => product.availability !== "out-of-stock");
+}
+
 export async function GET() {
   // Preview must use the branch's prepared catalogue so stale shared
   // database rows cannot hide newly added or updated plans. Production
   // continues to use the database as its source of truth.
   if (process.env.VERCEL_ENV === "preview") {
+    const products = visibleProducts(preparedProducts);
     return NextResponse.json(
       {
-        products: preparedProducts,
-        count: preparedProducts.length,
+        products,
+        count: products.length,
         source: "prepared-preview",
       },
       { headers: { "Cache-Control": "no-store" } },
@@ -63,10 +68,11 @@ export async function GET() {
           Array.isArray(product.plans),
       );
 
-    // Preview displays the prepared catalogue before the first admin import.
-    // Once database records exist, the database remains the source of truth.
-    const products =
-      databaseProducts.length > 0 ? databaseProducts : preparedProducts;
+    // The database remains the production source of truth. Unavailable
+    // products stay in the database/admin panel but are hidden publicly.
+    const products = visibleProducts(
+      databaseProducts.length > 0 ? databaseProducts : preparedProducts,
+    );
 
     return NextResponse.json(
       {
