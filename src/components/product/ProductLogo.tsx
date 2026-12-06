@@ -1,19 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type ProductLogoProps = {
   name: string;
+  slug?: string;
   logo: string;
   size?: "small" | "large";
   priority?: boolean;
 };
 
-// A few legacy product records use a capitalized asset filename.
+// Legacy product folders whose actual filenames or folder names differ.
 const exactLogoPaths: Record<string, string> = {
   "/products/muse-ai/logo.webp": "/products/muse-ai/Logo.png",
   "/products/outlook-hotmail-pva/logo.webp": "/products/outlook-hotmail-pva/Logo.png",
   "/products/telegram-pva/logo.webp": "/products/telegram-pva/Logo.png",
+};
+
+const slugLogoPaths: Record<string, string> = {
+  "muse-ai": "/products/muse-ai/Logo.png",
+  "outlook-hotmail-pva": "/products/outlook-hotmail-pva/Logo.png",
+  "telegram-account-pva": "/products/telegram-pva/Logo.png",
+  "tiktok-uk-usa-account": "/products/tiktok-account/logo.png",
+  envato: "/products/envato-core/logo.png",
 };
 
 function resolveLogoPath(path: string) {
@@ -32,18 +41,38 @@ function initials(name: string) {
     : (words[0] || "S").slice(0, 2)).toUpperCase();
 }
 
-export function ProductLogo({ name, logo, size = "small", priority = false }: ProductLogoProps) {
+export function ProductLogo({
+  name,
+  slug,
+  logo,
+  size = "small",
+  priority = false,
+}: ProductLogoProps) {
   const dimensions = size === "large" ? 64 : 48;
-  const src = resolveLogoPath(logo);
-  const [tryOriginal, setTryOriginal] = useState(false);
-  const [failed, setFailed] = useState(!src);
+  const candidates = useMemo(() => {
+    const localLogos = slug
+      ? [
+          slugLogoPaths[slug],
+          `/products/${slug}/logo.png`,
+          `/products/${slug}/Logo.png`,
+          `/products/${slug}/logo.webp`,
+          `/products/${slug}/Logo.webp`,
+          `/products/${slug}/logo.jpg`,
+          `/products/${slug}/logo.jpeg`,
+        ]
+      : [];
+    return [...new Set([...localLogos, resolveLogoPath(logo), logo].filter(Boolean))];
+  }, [slug, logo]);
+
+  const [sourceIndex, setSourceIndex] = useState(0);
+  const [failed, setFailed] = useState(candidates.length === 0);
 
   useEffect(() => {
-    setTryOriginal(false);
-    setFailed(!src);
-  }, [src]);
+    setSourceIndex(0);
+    setFailed(candidates.length === 0);
+  }, [candidates]);
 
-  const imageSrc = tryOriginal ? logo : src;
+  const imageSrc = candidates[sourceIndex];
 
   return (
     <div className={`flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#dce8df] bg-white ${size === "large" ? "h-16 w-16" : "h-12 w-12"}`}>
@@ -60,10 +89,8 @@ export function ProductLogo({ name, logo, size = "small", priority = false }: Pr
           decoding="async"
           className={`h-full w-full object-contain ${size === "large" ? "p-2" : "p-1.5"}`}
           onError={() => {
-            // If the optimized local PNG is missing, also try the original
-            // database URL once. Never leave an empty logo tile.
-            if (!tryOriginal && logo && logo !== src) {
-              setTryOriginal(true);
+            if (sourceIndex + 1 < candidates.length) {
+              setSourceIndex((current) => current + 1);
             } else {
               setFailed(true);
             }

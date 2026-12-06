@@ -280,7 +280,7 @@ export function Header() {
               className="group flex shrink-0 items-center gap-2.5"
             >
               <img
-                src="/images/Futuristic%20Gradient%20S%20Logo.png"
+                src="/images/sastastore-mark.svg"
                 alt="SastaStore"
                 width="48"
                 height="48"

@@ -363,6 +363,7 @@ export default async function ProductPage({
                   <div className="flex min-h-28 min-w-28 items-center justify-center rounded-3xl border border-blue-100 bg-white p-5 shadow-sm">
                     <ProductLogo
                       name={product.name}
+                      slug={product.slug}
                       logo={logo}
                       size="large"
                     />
