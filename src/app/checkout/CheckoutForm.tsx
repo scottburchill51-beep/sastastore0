@@ -95,12 +95,14 @@ function getCheckoutStorageKey(
   email: string,
   productSlug: string,
   planId: string,
+  couponCode: string,
 ) {
   return [
-    "ss-checkout-v2",
+    "ss-checkout-v3",
     encodeURIComponent(email.toLowerCase()),
     encodeURIComponent(productSlug),
     encodeURIComponent(planId),
+    encodeURIComponent(couponCode),
   ].join(":");
 }
 
@@ -182,13 +184,31 @@ export default function CheckoutForm({
   const submitLock = useRef(false);
   const requestIdRef = useRef<string | null>(null);
 
+  // Apply the advertised SASTASALE offer automatically to a qualifying
+  // single-plan checkout. The API revalidates the price and discount.
+  const couponEligible = Number.isFinite(amount) && amount >= 3000;
+  const couponCode = couponEligible ? "SASTASALE" : "";
+  const couponDiscount = couponEligible
+    ? Math.round(amount * 0.05 * 100) / 100
+    : 0;
+  const payableAmount = amount - couponDiscount;
+
   const storageKey = getCheckoutStorageKey(
     email,
     productSlug,
     planId,
+    couponCode,
   );
 
   const amountText = amount.toLocaleString("en-PK", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+  const payableAmountText = payableAmount.toLocaleString("en-PK", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+  const discountText = couponDiscount.toLocaleString("en-PK", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   });
@@ -261,8 +281,8 @@ export default function CheckoutForm({
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              productSlug,
-              planId,
+              items: [{ productSlug, planId, quantity: 1 }],
+              couponCode,
               customerName: name.trim(),
               whatsappNumber: whatsapp.trim(),
               paymentMethod: method,
@@ -686,12 +706,33 @@ export default function CheckoutForm({
 
           <div className="border-t border-slate-200 pt-5">
             <p className="text-sm text-slate-500">
-              Total Amount
+              Subtotal
             </p>
 
-            <p className="mt-1 text-3xl font-extrabold text-blue-600">
+            <p className={`mt-1 text-xl font-bold ${couponEligible ? "text-slate-400 line-through" : "text-slate-900"}`}>
               PKR {amountText}
             </p>
+            {couponEligible && (
+              <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-sm font-extrabold text-emerald-800">SASTASALE applied</span>
+                  <span className="rounded-lg bg-white px-2 py-1 text-xs font-black tracking-wide text-emerald-800">5% OFF</span>
+                </div>
+                <div className="mt-2 flex justify-between text-sm text-emerald-800">
+                  <span>Coupon discount</span>
+                  <strong>− PKR {discountText}</strong>
+                </div>
+              </div>
+            )}
+            <p className="mt-4 text-sm font-semibold text-slate-500">Total Amount</p>
+            <p className="mt-1 text-3xl font-extrabold text-blue-600">
+              PKR {payableAmountText}
+            </p>
+            {couponEligible && (
+              <p className="mt-2 text-xs text-slate-500">
+                Discount is confirmed again by the server when your order is created.
+              </p>
+            )}
           </div>
         </div>
 
