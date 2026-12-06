@@ -16,7 +16,10 @@ export function FloatingToolsHero({ products }: FloatingToolsHeroProps) {
         <span className="floating-tools-center-title">Create. Work. Grow.</span>
         <span className="floating-tools-center-copy">Explore tools for every workflow</span>
       </div>
-      {products.slice(0, 8).map((product, index) => (
+      {products
+        .filter((product) => !["capcut-pro", "muse-ai"].includes(product.slug))
+        .slice(0, 8)
+        .map((product, index) => (
         <Link
           key={product.slug}
           href={`/products/${encodeURIComponent(product.slug)}`}
