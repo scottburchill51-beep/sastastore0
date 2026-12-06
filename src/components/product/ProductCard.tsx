@@ -14,7 +14,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
   const [added, setAdded] = useState(false);
   const validPlans = product.plans
     .map(plan => ({ ...plan, numericPrice: Number(plan.price), numericOriginalPrice: plan.originalPrice == null ? null : Number(plan.originalPrice) }))
-    .filter(plan => Number.isFinite(plan.numericPrice) && plan.numericPrice > 0);
+    .filter(plan => plan.available !== false && Number.isFinite(plan.numericPrice) && plan.numericPrice > 0);
   const lowestPlan = validPlans.sort((a,b) => a.numericPrice-b.numericPrice)[0] || null;
   const lowestPrice = lowestPlan?.numericPrice ?? null;
   const originalPrice = lowestPlan?.numericOriginalPrice ?? null;
