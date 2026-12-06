@@ -27,12 +27,16 @@ export async function getSession() {
   return { user, token };
 }
 export async function storeProducts(): Promise<Product[]> {
-  if (!configured) return originalProducts;
+  if (!configured) return originalProducts.filter(product => product.availability !== "out-of-stock");
   try {
     const token = (await cookies()).get("ss_access")?.value;
     const r = await backend("/rest/v1/store_products?select=payload&order=created_at.asc", {}, token);
-    if (!r.ok) return originalProducts;
+    if (!r.ok) return originalProducts.filter(product => product.availability !== "out-of-stock");
     const rows: { payload: Product }[] = await r.json();
-    return rows.map(x => x.payload);
-  } catch { return originalProducts; }
+    return rows
+      .map(x => x.payload)
+      .filter(product => product && product.availability !== "out-of-stock");
+  } catch {
+    return originalProducts.filter(product => product.availability !== "out-of-stock");
+  }
 }
