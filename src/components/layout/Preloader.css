@@ -144,21 +144,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
   border: 1px solid rgba(166, 241, 203, .55);
-  border-radius: 22px;
-  background: #000;
+  border-radius: 29px;
+  background: linear-gradient(145deg, #246a55, #0a2d26);
   box-shadow:
     0 0 30px rgba(83, 214, 155, .2),
     inset 0 0 25px rgba(160, 241, 197, .1);
   animation: ss-logo-float 3s ease-in-out infinite;
-}
-
-.ss-logo-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 .ss-logo-letter {
