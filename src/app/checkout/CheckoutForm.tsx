@@ -710,7 +710,7 @@ export default function CheckoutForm({
             </p>
 
             <p className={`mt-1 text-xl font-bold ${couponEligible ? "text-slate-400 line-through" : "text-slate-900"}`}>
-              ${usdSubtotalText}
+              Rs. {amount.toLocaleString("en-PK")} / ${usdSubtotalText}
             </p>
             {couponEligible && (
               <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
@@ -720,17 +720,17 @@ export default function CheckoutForm({
                 </div>
                 <div className="mt-2 flex justify-between text-sm text-emerald-800">
                   <span>Coupon discount</span>
-                  <strong>− ${usdDiscountText}</strong>
+                  <strong>− Rs. {couponDiscount.toLocaleString("en-PK")} / ${usdDiscountText}</strong>
                 </div>
               </div>
             )}
             <p className="mt-4 text-sm font-semibold text-slate-500">Total Amount</p>
             <p className="mt-1 text-3xl font-extrabold text-blue-600">
-              ${usdAmountText}
+              Rs. {payableAmount.toLocaleString("en-PK")} / ${usdAmountText}
             </p>
             {couponEligible && (
               <p className="mt-2 text-xs text-slate-500">
-                Displayed at 1 USD = PKR 280. Your order remains calculated and stored in PKR. Discount is confirmed by the server.
+                Displayed in PKR and USD at 1 USD = PKR 280. Your order remains calculated and stored in PKR. Discount is confirmed by the server.
               </p>
             )}
           </div>
