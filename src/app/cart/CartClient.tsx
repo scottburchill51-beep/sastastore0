@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { useBasket } from "@/components/cart/BasketProvider";
-import { formatUsd, formatUsdOnly } from "@/lib/currency";
+import { formatUsdOnly } from "@/lib/currency";
+import { useCurrency } from "@/components/currency/CurrencyProvider";
 
 type CreatedOrder = { id: string; trackingId: string };
 
@@ -13,6 +14,7 @@ function money(value: number) {
 
 export default function CartClient({ email }: { email: string }) {
   const { items, setQuantity, removeItem, clear } = useBasket();
+  const { formatMoney } = useCurrency();
   const [coupon, setCoupon] = useState("");
   const [couponMessage, setCouponMessage] = useState("");
   const [couponApplied, setCouponApplied] = useState(false);
@@ -171,15 +173,15 @@ export default function CartClient({ email }: { email: string }) {
           <p className="mt-2 text-xs text-slate-500">JPG, PNG or WEBP · Maximum 5 MB</p>
         </section>
         {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</p>}
-        <button disabled={busy} className="w-full rounded-xl bg-blue-600 px-6 py-4 font-extrabold text-white disabled:opacity-50">{busy ? "Submitting basket..." : `Place order · ${formatUsd(total)}`}</button>
+        <button disabled={busy} className="w-full rounded-xl bg-blue-600 px-6 py-4 font-extrabold text-white disabled:opacity-50">{busy ? "Submitting basket..." : `Place order · ${formatMoney(total)}`}</button>
       </form>
     </div>
 
     <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-6 lg:sticky lg:top-24">
       <h2 className="text-xl font-black">Order summary</h2>
-      <div className="mt-5 flex justify-between text-sm"><span>Subtotal</span><strong>{formatUsd(subtotal)}</strong></div>
-      <div className="mt-2 flex justify-between text-sm"><span>Coupon discount</span><strong className="text-emerald-700">− {formatUsd(discount)}</strong></div>
-      <div className="mt-3 border-t pt-4 text-lg font-black flex justify-between"><span>Total</span><span>{formatUsd(total)}</span></div>
+      <div className="mt-5 flex justify-between text-sm"><span>Subtotal</span><strong>{formatMoney(subtotal)}</strong></div>
+      <div className="mt-2 flex justify-between text-sm"><span>Coupon discount</span><strong className="text-emerald-700">− {formatMoney(discount)}</strong></div>
+      <div className="mt-3 border-t pt-4 text-lg font-black flex justify-between"><span>Total</span><span>{formatMoney(total)}</span></div>
       <div className="mt-6 rounded-2xl bg-blue-50 p-4">
         <p className="font-black">Christmas offer</p>
         <div className="mt-1 flex flex-wrap items-center gap-2"><span className="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-sm font-extrabold tracking-wide text-blue-800">SASTASALE</span><button type="button" onClick={copyCoupon} className="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100">{couponCopied ? "Copied!" : "Copy code"}</button></div>
