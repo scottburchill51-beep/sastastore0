@@ -230,7 +230,7 @@ export default async function ProductPage({
       "@type": "Offer",
       name: plan.name,
       url: productUrl,
-      priceCurrency: "USD",
+      priceCurrency: "PKR",
       price: Number((Number(plan.price) / 280).toFixed(2)),
       availability:
         plan.available === false || product.availability === "out-of-stock"
@@ -564,22 +564,16 @@ export default async function ProductPage({
                             <div className="text-right">
                               {discount && (
                                 <p className="text-xs text-slate-400 line-through">
-                                  {"$"}{" "}
-                                  {formatPrice(
-                                    discount.originalPrice,
-                                  )}
+                                  <CurrencyAmount amountPkr={discount.originalPrice} />
                                 </p>
                               )}
 
                               <p className="mt-1 text-2xl font-extrabold text-blue-600">
-                                {"$"}{" "}
-                                {formatPrice(
-                                  Number(plan.price),
-                                )}
+                                <CurrencyAmount amountPkr={Number(plan.price)} />
                               </p>
 
                               <p className="text-xs text-slate-500">
-                                PKR / USD
+                                Current currency
                               </p>
                             </div>
                           </div>
@@ -587,10 +581,7 @@ export default async function ProductPage({
                           {discount && (
                             <div className="mt-4 rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3">
                               <p className="text-sm font-bold text-emerald-700">
-                                You save ${" "}
-                                {formatPrice(
-                                  discount.savings,
-                                )}
+                                You save <CurrencyAmount amountPkr={discount.savings} />
                               </p>
                             </div>
                           )}
