@@ -139,9 +139,9 @@ async function markNotificationSent(
 }
 
 function formatPaymentMethod(method: string) {
-  return method === "sadapay"
-    ? "SadaPay"
-    : "Bank Transfer";
+  if (method === "sadapay") return "SadaPay";
+  if (method === "binance") return "Binance Pay (manual)";
+  return "Bank Transfer";
 }
 
 function formatAmount(amount: number) {
@@ -415,7 +415,7 @@ export async function POST(request: NextRequest) {
       if (items.length < 1 || items.length > 12) return fail("Basket must contain 1 to 12 items.");
       if (typeof customerName !== "string" || customerName.trim().length < 2 || customerName.trim().length > 120) return fail("Enter your full name.");
       if (typeof whatsappNumber !== "string" || !/^\+?[\d\s()-]{8,30}$/.test(whatsappNumber.trim())) return fail("Enter a valid WhatsApp number.");
-      if (paymentMethod !== "sadapay" && paymentMethod !== "bank_transfer") return fail("Invalid payment method.");
+      if (paymentMethod !== "sadapay" && paymentMethod !== "bank_transfer" && paymentMethod !== "binance") return fail("Invalid payment method.");
       if (typeof checkoutRequestId !== "string" || !uuidPattern.test(checkoutRequestId)) return fail("Invalid checkout request. Please reload checkout.");
       if (couponCode !== undefined && typeof couponCode !== "string") return fail("Invalid coupon code.");
       const cleanItems: Array<{ productSlug: string; planId: string; quantity: number }> = [];
@@ -512,7 +512,8 @@ export async function POST(request: NextRequest) {
 
     if (
       paymentMethod !== "sadapay" &&
-      paymentMethod !== "bank_transfer"
+      paymentMethod !== "bank_transfer" &&
+      paymentMethod !== "binance"
     ) {
       return fail("Invalid payment method.");
     }
