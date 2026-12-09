@@ -42,515 +42,185 @@ const navigation: NavigationItem[] = [
 ];
 
 if (!navigation.some((item) => item.href === "/about")) {
-  navigation.push({
-    href: "/about",
-    label: "About",
-  });
+  navigation.push({ href: "/about", label: "About" });
 }
 
 if (!navigation.some((item) => item.href === "/track")) {
-  navigation.push({
-    href: "/track",
-    label: "Track Order",
-  });
+  navigation.push({ href: "/track", label: "Track Order" });
 }
 
 export function Header() {
   const pathname = usePathname();
   const { count } = useBasket();
   const { currency, setCurrency } = useCurrency();
-
-  const [menuOpen, setMenuOpen] =
-    useState(false);
-
-  const [session, setSession] =
-    useState<SessionState | null>(null);
-
-  const [loggingOut, setLoggingOut] =
-    useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [session, setSession] = useState<SessionState | null>(null);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const loadSession = useCallback(async () => {
     try {
-      const response = await fetch(
-        "/api/store/session",
-        {
-          method: "GET",
-          credentials: "same-origin",
-          cache: "no-store",
-        },
-      );
-
-      if (!response.ok) {
-        throw new Error("Session unavailable");
-      }
-
-      const data: SessionState =
-        await response.json();
-
-      setSession({
-        loggedIn: data.loggedIn === true,
-        isAdmin: data.isAdmin === true,
+      const response = await fetch("/api/store/session", {
+        method: "GET", credentials: "same-origin", cache: "no-store",
       });
+      if (!response.ok) throw new Error("Session unavailable");
+      const data: SessionState = await response.json();
+      setSession({ loggedIn: data.loggedIn === true, isAdmin: data.isAdmin === true });
     } catch {
-      setSession({
-        loggedIn: false,
-        isAdmin: false,
-      });
+      setSession({ loggedIn: false, isAdmin: false });
     }
   }, []);
 
-  useEffect(() => {
-    void loadSession();
-  }, [loadSession, pathname]);
+  useEffect(() => { void loadSession(); }, [loadSession, pathname]);
+  useEffect(() => { setMenuOpen(false); }, [pathname]);
 
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  const loggedIn =
-    session?.loggedIn === true;
-
-  const admin =
-    loggedIn && session?.isAdmin === true;
-
-  const accountHref = admin
-    ? "/admin"
-    : "/account";
-
-  const accountLabel = admin
-    ? "Admin Dashboard"
-    : "My Account";
+  const loggedIn = session?.loggedIn === true;
+  const admin = loggedIn && session?.isAdmin === true;
+  const accountHref = admin ? "/admin" : "/account";
+  const accountLabel = admin ? "Admin Dashboard" : "My Account";
 
   function isActive(href: string) {
-    if (href === "/") {
-      return pathname === "/";
-    }
-
-    return (
-      pathname === href ||
-      pathname.startsWith(`${href}/`)
-    );
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
   }
 
   async function logout() {
     if (loggingOut) return;
-
     setLoggingOut(true);
-
     try {
-      const response = await fetch(
-        "/api/auth/logout",
-        {
-          method: "POST",
-          credentials: "same-origin",
-          cache: "no-store",
-        },
-      );
-
-      if (!response.ok) {
-        throw new Error("Logout failed");
-      }
-
-      setSession({
-        loggedIn: false,
-        isAdmin: false,
+      const response = await fetch("/api/auth/logout", {
+        method: "POST", credentials: "same-origin", cache: "no-store",
       });
-
+      if (!response.ok) throw new Error("Logout failed");
+      setSession({ loggedIn: false, isAdmin: false });
       window.location.replace("/");
     } catch {
-      alert(
-        "Unable to sign out. Please try again.",
-      );
-
+      alert("Unable to sign out. Please try again.");
       setLoggingOut(false);
     }
   }
 
+  const currencySwitch = (mobile = false) => (
+    <div className={`currency-switch-wrap ${mobile ? "currency-switch-wrap-mobile" : ""}`}>
+      <span className="currency-switch-label">CURRENCY</span>
+      <div className="currency-switch" role="group" aria-label="Choose display currency">
+        <button type="button" onClick={() => setCurrency("PKR")} aria-pressed={currency === "PKR"} className={currency === "PKR" ? "currency-option is-selected" : "currency-option"}>PKR</button>
+        <span className="currency-switch-divider" aria-hidden="true" />
+        <button type="button" onClick={() => setCurrency("USD")} aria-pressed={currency === "USD"} className={currency === "USD" ? "currency-option is-selected" : "currency-option"}>USD</button>
+      </div>
+    </div>
+  );
+
   const desktopAuth = () => {
-    if (session === null) {
-      return (
-        <span
-          className="text-xs text-slate-400"
-          aria-label="Checking session"
-        >
-          Checking account...
-        </span>
-      );
-    }
-
-    if (!loggedIn) {
-      return (
-        <>
-          <Link
-            href="/login"
-            className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-[#edf6f0] hover:text-[#267253]"
-          >
-            Sign In
-          </Link>
-
-          <Link
-            href="/register"
-            className="rounded-xl border border-blue-700 bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700"
-          >
-            Get Started
-          </Link>
-        </>
-      );
-    }
-
-    return (
-      <>
-        <Link
-          href={accountHref}
-          className="rounded-xl border border-[#dce8df] bg-[#edf6f0] px-4 py-2.5 text-sm font-bold text-[#267253] transition hover:bg-emerald-100"
-        >
-          {accountLabel}
-        </Link>
-
-        <button
-          type="button"
-          onClick={() => void logout()}
-          disabled={loggingOut}
-          className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
-        >
-          {loggingOut
-            ? "Signing Out..."
-            : "Logout"}
-        </button>
-      </>
-    );
+    if (session === null) return <span className="text-xs text-slate-400" aria-label="Checking session">Checking account...</span>;
+    if (!loggedIn) return <>
+      <Link href="/login" className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-[#edf6f0] hover:text-[#267253]">Sign In</Link>
+      <Link href="/register" className="rounded-xl border border-blue-700 bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700">Get Started</Link>
+    </>;
+    return <>
+      <Link href={accountHref} className="rounded-xl border border-[#dce8df] bg-[#edf6f0] px-4 py-2.5 text-sm font-bold text-[#267253] transition hover:bg-emerald-100">{accountLabel}</Link>
+      <button type="button" onClick={() => void logout()} disabled={loggingOut} className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50">{loggingOut ? "Signing Out..." : "Logout"}</button>
+    </>;
   };
 
-  return (
-    <>
-      <style jsx global>{`
-        @keyframes sastastore-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        .sastastore-marquee-track { animation: sastastore-marquee 28s linear infinite; }
-        .sastastore-marquee:hover .sastastore-marquee-track { animation-play-state: paused; }
-        header.sticky { background: rgba(246,248,246,.97) !important; border-color: #dce8df !important; color: #17372e !important; box-shadow: 0 8px 30px rgba(18,59,50,.08) !important; }
-        header.sticky .sastastore-marquee { background: linear-gradient(90deg,#edf6f0,#ffffff,#edf6f0) !important; border-color: #dce8df !important; }
-        header.sticky .sastastore-marquee span { color: #267253 !important; }
-        header.sticky .sastastore-marquee span:first-child { background: #267253 !important; }
-        header.sticky a { color: #17372e; }
-        header.sticky a[href="/track"], header.sticky a[href="/register"] { color: #fff !important; }
-        header.sticky a:hover, header.sticky a[aria-current="page"] { color: #267253 !important; }
-        header.sticky a[href="/track"]:hover, header.sticky a[href="/register"]:hover { color: #fff !important; }
-        header.sticky a.group > span:first-child { background: #267253 !important; color: #fff !important; box-shadow: 0 4px 16px rgba(18,59,50,.08) !important; }
-        header.sticky a.group > span:last-child { color: #17372e !important; }
-        header.sticky a.group > span:last-child span { color: #267253 !important; }
-        header.sticky nav a span { background: #267253 !important; }
-        header.sticky button { border-color: #2563eb !important; background-color: #2563eb !important; color: #fff !important; }
-        header.sticky button:hover { background-color: #1d4ed8 !important; }
-        header.sticky #sastastore-mobile-menu { border-color: #dce8df !important; background: #fff !important; }
-        @media (prefers-reduced-motion: reduce) { .sastastore-marquee-track { animation: none !important; } }
-      `}</style>
+  return <>
+    <style jsx global>{`
+      @keyframes sastastore-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      .sastastore-marquee-track { animation: sastastore-marquee 28s linear infinite; }
+      .sastastore-marquee:hover .sastastore-marquee-track { animation-play-state: paused; }
+      header.sticky { background: rgba(246,248,246,.97) !important; border-color: #dce8df !important; color: #17372e !important; box-shadow: 0 8px 30px rgba(18,59,50,.08) !important; }
+      header.sticky .sastastore-marquee { background: linear-gradient(90deg,#edf6f0,#ffffff,#edf6f0) !important; border-color: #dce8df !important; }
+      header.sticky .sastastore-marquee span { color: #267253 !important; }
+      header.sticky .sastastore-marquee span:first-child { background: #267253 !important; }
+      header.sticky a { color: #17372e; }
+      header.sticky a[href="/track"], header.sticky a[href="/register"] { color: #fff !important; }
+      header.sticky a:hover, header.sticky a[aria-current="page"] { color: #267253 !important; }
+      header.sticky a[href="/track"]:hover, header.sticky a[href="/register"]:hover { color: #fff !important; }
+      header.sticky a.group > span:first-child { background: #267253 !important; color: #fff !important; box-shadow: 0 4px 16px rgba(18,59,50,.08) !important; }
+      header.sticky a.group > span:last-child { color: #17372e !important; }
+      header.sticky a.group > span:last-child span { color: #267253 !important; }
+      header.sticky nav a span { background: #267253 !important; }
+      header.sticky button { border-color: #2563eb !important; background-color: #2563eb !important; color: #fff !important; }
+      header.sticky button:hover { background-color: #1d4ed8 !important; }
+      header.sticky .currency-switch button { border: 0 !important; background: transparent !important; color: #64748b !important; box-shadow: none !important; }
+      header.sticky .currency-switch button.is-selected { background: #267253 !important; color: #fff !important; }
+      header.sticky .currency-switch button:hover { background: #eaf4ee !important; color: #267253 !important; }
+      header.sticky .currency-switch button.is-selected:hover { background: #1f5e43 !important; color: #fff !important; }
+      .currency-switch-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; flex-shrink: 0; }
+      .currency-switch-label { font-size: 9px; line-height: 1; font-weight: 800; letter-spacing: .13em; color: #82918a !important; }
+      .currency-switch { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border: 1px solid #d7e5dc; border-radius: 10px; background: #f6faf7; box-shadow: 0 2px 7px rgba(23,55,46,.06); }
+      .currency-switch .currency-option { min-width: 37px; padding: 5px 7px; border: 0 !important; border-radius: 7px; background: transparent !important; color: #64748b !important; font-size: 11px; line-height: 1.1; font-weight: 800; box-shadow: none !important; transition: background .18s ease, color .18s ease; }
+      .currency-switch .currency-option.is-selected { background: #267253 !important; color: #fff !important; box-shadow: 0 1px 3px rgba(18,59,50,.16) !important; }
+      .currency-switch .currency-option:hover { background: #eaf4ee !important; color: #267253 !important; }
+      .currency-switch .currency-option.is-selected:hover { background: #1f5e43 !important; color: #fff !important; }
+      .currency-switch-divider { width: 1px; height: 15px; background: #d7e5dc; }
+      @media (max-width: 1023px) { .currency-switch-wrap-mobile { margin-left: auto; margin-right: 2px; } .currency-switch-wrap-mobile .currency-switch-label { display: none; } .currency-switch-wrap-mobile .currency-switch { padding: 2px; } .currency-switch-wrap-mobile .currency-option { min-width: 34px; padding: 6px 6px; } }
+      header.sticky #sastastore-mobile-menu { border-color: #dce8df !important; background: #fff !important; }
+      @media (prefers-reduced-motion: reduce) { .sastastore-marquee-track { animation: none !important; } }
+    `}</style>
 
-      
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 text-slate-900 shadow-sm shadow-emerald-100/40 backdrop-blur-xl">
+      <div className="sastastore-marquee overflow-hidden border-b border-[#dce8df] bg-gradient-to-r from-[#edf6f0] via-white to-[#edf6f0]">
+        <div className="sastastore-marquee-track flex w-max">
+          {[...announcements, ...announcements].map((item, index) => <div key={`${item}-${index}`} className="flex shrink-0 items-center gap-3 px-7 py-2 sm:px-10">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#267253]" />
+            <span className="whitespace-nowrap text-xs font-semibold tracking-wide text-slate-700 sm:text-sm">{item}</span>
+            <span className="text-sm text-emerald-600">✦</span>
+          </div>)}
+        </div>
+      </div>
 
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 text-slate-900 shadow-sm shadow-emerald-100/40 backdrop-blur-xl">
-        {/* Announcement Bar */}
-        <div className="sastastore-marquee overflow-hidden border-b border-[#dce8df] bg-gradient-to-r from-[#edf6f0] via-white to-[#edf6f0]">
-          <div className="sastastore-marquee-track flex w-max">
-            {[
-              ...announcements,
-              ...announcements,
-            ].map((item, index) => (
-              <div
-                key={`${item}-${index}`}
-                className="flex shrink-0 items-center gap-3 px-7 py-2 sm:px-10"
-              >
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#267253]" />
+      <Container>
+        <div className="flex h-[76px] items-center justify-between gap-4">
+          <Link href="/" onClick={() => setMenuOpen(false)} className="group flex shrink-0 items-center gap-2.5">
+            <img src="/images/Futuristic%20Gradient%20S%20Logo.png" alt="SastaStore" width="48" height="48" fetchPriority="high" decoding="async" className="h-12 w-12 shrink-0 rounded-xl object-contain" />
+            <span className="text-xl font-extrabold tracking-tight"><span className="text-slate-900">Sasta</span><span className="text-[#267253]">Store</span></span>
+          </Link>
 
-                <span className="whitespace-nowrap text-xs font-semibold tracking-wide text-slate-700 sm:text-sm">
-                  {item}
-                </span>
-
-                <span className="text-sm text-emerald-600">
-                  ✦
-                </span>
-              </div>
-            ))}
+          <div className="hidden min-w-0 flex-1 items-center justify-end gap-3 lg:flex">
+            <nav aria-label="Main navigation" className="flex min-w-0 items-center gap-3 xl:gap-5">
+              {navigation.filter((item) => item.href !== "/track").map((item) => {
+                const active = isActive(item.href);
+                return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`group relative py-2 text-sm font-semibold transition-colors duration-200 ${active ? "text-[#267253]" : "text-slate-600 hover:text-[#267253]"}`}>
+                  {item.label}<span className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-[#267253] transition-all duration-200 ${active ? "w-full" : "w-0 group-hover:w-full"}`} />
+                </Link>;
+              })}
+            </nav>
+            {currencySwitch()}
+            <Link href="/cart" aria-label={`Shopping basket with ${count} items`} className="relative inline-flex shrink-0 items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2.5 text-sm font-extrabold text-blue-700 hover:bg-blue-100"><span aria-hidden="true">🛒</span> Basket<span className="rounded-full bg-blue-600 px-2 py-0.5 text-xs text-white">{count}</span></Link>
+            <Link href="/track" aria-current={isActive("/track") ? "page" : undefined} className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-[#267253] bg-[#267253] px-3 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#1f5e43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#267253]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /></svg>Track Order
+            </Link>
+            <div className="flex shrink-0 items-center gap-2 border-l border-slate-200 pl-3">{desktopAuth()}</div>
           </div>
+
+          {currencySwitch(true)}
+          <button type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="sastastore-mobile-menu" onClick={() => setMenuOpen((current) => !current)} className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800 transition hover:border-blue-200 hover:bg-[#edf6f0] lg:hidden">
+            <span className={`absolute h-0.5 w-5 rounded-full bg-current transition-all duration-300 ${menuOpen ? "translate-y-0 rotate-45" : "-translate-y-1.5"}`} />
+            <span className={`absolute h-0.5 w-5 rounded-full bg-current transition-all duration-300 ${menuOpen ? "scale-x-0 opacity-0" : "opacity-100"}`} />
+            <span className={`absolute h-0.5 w-5 rounded-full bg-current transition-all duration-300 ${menuOpen ? "translate-y-0 -rotate-45" : "translate-y-1.5"}`} />
+          </button>
         </div>
 
-        <Container>
-          <div className="flex h-[76px] items-center justify-between gap-4">
-            {/* Site Logo */}
-            <Link
-              href="/"
-              onClick={() => setMenuOpen(false)}
-              className="group flex shrink-0 items-center gap-2.5"
-            >
-              <img
-                src="/images/Futuristic%20Gradient%20S%20Logo.png"
-                alt="SastaStore"
-                width="48"
-                height="48"
-                fetchPriority="high"
-                decoding="async"
-                className="h-12 w-12 shrink-0 rounded-xl object-contain"
-              />
-
-              <span className="text-xl font-extrabold tracking-tight">
-                <span className="text-slate-900">
-                  Sasta
-                </span>
-                <span className="text-[#267253]">
-                  Store
-                </span>
-              </span>
-            </Link>
-
-            {/* Desktop Navigation */}
-            <div className="hidden min-w-0 flex-1 items-center justify-end gap-3 lg:flex">
-              <nav
-                aria-label="Main navigation"
-                className="flex min-w-0 items-center gap-3 xl:gap-5"
-              >
-                {navigation.filter((item) => item.href !== "/track").map((item) => {
-                  const active = isActive(item.href);
-                  const isTracking = false;
-
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      aria-current={
-                        active ? "page" : undefined
-                      }
-                      className={
-                        isTracking
-                          ? `inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-bold transition ${
-                              active
-                                ? "border-emerald-600 bg-[#267253] text-white"
-                                : "border-blue-200 bg-[#edf6f0] text-[#267253] hover:bg-emerald-100"
-                            }`
-                          : `group relative py-2 text-sm font-semibold transition-colors duration-200 ${
-                              active
-                                ? "text-[#267253]"
-                                : "text-slate-600 hover:text-[#267253]"
-                            }`
-                      }
-                    >
-                      {isTracking && (
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="17"
-                          height="17"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <circle cx="12" cy="12" r="9" />
-                          <circle cx="12" cy="12" r="3" />
-                          <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
-                        </svg>
-                      )}
-
-                      {item.label}
-
-                      {!isTracking && (
-                        <span
-                          className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-[#267253] transition-all duration-200 ${
-                            active
-                              ? "w-full"
-                              : "w-0 group-hover:w-full"
-                          }`}
-                        />
-                      )}
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <button type="button" onClick={() => setCurrency(currency === "PKR" ? "USD" : "PKR")} aria-label={`Switch currency. Current currency ${currency}`} className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-extrabold text-slate-700 transition hover:border-[#267253] hover:bg-[#edf6f0]">
-                <span className={currency === "PKR" ? "text-[#267253]" : "text-slate-500"}>PKR</span><span aria-hidden="true">⇄</span><span className={currency === "USD" ? "text-[#267253]" : "text-slate-500"}>USD</span>
-              </button>
-              <Link href="/cart" aria-label={`Shopping basket with ${count} items`} className="relative inline-flex shrink-0 items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2.5 text-sm font-extrabold text-blue-700 hover:bg-blue-100">
-                <span aria-hidden="true">🛒</span> Basket
-                <span className="rounded-full bg-blue-600 px-2 py-0.5 text-xs text-white">{count}</span>
-              </Link>
-              <Link href="/track" aria-current={isActive("/track") ? "page" : undefined} className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-[#267253] bg-[#267253] px-3 py-2.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-[#1f5e43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#267253]">
-                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /></svg>
-                Track Order
-              </Link>
-              <div className="flex shrink-0 items-center gap-2 border-l border-slate-200 pl-3">
-                {desktopAuth()}
-              </div>
-            </div>
-
-            <button type="button" onClick={() => setCurrency(currency === "PKR" ? "USD" : "PKR")} aria-label={`Switch currency. Current currency ${currency}`} className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-extrabold text-slate-700 lg:hidden">
-              <span className={currency === "PKR" ? "text-[#267253]" : "text-slate-500"}>PKR</span><span aria-hidden="true">⇄</span><span className={currency === "USD" ? "text-[#267253]" : "text-slate-500"}>USD</span>
-            </button>
-            {/* Mobile Menu Button */}
-            <button
-              type="button"
-              aria-label={
-                menuOpen
-                  ? "Close navigation menu"
-                  : "Open navigation menu"
-              }
-              aria-expanded={menuOpen}
-              aria-controls="sastastore-mobile-menu"
-              onClick={() =>
-                setMenuOpen((current) => !current)
-              }
-              className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800 transition hover:border-blue-200 hover:bg-[#edf6f0] lg:hidden"
-            >
-              <span
-                className={`absolute h-0.5 w-5 rounded-full bg-current transition-all duration-300 ${
-                  menuOpen
-                    ? "translate-y-0 rotate-45"
-                    : "-translate-y-1.5"
-                }`}
-              />
-
-              <span
-                className={`absolute h-0.5 w-5 rounded-full bg-current transition-all duration-300 ${
-                  menuOpen
-                    ? "scale-x-0 opacity-0"
-                    : "opacity-100"
-                }`}
-              />
-
-              <span
-                className={`absolute h-0.5 w-5 rounded-full bg-current transition-all duration-300 ${
-                  menuOpen
-                    ? "translate-y-0 -rotate-45"
-                    : "translate-y-1.5"
-                }`}
-              />
-            </button>
+        {menuOpen && <div id="sastastore-mobile-menu" className="animate-fade-up border-t border-slate-100 pb-5 pt-4 lg:hidden">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+            {navigation.map((item) => {
+              const active = isActive(item.href);
+              const isTracking = item.href === "/track";
+              return <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} aria-current={active ? "page" : undefined} className={isTracking ? `mt-2 flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-extrabold ${active ? "border-[#267253] bg-[#267253] text-white" : "border-[#267253] bg-[#267253] text-white"}` : `rounded-xl px-4 py-3 text-sm font-semibold transition ${active ? "bg-[#edf6f0] text-[#267253]" : "text-slate-700 hover:bg-slate-50"}`}>{item.label}</Link>;
+            })}
+          </nav>
+          <Link href="/cart" onClick={() => setMenuOpen(false)} className="mb-3 flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 py-3 text-sm font-bold text-blue-700">🛒 Basket ({count})</Link>
+          <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
+            {session === null ? <p className="py-3 text-center text-sm text-slate-400">Checking account...</p> : !loggedIn ? <div className="grid grid-cols-2 gap-3">
+              <Link href="/login" onClick={() => setMenuOpen(false)} className="rounded-xl border border-slate-200 py-3 text-center text-sm font-semibold text-slate-700">Sign In</Link>
+              <Link href="/register" onClick={() => setMenuOpen(false)} className="rounded-xl bg-[#267253] py-3 text-center text-sm font-semibold text-white">Sign Up</Link>
+            </div> : <>
+              <Link href={accountHref} onClick={() => setMenuOpen(false)} className="flex w-full items-center justify-center rounded-xl bg-[#edf6f0] py-3 text-sm font-bold text-[#267253]">{accountLabel}</Link>
+              <button type="button" disabled={loggingOut} onClick={() => void logout()} className="w-full rounded-xl border border-red-200 bg-red-50 py-3 text-sm font-semibold text-red-600 disabled:opacity-50">{loggingOut ? "Signing Out..." : "Logout"}</button>
+            </>}
           </div>
-
-          {/* Mobile Navigation */}
-          {menuOpen && (
-            <div
-              id="sastastore-mobile-menu"
-              className="animate-fade-up border-t border-slate-100 pb-5 pt-4 lg:hidden"
-            >
-              <nav
-                aria-label="Mobile navigation"
-                className="flex flex-col gap-1"
-              >
-                {navigation.map((item) => {
-                  const active = isActive(item.href);
-                  const isTracking =
-                    item.href === "/track";
-
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() =>
-                        setMenuOpen(false)
-                      }
-                      aria-current={
-                        active ? "page" : undefined
-                      }
-                      className={
-                        isTracking
-                          ? `mt-2 flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-extrabold ${
-                              active
-                                ? "border-[#267253] bg-[#267253] text-white"
-                                : "border-[#267253] bg-[#267253] text-white"
-                            }`
-                          : `rounded-xl px-4 py-3 text-sm font-semibold transition ${
-                              active
-                                ? "bg-[#edf6f0] text-[#267253]"
-                                : "text-slate-700 hover:bg-slate-50"
-                            }`
-                      }
-                    >
-                      {isTracking && (
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <circle cx="12" cy="12" r="9" />
-                          <circle cx="12" cy="12" r="3" />
-                          <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
-                        </svg>
-                      )}
-
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <Link href="/cart" onClick={() => setMenuOpen(false)} className="mb-3 flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 py-3 text-sm font-bold text-blue-700">🛒 Basket ({count})</Link>
-              <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
-                {session === null ? (
-                  <p className="py-3 text-center text-sm text-slate-400">
-                    Checking account...
-                  </p>
-                ) : !loggedIn ? (
-                  <div className="grid grid-cols-2 gap-3">
-                    <Link
-                      href="/login"
-                      onClick={() =>
-                        setMenuOpen(false)
-                      }
-                      className="rounded-xl border border-slate-200 py-3 text-center text-sm font-semibold text-slate-700"
-                    >
-                      Sign In
-                    </Link>
-
-                    <Link
-                      href="/register"
-                      onClick={() =>
-                        setMenuOpen(false)
-                      }
-                      className="rounded-xl bg-[#267253] py-3 text-center text-sm font-semibold text-white"
-                    >
-                      Sign Up
-                    </Link>
-                  </div>
-                ) : (
-                  <>
-                    <Link
-                      href={accountHref}
-                      onClick={() =>
-                        setMenuOpen(false)
-                      }
-                      className="flex w-full items-center justify-center rounded-xl bg-[#edf6f0] py-3 text-sm font-bold text-[#267253]"
-                    >
-                      {accountLabel}
-                    </Link>
-
-                    <button
-                      type="button"
-                      disabled={loggingOut}
-                      onClick={() =>
-                        void logout()
-                      }
-                      className="w-full rounded-xl border border-red-200 bg-red-50 py-3 text-sm font-semibold text-red-600 disabled:opacity-50"
-                    >
-                      {loggingOut
-                        ? "Signing Out..."
-                        : "Logout"}
-                    </button>
-                  </>
-                )}
-              </div>
-            </div>
-          )}
-        </Container>
-      </header>
-    </>
-  );
+        </div>}
+      </Container>
+    </header>
+  </>;
 }
-
