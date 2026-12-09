@@ -29,12 +29,6 @@ const availabilityMap = {
   "out-of-stock": "https://schema.org/OutOfStock",
 } as const;
 
-function formatPrice(value: number) {
-  const pkr = new Intl.NumberFormat("en-PK", { style: "currency", currency: "PKR", maximumFractionDigits: 0 }).format(value);
-  const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value / 280);
-  return `${pkr} / ${usd}`;
-}
-
 function getDiscount(
   priceValue: number,
   originalPriceValue: number | null | undefined,
