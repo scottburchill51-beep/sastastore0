@@ -139,7 +139,7 @@ export default function CartClient({ email }: { email: string }) {
         <h2 className="text-xl font-black">Your basket</h2>
         <div className="mt-4 divide-y divide-slate-100">
           {items.map((item) => <div key={item.productSlug + item.planId} className="flex flex-wrap items-center justify-between gap-3 py-4">
-            <div className="min-w-0"><p className="font-bold">{item.productName}</p><p className="text-sm text-slate-500">{item.planName} · {formatUsd(item.unitPrice)}</p></div>
+            <div className="min-w-0"><p className="font-bold">{item.productName}</p><p className="text-sm text-slate-500">{item.planName} · {formatMoney(item.unitPrice)}</p></div>
             <div className="flex items-center gap-2">
               <button type="button" aria-label="Decrease quantity" onClick={() => setQuantity(item.productSlug, item.planId, item.quantity - 1)} className="h-8 w-8 rounded-lg border">−</button>
               <span className="w-6 text-center font-bold">{item.quantity}</span>
