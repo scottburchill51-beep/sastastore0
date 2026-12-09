@@ -12,6 +12,7 @@ import {
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
 import { useBasket } from "@/components/cart/BasketProvider";
+import { useCurrency } from "@/components/currency/CurrencyProvider";
 
 const announcements = [
   "Premium Digital Tools at Sasta Prices",
@@ -57,6 +58,7 @@ if (!navigation.some((item) => item.href === "/track")) {
 export function Header() {
   const pathname = usePathname();
   const { count } = useBasket();
+  const { currency, setCurrency } = useCurrency();
 
   const [menuOpen, setMenuOpen] =
     useState(false);
@@ -365,6 +367,9 @@ export function Header() {
                 })}
               </nav>
 
+              <button type="button" onClick={() => setCurrency(currency === "PKR" ? "USD" : "PKR")} aria-label={`Switch currency. Current currency ${currency}`} className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-extrabold text-slate-700 transition hover:border-[#267253] hover:bg-[#edf6f0]">
+                <span aria-hidden="true">⇄</span> {currency}
+              </button>
               <Link href="/cart" aria-label={`Shopping basket with ${count} items`} className="relative inline-flex shrink-0 items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2.5 text-sm font-extrabold text-blue-700 hover:bg-blue-100">
                 <span aria-hidden="true">🛒</span> Basket
                 <span className="rounded-full bg-blue-600 px-2 py-0.5 text-xs text-white">{count}</span>
@@ -378,6 +383,9 @@ export function Header() {
               </div>
             </div>
 
+            <button type="button" onClick={() => setCurrency(currency === "PKR" ? "USD" : "PKR")} aria-label={`Switch currency. Current currency ${currency}`} className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-extrabold text-slate-700 lg:hidden">
+              ⇄ {currency}
+            </button>
             {/* Mobile Menu Button */}
             <button
               type="button"
