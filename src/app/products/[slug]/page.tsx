@@ -479,7 +479,6 @@ export default async function ProductPage({
             </div>
 
             <ProductPricingPanel
-              productName={product.name}
               productSlug={product.slug}
               plans={product.plans}
               availability={product.availability}
