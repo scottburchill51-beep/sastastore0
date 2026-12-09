@@ -5,13 +5,11 @@ DECLARE
 BEGIN
   SELECT pg_get_functiondef('public.place_store_order_once(text,text,text,text,text,uuid)'::regprocedure)
     INTO v_definition;
-  v_definition := replace(
+  v_definition := regexp_replace(
     v_definition,
-    $$'sadapay',
-       'bank_transfer'$$,
-    $$'sadapay',
-       'bank_transfer',
-       'binance'$$
+    $'sadapay',\s*'bank_transfer'$,
+    $'sadapay', 'bank_transfer', 'binance'$,
+    'g'
   );
   IF position('binance' in v_definition) = 0 THEN
     RAISE EXCEPTION 'Could not update place_store_order_once payment validation';
