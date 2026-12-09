@@ -1,5 +1,5 @@
 -- Binance manual payment only. PKR remains the trusted order currency.
-DO $$
+DO $func$
 DECLARE
   v_definition text;
 BEGIN
@@ -29,7 +29,7 @@ BEGIN
     RAISE EXCEPTION 'Could not update place_store_basket_order_once payment validation';
   END IF;
   EXECUTE v_definition;
-END $$;
+END $func$;
 
 ALTER TABLE public.store_orders
   DROP CONSTRAINT IF EXISTS store_orders_payment_method_check;
