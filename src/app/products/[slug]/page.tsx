@@ -30,11 +30,9 @@ const availabilityMap = {
 } as const;
 
 function formatPrice(value: number) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 2,
-  }).format(value / 280);
+  const pkr = new Intl.NumberFormat("en-PK", { style: "currency", currency: "PKR", maximumFractionDigits: 0 }).format(value);
+  const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value / 280);
+  return `${pkr} / ${usd}`;
 }
 
 function getDiscount(
@@ -581,7 +579,7 @@ export default async function ProductPage({
                               </p>
 
                               <p className="text-xs text-slate-500">
-                                USD
+                                PKR / USD
                               </p>
                             </div>
                           </div>
