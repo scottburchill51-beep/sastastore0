@@ -8,7 +8,7 @@ import {
 } from "react";
 import Link from "next/link";
 
-type PaymentMethod = "sadapay" | "bank_transfer";
+type PaymentMethod = "sadapay" | "bank_transfer" | "binance";
 
 type Props = {
   productSlug: string;
@@ -35,6 +35,11 @@ const accounts = {
     holder: "Shaloom Victor",
     iban: "PK39UNIL0109000330140654",
     number: "1936330140654",
+  },
+  binance: {
+    name: "Binance Pay (Manual)",
+    holder: "Scott Burchill",
+    id: "1083609522",
   },
 };
 
@@ -162,6 +167,7 @@ export default function CheckoutForm({
 }: Props) {
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [countryCode, setCountryCode] = useState("+92");
 
   const [method, setMethod] =
     useState<PaymentMethod>("sadapay");
@@ -192,6 +198,9 @@ export default function CheckoutForm({
     ? Math.round(amount * 0.05 * 100) / 100
     : 0;
   const payableAmount = amount - couponDiscount;
+  const usdAmountText = (payableAmount / 280).toFixed(2);
+  const usdSubtotalText = (amount / 280).toFixed(2);
+  const usdDiscountText = (couponDiscount / 280).toFixed(2);
 
   const storageKey = getCheckoutStorageKey(
     email,
@@ -284,7 +293,7 @@ export default function CheckoutForm({
               items: [{ productSlug, planId, quantity: 1 }],
               couponCode,
               customerName: name.trim(),
-              whatsappNumber: whatsapp.trim(),
+              whatsappNumber: countryCode + whatsapp.replace(/\D/g, ""),
               paymentMethod: method,
               checkoutRequestId,
             }),
@@ -524,23 +533,15 @@ export default function CheckoutForm({
               </span>
             </label>
 
-            <label className="block">
-              <span className="text-sm font-semibold">
-                WhatsApp Number
-              </span>
-
-              <input
-                type="tel"
-                required
-                disabled={Boolean(order) || busy}
-                value={whatsapp}
-                onChange={(e) =>
-                  setWhatsapp(e.target.value)
-                }
-                placeholder="03XXXXXXXXX"
-                className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 disabled:bg-slate-50"
-              />
-            </label>
+            <div>
+              <span className="text-sm font-semibold">WhatsApp Number</span>
+              <div className="mt-2 grid grid-cols-[120px_1fr] gap-2">
+                <select aria-label="Country calling code" value={countryCode} disabled={Boolean(order) || busy} onChange={(e) => setCountryCode(e.target.value)} className="min-w-0 rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm">
+                  <option value="+92">Pakistan +92</option><option value="+971">UAE +971</option><option value="+91">India +91</option><option value="+1">USA/Canada +1</option><option value="+44">UK +44</option><option value="+966">Saudi +966</option><option value="+974">Qatar +974</option><option value="+965">Kuwait +965</option><option value="+968">Oman +968</option><option value="+973">Bahrain +973</option><option value="+880">Bangladesh +880</option><option value="+60">Malaysia +60</option><option value="+61">Australia +61</option>
+                </select>
+                <input type="tel" inputMode="numeric" required disabled={Boolean(order) || busy} value={whatsapp} onChange={(e) => setWhatsapp(e.target.value.replace(/\D/g, ""))} placeholder="Phone number" className="min-w-0 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 disabled:bg-slate-50" />
+              </div>
+            </div>
           </div>
         </section>
 
@@ -555,6 +556,7 @@ export default function CheckoutForm({
               [
                 ["sadapay", "SadaPay"],
                 ["bank_transfer", "UBL Bank Transfer"],
+                ["binance", "Binance Pay"],
               ] as const
             ).map(([value, label]) => (
               <label
@@ -597,28 +599,22 @@ export default function CheckoutForm({
             />
 
             {method === "sadapay" ? (
-              <AccountRow
-                label="SadaPay Number"
-                value={accounts.sadapay.number}
-              />
+              <AccountRow label="SadaPay Number" value={accounts.sadapay.number} />
+            ) : method === "bank_transfer" ? (
+              <>
+                <AccountRow label="IBAN" value={accounts.bank_transfer.iban} />
+                <AccountRow label="Account Number" value={accounts.bank_transfer.number} />
+              </>
             ) : (
               <>
-                <AccountRow
-                  label="IBAN"
-                  value={accounts.bank_transfer.iban}
-                />
-
-                <AccountRow
-                  label="Account Number"
-                  value={accounts.bank_transfer.number}
-                />
+                <AccountRow label="Binance ID" value={accounts.binance.id} />
+                <AccountRow label="Account Name" value={accounts.binance.holder} />
+                <AccountRow label="Transfer Amount — USD" value={"$" + usdAmountText + " USDT"} />
+                <p className="pt-2 text-xs leading-5 text-slate-600">Send USDT to this Binance account, then upload your transaction reference and screenshot. Payment is checked manually; no Binance API or automatic verification is connected.</p>
               </>
             )}
 
-            <AccountRow
-              label="Exact Amount — PKR"
-              value={amountText}
-            />
+            {method !== "binance" && <AccountRow label="Exact Amount — PKR" value={amountText} />}
           </div>
 
           <p className="mt-4 text-sm leading-6 text-slate-600">
@@ -714,7 +710,7 @@ export default function CheckoutForm({
             </p>
 
             <p className={`mt-1 text-xl font-bold ${couponEligible ? "text-slate-400 line-through" : "text-slate-900"}`}>
-              PKR {amountText}
+              ${usdSubtotalText}
             </p>
             {couponEligible && (
               <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
@@ -724,17 +720,17 @@ export default function CheckoutForm({
                 </div>
                 <div className="mt-2 flex justify-between text-sm text-emerald-800">
                   <span>Coupon discount</span>
-                  <strong>− PKR {discountText}</strong>
+                  <strong>− ${usdDiscountText}</strong>
                 </div>
               </div>
             )}
             <p className="mt-4 text-sm font-semibold text-slate-500">Total Amount</p>
             <p className="mt-1 text-3xl font-extrabold text-blue-600">
-              PKR {payableAmountText}
+              ${usdAmountText}
             </p>
             {couponEligible && (
               <p className="mt-2 text-xs text-slate-500">
-                Discount is confirmed again by the server when your order is created.
+                Displayed at 1 USD = PKR 280. Your order remains calculated and stored in PKR. Discount is confirmed by the server.
               </p>
             )}
           </div>
