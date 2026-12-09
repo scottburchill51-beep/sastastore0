@@ -12,7 +12,7 @@ import Link from "next/link";
 
 import { ProductCard } from "@/components/product/ProductCard";
 import type { Product } from "@/types/product";
-import { formatUsd } from "@/lib/currency";
+import { useCurrency } from "@/components/currency/CurrencyProvider";
 
 type DealInfo = {
   discountPercent: number;
@@ -62,11 +62,8 @@ function getBestDeal(product: Product): DealInfo | null {
   return best;
 }
 
-function formatPKR(amount: number) {
-  return formatUsd(amount);
-}
-
 export function DealsCatalog() {
+  const { formatMoney } = useCurrency();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -269,16 +266,16 @@ export function DealsCatalog() {
 
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     <span className="text-xs text-slate-400 line-through">
-                      {formatPKR(deal.originalPrice)}
+                      {formatMoney(deal.originalPrice)}
                     </span>
 
                     <span className="text-sm font-extrabold text-blue-700">
-                      {formatPKR(deal.currentPrice)}
+                      {formatMoney(deal.currentPrice)}
                     </span>
                   </div>
 
                   <p className="mt-2 text-xs font-bold text-emerald-700">
-                    Save {formatPKR(deal.savings)}
+                    Save {formatMoney(deal.savings)}
                   </p>
 
                   <Link
