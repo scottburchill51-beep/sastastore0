@@ -368,7 +368,7 @@ export function Header() {
               </nav>
 
               <button type="button" onClick={() => setCurrency(currency === "PKR" ? "USD" : "PKR")} aria-label={`Switch currency. Current currency ${currency}`} className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-extrabold text-slate-700 transition hover:border-[#267253] hover:bg-[#edf6f0]">
-                <span aria-hidden="true">⇄</span> {currency}
+                <span className={currency === "PKR" ? "text-[#267253]" : "text-slate-500"}>PKR</span><span aria-hidden="true">⇄</span><span className={currency === "USD" ? "text-[#267253]" : "text-slate-500"}>USD</span>
               </button>
               <Link href="/cart" aria-label={`Shopping basket with ${count} items`} className="relative inline-flex shrink-0 items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2.5 text-sm font-extrabold text-blue-700 hover:bg-blue-100">
                 <span aria-hidden="true">🛒</span> Basket
@@ -384,7 +384,7 @@ export function Header() {
             </div>
 
             <button type="button" onClick={() => setCurrency(currency === "PKR" ? "USD" : "PKR")} aria-label={`Switch currency. Current currency ${currency}`} className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-extrabold text-slate-700 lg:hidden">
-              ⇄ {currency}
+              <span className={currency === "PKR" ? "text-[#267253]" : "text-slate-500"}>PKR</span><span aria-hidden="true">⇄</span><span className={currency === "USD" ? "text-[#267253]" : "text-slate-500"}>USD</span>
             </button>
             {/* Mobile Menu Button */}
             <button
