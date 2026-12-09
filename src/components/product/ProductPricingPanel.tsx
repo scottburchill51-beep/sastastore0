@@ -5,7 +5,6 @@ import { useCurrency } from "@/components/currency/CurrencyProvider";
 import type { Product } from "@/types/product";
 
 type ProductPricingPanelProps = {
-  productName: string;
   productSlug: string;
   plans: Product["plans"];
   availability: Product["availability"];
@@ -25,7 +24,6 @@ function getDiscount(priceValue: number, originalPriceValue: number | null | und
 }
 
 export function ProductPricingPanel({
-  productName,
   productSlug,
   plans,
   availability,
