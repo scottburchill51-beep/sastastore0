@@ -7,6 +7,7 @@ import {
   type FormEvent,
 } from "react";
 import Link from "next/link";
+import { useCurrency } from "@/components/currency/CurrencyProvider";
 
 type PaymentMethod = "sadapay" | "bank_transfer" | "binance";
 
@@ -165,6 +166,7 @@ export default function CheckoutForm({
   amount,
   email,
 }: Props) {
+  const { formatMoney } = useCurrency();
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [countryCode, setCountryCode] = useState("+92");
@@ -199,8 +201,6 @@ export default function CheckoutForm({
     : 0;
   const payableAmount = amount - couponDiscount;
   const usdAmountText = (payableAmount / 280).toFixed(2);
-  const usdSubtotalText = (amount / 280).toFixed(2);
-  const usdDiscountText = (couponDiscount / 280).toFixed(2);
 
   const storageKey = getCheckoutStorageKey(
     email,
@@ -710,7 +710,7 @@ export default function CheckoutForm({
             </p>
 
             <p className={`mt-1 text-xl font-bold ${couponEligible ? "text-slate-400 line-through" : "text-slate-900"}`}>
-              Rs. {amount.toLocaleString("en-PK")} / ${usdSubtotalText}
+              {formatMoney(amount)}
             </p>
             {couponEligible && (
               <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
@@ -720,17 +720,17 @@ export default function CheckoutForm({
                 </div>
                 <div className="mt-2 flex justify-between text-sm text-emerald-800">
                   <span>Coupon discount</span>
-                  <strong>− Rs. {couponDiscount.toLocaleString("en-PK")} / ${usdDiscountText}</strong>
+                  <strong>− {formatMoney(couponDiscount)}</strong>
                 </div>
               </div>
             )}
             <p className="mt-4 text-sm font-semibold text-slate-500">Total Amount</p>
             <p className="mt-1 text-3xl font-extrabold text-blue-600">
-              Rs. {payableAmount.toLocaleString("en-PK")} / ${usdAmountText}
+              {formatMoney(payableAmount)}
             </p>
             {couponEligible && (
               <p className="mt-2 text-xs text-slate-500">
-                Displayed in PKR and USD at 1 USD = PKR 280. Your order remains calculated and stored in PKR. Discount is confirmed by the server.
+                Currency display can be changed from the header. Your order remains calculated and stored in PKR. Discount is confirmed by the server.
               </p>
             )}
           </div>
