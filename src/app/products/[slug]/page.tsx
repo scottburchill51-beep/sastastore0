@@ -566,9 +566,6 @@ export default async function ProductPage({
                                 <CurrencyAmount amountPkr={Number(plan.price)} />
                               </p>
 
-                              <p className="text-xs text-slate-500">
-                                Current currency
-                              </p>
                             </div>
                           </div>
 
