@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { useBasket } from "@/components/cart/BasketProvider";
+import { formatUsd } from "@/lib/currency";
 
 type CreatedOrder = { id: string; trackingId: string };
 
@@ -18,7 +19,8 @@ export default function CartClient({ email }: { email: string }) {
   const [couponCopied, setCouponCopied] = useState(false);
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
-  const [method, setMethod] = useState<"sadapay" | "bank_transfer">("sadapay");
+  const [countryCode, setCountryCode] = useState("+92");
+  const [method, setMethod] = useState<"sadapay" | "bank_transfer" | "binance">("sadapay");
   const [reference, setReference] = useState("");
   const [receipt, setReceipt] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
@@ -83,7 +85,7 @@ export default function CartClient({ email }: { email: string }) {
         body: JSON.stringify({
           items: items.map(({ productSlug, planId, quantity }) => ({ productSlug, planId, quantity })),
           couponCode: couponApplied ? "SASTASALE" : "",
-          customerName: name.trim(), whatsappNumber: whatsapp.trim(),
+          customerName: name.trim(), whatsappNumber: countryCode + whatsapp.replace(/\D/g, ""),
           paymentMethod: method, checkoutRequestId: id,
         }),
       });
@@ -135,7 +137,7 @@ export default function CartClient({ email }: { email: string }) {
         <h2 className="text-xl font-black">Your basket</h2>
         <div className="mt-4 divide-y divide-slate-100">
           {items.map((item) => <div key={item.productSlug + item.planId} className="flex flex-wrap items-center justify-between gap-3 py-4">
-            <div className="min-w-0"><p className="font-bold">{item.productName}</p><p className="text-sm text-slate-500">{item.planName} · Rs. {money(item.unitPrice)}</p></div>
+            <div className="min-w-0"><p className="font-bold">{item.productName}</p><p className="text-sm text-slate-500">{item.planName} · {formatUsd(item.unitPrice)}</p></div>
             <div className="flex items-center gap-2">
               <button type="button" aria-label="Decrease quantity" onClick={() => setQuantity(item.productSlug, item.planId, item.quantity - 1)} className="h-8 w-8 rounded-lg border">−</button>
               <span className="w-6 text-center font-bold">{item.quantity}</span>
@@ -151,15 +153,16 @@ export default function CartClient({ email }: { email: string }) {
           <h2 className="text-xl font-black">Customer details</h2>
           <label className="mt-4 block text-sm font-semibold">Full name<input required minLength={2} maxLength={120} value={name} onChange={e => setName(e.target.value)} className="mt-2 w-full rounded-xl border px-4 py-3 font-normal" /></label>
           <label className="mt-4 block text-sm font-semibold">Account email<input readOnly value={email} className="mt-2 w-full rounded-xl border bg-slate-50 px-4 py-3 font-normal" /></label>
-          <label className="mt-4 block text-sm font-semibold">WhatsApp number<input required type="tel" value={whatsapp} onChange={e => setWhatsapp(e.target.value)} placeholder="03XXXXXXXXX" className="mt-2 w-full rounded-xl border px-4 py-3 font-normal" /></label>
+          <div className="mt-4"><label className="block text-sm font-semibold">WhatsApp number</label><div className="mt-2 grid grid-cols-[120px_1fr] gap-2"><select aria-label="Country calling code" value={countryCode} onChange={e => setCountryCode(e.target.value)} className="min-w-0 rounded-xl border px-2 py-3 text-sm"><option value="+92">Pakistan +92</option><option value="+971">UAE +971</option><option value="+91">India +91</option><option value="+1">USA/Canada +1</option><option value="+44">UK +44</option><option value="+966">Saudi +966</option><option value="+974">Qatar +974</option><option value="+965">Kuwait +965</option><option value="+968">Oman +968</option><option value="+973">Bahrain +973</option><option value="+880">Bangladesh +880</option><option value="+60">Malaysia +60</option><option value="+61">Australia +61</option></select><input required type="tel" inputMode="numeric" value={whatsapp} onChange={e => setWhatsapp(e.target.value.replace(/\D/g, ""))} placeholder="Phone number" className="min-w-0 rounded-xl border px-4 py-3 font-normal" /></div></div>
         </section>
         <section className="rounded-3xl border border-slate-200 bg-white p-6">
           <h2 className="text-xl font-black">Payment method</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <label className="flex items-center gap-2 rounded-xl border p-4"><input type="radio" checked={method === "sadapay"} onChange={() => setMethod("sadapay")} /> SadaPay</label>
             <label className="flex items-center gap-2 rounded-xl border p-4"><input type="radio" checked={method === "bank_transfer"} onChange={() => setMethod("bank_transfer")} /> Bank Transfer</label>
+            <label className="flex items-center gap-2 rounded-xl border p-4"><input type="radio" checked={method === "binance"} onChange={() => setMethod("binance")} /> Binance Pay</label>
           </div>
-          <p className="mt-4 text-sm text-slate-600">Use the payment instructions shown in your SastaStore account/payment guide. Pay the discounted total shown in the order summary.</p>
+          {method === "binance" ? <div className="mt-4 rounded-xl bg-blue-50 p-4 text-sm"><p><strong>Binance ID:</strong> 1083609522</p><p><strong>Account name:</strong> Scott Burchill</p><p><strong>Send:</strong> {formatUsd(total)} USDT</p><p className="mt-2 text-xs text-slate-600">Manual payment review only. No Binance API or automatic verification is connected.</p></div> : <p className="mt-4 text-sm text-slate-600">Use the payment instructions shown in your SastaStore account/payment guide. Pay the discounted PKR total shown below.</p>}
         </section>
         <section className="rounded-3xl border border-slate-200 bg-white p-6">
           <h2 className="text-xl font-black">Payment proof</h2>
@@ -168,19 +171,19 @@ export default function CartClient({ email }: { email: string }) {
           <p className="mt-2 text-xs text-slate-500">JPG, PNG or WEBP · Maximum 5 MB</p>
         </section>
         {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</p>}
-        <button disabled={busy} className="w-full rounded-xl bg-blue-600 px-6 py-4 font-extrabold text-white disabled:opacity-50">{busy ? "Submitting basket..." : `Place order · Rs. ${money(total)}`}</button>
+        <button disabled={busy} className="w-full rounded-xl bg-blue-600 px-6 py-4 font-extrabold text-white disabled:opacity-50">{busy ? "Submitting basket..." : `Place order · ${formatUsd(total)}`}</button>
       </form>
     </div>
 
     <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-6 lg:sticky lg:top-24">
       <h2 className="text-xl font-black">Order summary</h2>
-      <div className="mt-5 flex justify-between text-sm"><span>Subtotal</span><strong>Rs. {money(subtotal)}</strong></div>
-      <div className="mt-2 flex justify-between text-sm"><span>Coupon discount</span><strong className="text-emerald-700">− Rs. {money(discount)}</strong></div>
-      <div className="mt-3 border-t pt-4 text-lg font-black flex justify-between"><span>Total</span><span>Rs. {money(total)}</span></div>
+      <div className="mt-5 flex justify-between text-sm"><span>Subtotal</span><strong>{formatUsd(subtotal)}</strong></div>
+      <div className="mt-2 flex justify-between text-sm"><span>Coupon discount</span><strong className="text-emerald-700">− {formatUsd(discount)}</strong></div>
+      <div className="mt-3 border-t pt-4 text-lg font-black flex justify-between"><span>Total</span><span>{formatUsd(total)}</span></div>
       <div className="mt-6 rounded-2xl bg-blue-50 p-4">
         <p className="font-black">Christmas offer</p>
         <div className="mt-1 flex flex-wrap items-center gap-2"><span className="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-sm font-extrabold tracking-wide text-blue-800">SASTASALE</span><button type="button" onClick={copyCoupon} className="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100">{couponCopied ? "Copied!" : "Copy code"}</button></div>
-        <p className="mt-2 text-xs text-slate-600">5% off when the server-verified basket subtotal is at least Rs.3,000.</p>
+        <p className="mt-2 text-xs text-slate-600">5% off when the server-verified basket subtotal is at least PKR 3,000. Display rate: 1 USD = PKR 280.</p>
         <div className="mt-3 flex gap-2">
           <input aria-label="Coupon code" value={coupon} onChange={e => { setCoupon(e.target.value.toUpperCase()); setCouponApplied(false); setCouponMessage(""); }} placeholder="SASTASALE" className="min-w-0 flex-1 rounded-lg border bg-white px-3 py-2 text-sm" />
           <button type="button" onClick={applyCoupon} className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-bold text-white">Apply</button>
