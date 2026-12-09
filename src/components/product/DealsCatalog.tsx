@@ -12,6 +12,7 @@ import Link from "next/link";
 
 import { ProductCard } from "@/components/product/ProductCard";
 import type { Product } from "@/types/product";
+import { formatUsd } from "@/lib/currency";
 
 type DealInfo = {
   discountPercent: number;
@@ -62,9 +63,7 @@ function getBestDeal(product: Product): DealInfo | null {
 }
 
 function formatPKR(amount: number) {
-  return `PKR ${amount.toLocaleString("en-PK", {
-    maximumFractionDigits: 2,
-  })}`;
+  return formatUsd(amount);
 }
 
 export function DealsCatalog() {
