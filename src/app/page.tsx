@@ -105,7 +105,7 @@ export default async function HomePage() {
               </div>
               <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-xs font-semibold text-[#64748b]">
                 <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#267253]" /> Product details before ordering</span>
-                <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#267253]" /> Prices in USD</span>
+                <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-[#267253]" /> Prices in Rs. and USD</span>
               </div>
             </div>
 
