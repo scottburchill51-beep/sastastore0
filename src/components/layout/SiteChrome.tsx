@@ -9,6 +9,7 @@ import { BasketProvider } from "@/components/cart/BasketProvider";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { Preloader } from "@/components/layout/Preloader";
+import { CurrencyProvider } from "@/components/currency/CurrencyProvider";
 
 export function SiteChrome({
   children,
@@ -41,6 +42,7 @@ export function SiteChrome({
 
   return (
     <>
+      <CurrencyProvider>
       <BasketProvider>
         <Preloader />
         <Header />
@@ -48,6 +50,7 @@ export function SiteChrome({
         <Footer />
         <FloatingWhatsApp />
       </BasketProvider>
+      </CurrencyProvider>
     </>
   );
 }
