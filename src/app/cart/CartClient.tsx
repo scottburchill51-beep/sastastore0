@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { useBasket } from "@/components/cart/BasketProvider";
-import { formatUsd } from "@/lib/currency";
+import { formatUsd, formatUsdOnly } from "@/lib/currency";
 
 type CreatedOrder = { id: string; trackingId: string };
 
@@ -162,7 +162,7 @@ export default function CartClient({ email }: { email: string }) {
             <label className="flex items-center gap-2 rounded-xl border p-4"><input type="radio" checked={method === "bank_transfer"} onChange={() => setMethod("bank_transfer")} /> Bank Transfer</label>
             <label className="flex items-center gap-2 rounded-xl border p-4"><input type="radio" checked={method === "binance"} onChange={() => setMethod("binance")} /> Binance Pay</label>
           </div>
-          {method === "binance" ? <div className="mt-4 rounded-xl bg-blue-50 p-4 text-sm"><p><strong>Binance ID:</strong> 1083609522</p><p><strong>Account name:</strong> Scott Burchill</p><p><strong>Send:</strong> {formatUsd(total)} USDT</p><p className="mt-2 text-xs text-slate-600">Manual payment review only. No Binance API or automatic verification is connected.</p></div> : <p className="mt-4 text-sm text-slate-600">Use the payment instructions shown in your SastaStore account/payment guide. Pay the discounted PKR total shown below.</p>}
+          {method === "binance" ? <div className="mt-4 rounded-xl bg-blue-50 p-4 text-sm"><p><strong>Binance ID:</strong> 1083609522</p><p><strong>Account name:</strong> Scott Burchill</p><p><strong>Send:</strong> {formatUsdOnly(total)} USDT</p><p className="mt-2 text-xs text-slate-600">Manual payment review only. No Binance API or automatic verification is connected.</p></div> : <p className="mt-4 text-sm text-slate-600">Use the payment instructions shown in your SastaStore account/payment guide. Pay the discounted PKR total shown below.</p>}
         </section>
         <section className="rounded-3xl border border-slate-200 bg-white p-6">
           <h2 className="text-xl font-black">Payment proof</h2>
