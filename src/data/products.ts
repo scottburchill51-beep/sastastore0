@@ -537,14 +537,14 @@ export const products: Product[] = [
     coverImage: "/products/lovable-lite/cover.webp",
     plans: [
       {
-        id: "50-credits",
+        id: "lovable-pro-50-credits",
         name: "50 Credits",
         duration: "1 Month",
         price: 1200,
         details: ["50 monthly credits", "5 bonus daily credits", "Custom domains", "Build apps and websites", "Change the supplied email and password within 30 minutes"],
       },
       {
-        id: "100-credits",
+        id: "lovable-pro-100-credits",
         name: "100 Credits",
         duration: "1 Month",
         price: 1700,
