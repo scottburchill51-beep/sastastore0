@@ -10,7 +10,7 @@ import { RecentOrderToast } from "@/components/product/RecentOrderToast";
 import { Container } from "@/components/ui/Container";
 import { storeProducts } from "@/lib/store-backend";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
-import { formatUsd } from "@/lib/currency";
+import { CurrencyAmount } from "@/components/currency/CurrencyProvider";
 
 export const metadata = {
   title: "AI Tools & Digital Subscriptions in Pakistan | SastaStore",
@@ -33,10 +33,6 @@ const benefits = [
   { icon: MessageCircle, title: "WhatsApp ordering", text: "Talk to our team to confirm your order." },
   { icon: Headphones, title: "Customer assistance", text: "Get help choosing the right digital product." },
 ];
-
-function formatPrice(price: number) {
-  return new Intl.NumberFormat("en-PK").format(price);
-}
 
 export default async function HomePage() {
   const products = await storeProducts();
@@ -187,7 +183,7 @@ export default async function HomePage() {
                     {spotlightProduct.features.slice(0, 3).map((feature) => <span key={feature} className="inline-flex items-center gap-1.5 rounded-lg border border-[#dce8df] bg-white px-3 py-2 text-[11px] font-semibold text-[#267253]"><CheckCircle2 className="h-3.5 w-3.5 text-[#267253]" />{feature}</span>)}
                   </div>
                   <div className="mt-6 flex flex-col gap-4 border-t border-[#dfe7dc] pt-5 sm:flex-row sm:items-center sm:justify-between">
-                    <div><p className="text-[10px] font-bold uppercase tracking-wider text-[#8a968b]">Starting from</p><p className="mt-1 text-2xl font-black text-[#267253]">{formatUsd(Math.min(...spotlightProduct.plans.map((plan) => plan.price)))}</p></div>
+                    <div><p className="text-[10px] font-bold uppercase tracking-wider text-[#8a968b]">Starting from</p><p className="mt-1 text-2xl font-black text-[#267253]"><CurrencyAmount amountPkr={Math.min(...spotlightProduct.plans.map((plan) => plan.price))} /></p></div>
                     <Link href={`/products/${encodeURIComponent(spotlightProduct.slug)}`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#edf6f0] px-6 py-3.5 text-sm font-extrabold text-[#17372e] transition hover:-translate-y-0.5 hover:bg-[#267253]">View product details <ArrowRight className="h-4 w-4 text-[#267253]" /></Link>
                   </div>
                 </div>
