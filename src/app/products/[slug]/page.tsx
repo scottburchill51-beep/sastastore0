@@ -574,7 +574,7 @@ export default async function ProductPage({
                               )}
 
                               <p className="mt-1 text-2xl font-extrabold text-blue-600">
-                                Rs.{" "}
+                                {"$"}{" "}
                                 {formatPrice(
                                   Number(plan.price),
                                 )}
