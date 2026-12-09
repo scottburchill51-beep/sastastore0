@@ -30,9 +30,11 @@ const availabilityMap = {
 } as const;
 
 function formatPrice(value: number) {
-  return new Intl.NumberFormat("en-PK", {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
     maximumFractionDigits: 2,
-  }).format(value);
+  }).format(value / 280);
 }
 
 function getDiscount(
@@ -230,8 +232,8 @@ export default async function ProductPage({
       "@type": "Offer",
       name: plan.name,
       url: productUrl,
-      priceCurrency: "PKR",
-      price: plan.price,
+      priceCurrency: "USD",
+      price: Number((Number(plan.price) / 280).toFixed(2)),
       availability:
         plan.available === false || product.availability === "out-of-stock"
           ? "https://schema.org/OutOfStock"
@@ -564,7 +566,7 @@ export default async function ProductPage({
                             <div className="text-right">
                               {discount && (
                                 <p className="text-xs text-slate-400 line-through">
-                                  Rs.{" "}
+                                  {"$"}{" "}
                                   {formatPrice(
                                     discount.originalPrice,
                                   )}
@@ -579,7 +581,7 @@ export default async function ProductPage({
                               </p>
 
                               <p className="text-xs text-slate-500">
-                                PKR
+                                USD
                               </p>
                             </div>
                           </div>
@@ -587,7 +589,7 @@ export default async function ProductPage({
                           {discount && (
                             <div className="mt-4 rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3">
                               <p className="text-sm font-bold text-emerald-700">
-                                You save Rs.{" "}
+                                You save ${" "}
                                 {formatPrice(
                                   discount.savings,
                                 )}
