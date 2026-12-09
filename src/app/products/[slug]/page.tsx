@@ -6,6 +6,7 @@ import { cache } from "react";
 
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductLogo } from "@/components/product/ProductLogo";
+import { CurrencyAmount } from "@/components/currency/CurrencyProvider";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
 import { backend, getSession } from "@/lib/store-backend";
