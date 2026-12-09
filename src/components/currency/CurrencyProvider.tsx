@@ -1,11 +1,11 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { PKR_PER_USD } from "@/lib/currency";
 
 export type Currency = "PKR" | "USD";
 type CurrencyContextValue = { currency: Currency; setCurrency: (currency: Currency) => void; formatMoney: (amountPkr: number) => string };
 const CurrencyContext = createContext<CurrencyContextValue | null>(null);
-const RATE = 280;
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {
   const [currency, setCurrencyState] = useState<Currency>("PKR");
@@ -23,7 +23,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     style: "currency",
     currency,
     maximumFractionDigits: currency === "PKR" ? 0 : 2,
-  }).format(currency === "PKR" ? amountPkr : amountPkr / RATE);
+  }).format(currency === "PKR" ? amountPkr : amountPkr / PKR_PER_USD);
   const value = useMemo(() => ({ currency, setCurrency, formatMoney }), [currency]);
   return <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>;
 }
