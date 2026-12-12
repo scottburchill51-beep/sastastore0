@@ -6,6 +6,7 @@ import { ProductLogo } from "@/components/product/ProductLogo";
 import { FloatingToolsHero } from "@/components/product/FloatingToolsHero";
 import { ProductCatalog } from "@/components/product/ProductCatalog";
 import { RecentOrderToast } from "@/components/product/RecentOrderToast";
+import { ScrollRevealObserver } from "@/components/ui/ScrollRevealObserver";
 import { Container } from "@/components/ui/Container";
 import { storeProducts } from "@/lib/store-backend";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
@@ -46,6 +47,7 @@ export default async function HomePage() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#f6f8f6] text-[#17372e]">
       <RecentOrderToast />
+      <ScrollRevealObserver />
       <div className="border-b border-[#dce8df] bg-[#edf6f0] text-[#17372e]">
         <Container>
           <div className="overflow-hidden py-1">
@@ -75,7 +77,7 @@ export default async function HomePage() {
         </Container>
       </div>
 
-      <section className="relative overflow-hidden bg-[#edf6f0] text-[#17372e]">
+      <section data-reveal className="relative overflow-hidden bg-[#edf6f0] text-[#17372e]">
         <Container>
           <div className="relative grid min-h-[530px] items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.04fr_.96fr] lg:py-24">
             <div className="animate-fade-up max-w-2xl">
@@ -111,7 +113,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section className="bg-[#102f28] py-7 text-white sm:py-9">
+      <section data-reveal className="bg-[#102f28] py-7 text-white sm:py-9">
         <Container>
             <div className="grid gap-6 rounded-3xl border border-white/15 bg-gradient-to-r from-[#17483a] via-[#123b32] to-[#173c56] p-6 shadow-xl sm:p-10 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
               <div>
@@ -133,7 +135,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section className="relative z-10 -mt-1 border-b border-[#dce8df] bg-white py-5 shadow-[0_8px_24px_rgba(18,59,50,.05)]">
+      <section data-reveal className="relative z-10 -mt-1 border-b border-[#dce8df] bg-white py-5 shadow-[0_8px_24px_rgba(18,59,50,.05)]">
         <Container>
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 sm:gap-7">
             <div className="flex items-start gap-3 border-r border-[#dce8df] pr-3 sm:pl-2">
@@ -165,7 +167,7 @@ export default async function HomePage() {
       <BrandLogoMarquee />
 
       {spotlightProduct && (
-        <section className="bg-white py-12 sm:py-16">
+        <section data-reveal className="bg-white py-12 sm:py-16">
           <Container>
             <div className="overflow-hidden rounded-[1.5rem] border border-[#dfe7dc] bg-[#f6f8f6] shadow-sm">
               <div className="grid items-center gap-7 p-6 sm:p-9 lg:grid-cols-[.85fr_1.15fr] lg:p-11">
@@ -192,7 +194,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="bg-[#f6f8f6] py-14 sm:py-16">
+      <section data-reveal className="bg-[#f6f8f6] py-14 sm:py-16">
         <Container>
           <div className="flex items-end justify-between gap-4">
             <div><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#267253]">Find what you need</p><h2 className="mt-2 text-2xl font-black tracking-tight text-[#17372e] sm:text-3xl">Shop by category</h2><p className="mt-2 text-sm text-[#64748b]">Browse tools by the way you work.</p></div>
@@ -211,7 +213,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section id="popular-products" className="scroll-mt-24 border-y border-[#dce8df] bg-[#edf6f0] py-14 text-[#17372e] sm:py-16">
+      <section data-reveal id="popular-products" className="scroll-mt-24 border-y border-[#dce8df] bg-[#edf6f0] py-14 text-[#17372e] sm:py-16">
         <Container>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#267253]">Live store catalogue</p><h2 className="mt-2 text-2xl font-black tracking-tight text-[#17372e] sm:text-3xl">Explore digital products</h2><p className="mt-2 text-sm text-[#64748b]">Browse the latest products, compare plans and filter by category or price.</p></div>
@@ -221,7 +223,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section className="bg-[#f6f8f6] py-14 sm:py-16">
+      <section data-reveal className="bg-[#f6f8f6] py-14 sm:py-16">
         <Container>
           <div className="relative overflow-hidden rounded-[1.5rem] bg-[#edf6f0] px-6 py-9 text-[#17372e] sm:px-10 sm:py-12">
             <div className="absolute -right-10 -top-20 h-64 w-64 rounded-full border border-[#dce8df]" />
@@ -234,7 +236,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section className="border-y border-[#dce8df] bg-white py-14 sm:py-16">
+      <section data-reveal className="border-y border-[#dce8df] bg-white py-14 sm:py-16">
         <Container>
           <div className="mx-auto max-w-2xl text-center"><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#267253]">Why SastaStore</p><h2 className="mt-2 text-2xl font-black text-[#17372e] sm:text-3xl">A simple way to shop digital</h2><p className="mt-3 text-sm leading-7 text-[#64748b]">Know what you are selecting, confirm the details and get help when you need it.</p></div>
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -243,7 +245,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section className="border-y border-[#dce8df] bg-white py-14 sm:py-16">
+      <section data-reveal className="border-y border-[#dce8df] bg-white py-14 sm:py-16">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#267253]">Quick answers</p>
@@ -269,7 +271,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section className="bg-[#f6f8f6] py-12 sm:py-14">
+      <section data-reveal className="bg-[#f6f8f6] py-12 sm:py-14">
         <Container>
           <div className="flex flex-col items-center justify-between gap-5 rounded-2xl border border-[#dfe7dc] bg-white p-6 text-center shadow-sm sm:flex-row sm:text-left sm:p-8">
             <div><h2 className="text-xl font-black text-[#17372e]">Need help finding the right tool?</h2><p className="mt-2 text-sm text-[#64748b]">Tell us what you need and our team can help you compare available options.</p></div>
