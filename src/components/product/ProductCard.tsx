@@ -36,7 +36,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     window.setTimeout(() => setAdded(false), 1400);
   }
 
-  return <article className="group relative flex h-full min-h-[520px] sm:min-h-[590px] min-w-0 flex-col overflow-hidden rounded-2xl border border-[#dce8df] bg-white p-3 shadow-[0_8px_30px_rgba(16,45,34,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#9bc9ad] hover:shadow-[0_20px_55px_rgba(18,59,53,0.13)] sm:rounded-[24px] sm:p-6">
+  return <article className="product-card-motion group relative flex h-full min-h-[520px] sm:min-h-[590px] min-w-0 flex-col overflow-hidden rounded-2xl border border-[#dce8df] bg-white p-3 shadow-[0_8px_30px_rgba(16,45,34,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#9bc9ad] hover:shadow-[0_20px_55px_rgba(18,59,53,0.13)] sm:rounded-[24px] sm:p-6">
     <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gradient-to-br from-emerald-100/70 to-[#f5ce78]/20 blur-3xl" />
     <div className="relative flex h-[76px] shrink-0 items-start justify-between gap-1.5 sm:h-[88px] sm:gap-3">
       <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#dce8df] bg-gradient-to-br from-[#edf6f0] to-white p-1 shadow-sm sm:h-[76px] sm:w-[76px] sm:rounded-2xl sm:p-2">
