@@ -43,7 +43,7 @@ export function CourseCatalog() {
         <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {filteredCourses.map((course, index) => {
             const message = encodeURIComponent(`Hi SastaStore, I would like to ask about access to: ${course.title}`);
-            const accessUrl = `https://wa.me/923136093501?text=${message}`;
+            const accessUrl = `https://wa.me/923234320196?text=${message}`;
             const imageSrc = failedImages.includes(course.slug) ? getCourseImage(course.category) : course.imageUrl;
             return (
               <article key={course.slug} className="group flex min-h-[390px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111318] transition duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-[0_18px_55px_rgba(0,0,0,0.28)]">
