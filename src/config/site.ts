@@ -7,8 +7,8 @@ export const siteConfig = {
   email: "scottburchill51@gmail.com",
 
   whatsapp: {
-    number: "923364208037",
-    display: "+92 336 4208037",
+    number: "923234320196",
+    display: "+92 323 4320196",
   },
 
   navigation: [
