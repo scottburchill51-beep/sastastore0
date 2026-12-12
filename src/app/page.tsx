@@ -4,7 +4,6 @@ import { ArrowRight, BadgeCheck, BookOpen, CheckCircle2, ChevronRight, Headphone
 import { BrandLogoMarquee } from "@/components/product/BrandLogoMarquee";
 import { ProductLogo } from "@/components/product/ProductLogo";
 import { FloatingToolsHero } from "@/components/product/FloatingToolsHero";
-import { SmartProductSearch } from "@/components/product/SmartProductSearch";
 import { ProductCatalog } from "@/components/product/ProductCatalog";
 import { RecentOrderToast } from "@/components/product/RecentOrderToast";
 import { Container } from "@/components/ui/Container";
@@ -91,9 +90,6 @@ export default async function HomePage() {
               <p className="mt-6 max-w-xl text-sm leading-7 text-[#64748b] sm:text-base sm:leading-8">
                 Find the digital tools you need for creating, working and growing. Explore available plans, compare options and order with help from our team.
               </p>
-              <div className="mt-7 max-w-xl rounded-2xl bg-white p-2 shadow-[0_12px_32px_rgba(18,59,50,.08)]">
-                <SmartProductSearch />
-              </div>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a href="#popular-products" className="button-shine inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#267253] px-6 py-3 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[#267253]">
                   Browse Products <ArrowRight className="h-4 w-4" />
