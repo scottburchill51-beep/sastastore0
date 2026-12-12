@@ -143,7 +143,7 @@ export default function CoursesPage() {
               </p>
             </div>
             <a
-              href="https://wa.me/923136093501?text=Hi%20SastaStore%2C%20I%20need%20help%20with%20the%20courses%20library."
+              href="https://wa.me/923234320196?text=Hi%20SastaStore%2C%20I%20need%20help%20with%20the%20courses%20library."
               target="_blank"
               rel="noreferrer"
               className="shrink-0 rounded-xl bg-[#123b32] px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#1c5746] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
