@@ -964,22 +964,32 @@ export const products: Product[] = [
     name: "Amazon Prime Video",
     slug: "amazon-prime-video",
     category: "entertainment",
-    shortDescription: "Amazon Prime Video monthly access.",
+    shortDescription: "Amazon Prime Video 1-month access with private and shared account options.",
     description:
-      "Get Amazon Prime Video streaming access with a 1-month plan.",
+      "Choose a private Amazon Prime Video account with 5 profiles or a shared account. Both plans include 1-month access.",
     logo: "/products/amazon-prime-video/logo.webp",
     coverImage: "/products/amazon-prime-video/cover.webp",
     plans: [
       {
-        id: "1-month",
-        name: "1 Month",
+        id: "shared",
+        name: "Shared Account",
         duration: "1 Month",
-        price: 350,
+        price: 200,
+        warranty: "20 days",
+      },
+      {
+        id: "private",
+        name: "Private Account - 5 Profiles",
+        duration: "1 Month",
+        price: 550,
+        warranty: "20 days",
+        details: ["Private account", "5 profiles"],
       },
     ],
     features: [
       "1-month access",
-      "Premium streaming",
+      "Private account with 5 profiles",
+      "Shared account option",
       "Digital delivery",
     ],
     availability: "available",
@@ -989,7 +999,7 @@ export const products: Product[] = [
     seo: {
       title: "Amazon Prime Video Pakistan | SastaStore",
       description:
-        "Buy Amazon Prime Video 1-month access from SastaStore.",
+        "Buy Amazon Prime Video private or shared 1-month access from SastaStore.",
     },
   },
 
