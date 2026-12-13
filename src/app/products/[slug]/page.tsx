@@ -558,24 +558,10 @@ export default async function ProductPage({
 
                             <div className="text-right">
                               {discount && (
-                                <p className="text-xs text-slate-400 line-through">
-                                  Rs.{" "}
-                                  {formatPrice(
-                                    discount.originalPrice,
-                                  )}
-                                </p>
+                                <p className="text-xs text-slate-400 line-through"><CurrencyPrice amount={discount.originalPrice} /></p>
                               )}
 
-                              <p className="mt-1 text-2xl font-extrabold text-blue-600">
-                                Rs.{" "}
-                                {formatPrice(
-                                  Number(plan.price),
-                                )}
-                              </p>
-
-                              <p className="text-xs text-slate-500">
-                                PKR
-                              </p>
+                              <p className="mt-1 text-2xl font-extrabold text-blue-600"><CurrencyPrice amount={Number(plan.price)} /></p>
                             </div>
                           </div>
 
