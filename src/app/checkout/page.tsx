@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { backend, getSession } from "@/lib/store-backend";
 
 import CheckoutForm from "./CheckoutForm";
+import { products as preparedProducts } from "@/data/products";
 
 export const dynamic = "force-dynamic";
 
@@ -115,32 +116,18 @@ export default async function CheckoutPage({
 
   let product: ProductData | undefined;
 
-  try {
-    const query = new URLSearchParams({
-      slug: `eq.${slug}`,
-      select: "payload",
-      limit: "1",
-    });
-
-    const response = await backend(
-      `/rest/v1/store_products?${query}`,
-      {},
-      token,
-    );
-
-    if (!response.ok) {
-      throw new Error("Product lookup failed");
+  if (process.env.VERCEL_ENV === "preview") {
+    product = preparedProducts.find((item) => item.slug === slug);
+  } else {
+    try {
+      const query = new URLSearchParams({ slug: "eq." + slug, select: "payload", limit: "1" });
+      const response = await backend("/rest/v1/store_products?" + query.toString(), {}, token);
+      if (!response.ok) throw new Error("Product lookup failed");
+      const rows = await response.json();
+      product = Array.isArray(rows) ? rows[0]?.payload : undefined;
+    } catch {
+      return <Unavailable message="We could not verify this product right now. Please try again later or contact support." />;
     }
-
-    const rows = await response.json();
-
-    product = Array.isArray(rows)
-      ? rows[0]?.payload
-      : undefined;
-  } catch {
-    return (
-      <Unavailable message="We could not verify this product right now. Please try again later or contact support." />
-    );
   }
 
   if (
@@ -281,6 +268,7 @@ export default async function CheckoutPage({
               planName={plan.name || planId}
               amount={amount}
               email={user.email || ""}
+              previewMode={process.env.VERCEL_ENV === "preview"}
             />
           </section>
 
