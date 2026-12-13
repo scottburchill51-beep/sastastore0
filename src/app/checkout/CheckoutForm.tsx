@@ -36,6 +36,10 @@ const accounts = {
     iban: "PK39UNIL0109000330140654",
     number: "1936330140654",
   },
+  binance: {
+    name: "Binance Pay",
+    holder: "Request current receiving details on WhatsApp",
+  },
 };
 
 function CopyButton({ value }: { value: string }) {
