@@ -37,7 +37,7 @@ export default async function HomePage() {
   const products = await storeProducts();
   const featuredProducts = products.filter((product) => product.featured || product.popular).slice(0, 6);
   const floatingProducts = products.slice(0, 10);
-  const spotlightProduct = featuredProducts[0];
+  const spotlightProduct = products.find((product) => product.slug === "netflix") ?? featuredProducts[0];
   const inStockCount = products.filter((product) => product.availability !== "out-of-stock").length;
   const whatsappUrl = createWhatsAppUrl("Hello SastaStore, I want help choosing a digital product.");
   return (
@@ -174,9 +174,9 @@ export default async function HomePage() {
                 <div>
                   <p className="inline-flex items-center gap-2 rounded-full bg-[#267253]/25 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.16em] text-[#123b32]"><Sparkles className="h-3.5 w-3.5" /> Featured pick</p>
                   <h2 className="mt-4 text-2xl font-black tracking-tight text-[#17372e] sm:text-3xl">{spotlightProduct.name}</h2>
-                  <p className="mt-3 max-w-xl text-sm leading-7 text-[#64748b]">{spotlightProduct.description}</p>
+                  <p className="mt-3 max-w-xl text-sm leading-7 text-[#64748b]">{spotlightProduct.slug === "netflix" ? "Choose the Netflix plan that suits your entertainment needs, with full-account and shared single-screen options." : spotlightProduct.description}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
-                    {spotlightProduct.features.slice(0, 3).map((feature) => <span key={feature} className="inline-flex items-center gap-1.5 rounded-lg border border-[#dce8df] bg-white px-3 py-2 text-[11px] font-semibold text-[#267253]"><CheckCircle2 className="h-3.5 w-3.5 text-[#267253]" />{feature}</span>)}
+                    {(spotlightProduct.slug === "netflix" ? ["Multiple plan options", "Digital delivery", "WhatsApp order support"] : spotlightProduct.features.slice(0, 3)).map((feature) => <span key={feature} className="inline-flex items-center gap-1.5 rounded-lg border border-[#dce8df] bg-white px-3 py-2 text-[11px] font-semibold text-[#267253]"><CheckCircle2 className="h-3.5 w-3.5 text-[#267253]" />{feature}</span>)}
                   </div>
                   <div className="mt-6 flex flex-col gap-4 border-t border-[#dfe7dc] pt-5 sm:flex-row sm:items-center sm:justify-between">
                     <div><p className="text-[10px] font-bold uppercase tracking-wider text-[#8a968b]">Starting from</p><p className="mt-1 text-2xl font-black text-[#267253]"><CurrencyPrice amount={Math.min(...spotlightProduct.plans.map((plan) => plan.price))} /></p></div>
