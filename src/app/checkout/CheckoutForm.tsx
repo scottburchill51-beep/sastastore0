@@ -39,7 +39,8 @@ const accounts = {
   },
   binance: {
     name: "Binance Pay",
-    holder: "Request current receiving details on WhatsApp",
+    holder: "Scott Burchill",
+    payId: "1083609522",
   },
 };
 
@@ -606,10 +607,10 @@ export default function CheckoutForm({
             </h3>
 
             {method === "binance" ? (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
-                Request the current Binance Pay ID or QR from SastaStore before sending funds.{" "}
-                <a href="https://wa.me/923234320196?text=Please%20share%20SastaStore%20Binance%20Pay%20details." target="_blank" rel="noreferrer" className="font-extrabold underline">Get Binance details on WhatsApp</a>
-              </div>
+              <>
+                <AccountRow label="Account Title" value={accounts.binance.holder} />
+                <AccountRow label="Binance Pay ID" value={accounts.binance.payId} />
+              </>
             ) : (
               <>
                 <AccountRow label="Account Title" value={accounts[method].holder} />
@@ -632,9 +633,10 @@ export default function CheckoutForm({
 
           <p className="mt-4 text-sm leading-6 text-slate-600">
             Send the exact PKR amount using your
-            chosen method. For Binance Pay, request the current receiving details first. Keep the transaction
-            reference and payment screenshot
-            for verification.
+            chosen method. For Binance Pay, use the
+            account title and Pay ID shown above.
+            Keep the transaction reference and payment
+            screenshot for verification.
           </p>
         </section>
 
