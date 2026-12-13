@@ -11,6 +11,7 @@ import { siteConfig } from "@/config/site";
 import { backend, getSession } from "@/lib/store-backend";
 import { products as preparedProducts } from "@/data/products";
 import type { Product } from "@/types/product";
+import { CurrencyPrice } from "@/components/currency/CurrencyProvider";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -28,12 +29,6 @@ const availabilityMap = {
   limited: "https://schema.org/LimitedAvailability",
   "out-of-stock": "https://schema.org/OutOfStock",
 } as const;
-
-function formatPrice(value: number) {
-  return new Intl.NumberFormat("en-PK", {
-    maximumFractionDigits: 2,
-  }).format(value);
-}
 
 function getDiscount(
   priceValue: number,
@@ -587,10 +582,7 @@ export default async function ProductPage({
                           {discount && (
                             <div className="mt-4 rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3">
                               <p className="text-sm font-bold text-emerald-700">
-                                You save Rs.{" "}
-                                {formatPrice(
-                                  discount.savings,
-                                )}
+                                You save <CurrencyPrice amount={discount.savings} />
                               </p>
                             </div>
                           )}
