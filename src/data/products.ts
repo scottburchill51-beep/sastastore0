@@ -285,7 +285,7 @@ export const products: Product[] = [
         id: "chatgpt-plus-monthly",
         name: "ChatGPT Plus Monthly",
         duration: "1 Month",
-        price: 2500,
+        price: 2800,
         warranty: "20 days",
         details: ["Email and password provided", "2FA key provided", "Personal email activation or ready-made account available"],
       },
