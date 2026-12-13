@@ -8,7 +8,7 @@ import {
 } from "react";
 import Link from "next/link";
 
-type PaymentMethod = "sadapay" | "bank_transfer";
+type PaymentMethod = "sadapay" | "bank_transfer" | "binance";
 
 type Props = {
   productSlug: string;
@@ -162,6 +162,8 @@ export default function CheckoutForm({
 }: Props) {
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [countryCode, setCountryCode] = useState("+92");
+  const fullWhatsappNumber = countryCode + whatsapp.replace(/\D/g, "").replace(/^0+/, "");
 
   const [method, setMethod] =
     useState<PaymentMethod>("sadapay");
@@ -284,7 +286,7 @@ export default function CheckoutForm({
               items: [{ productSlug, planId, quantity: 1 }],
               couponCode,
               customerName: name.trim(),
-              whatsappNumber: whatsapp.trim(),
+              whatsappNumber: fullWhatsappNumber,
               paymentMethod: method,
               checkoutRequestId,
             }),
@@ -529,17 +531,18 @@ export default function CheckoutForm({
                 WhatsApp Number
               </span>
 
-              <input
-                type="tel"
-                required
-                disabled={Boolean(order) || busy}
-                value={whatsapp}
-                onChange={(e) =>
-                  setWhatsapp(e.target.value)
-                }
-                placeholder="03XXXXXXXXX"
-                className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 disabled:bg-slate-50"
-              />
+              <div className="mt-2 grid grid-cols-[125px_1fr] gap-2">
+                <select aria-label="Country calling code" value={countryCode} disabled={Boolean(order) || busy} onChange={(e) => setCountryCode(e.target.value)} className="min-w-0 rounded-xl border border-slate-200 bg-white px-2 py-3 text-sm outline-none focus:border-blue-500">
+                  <option value="+92">Pakistan +92</option>
+                  <option value="+971">UAE +971</option>
+                  <option value="+44">UK +44</option>
+                  <option value="+1">US/Canada +1</option>
+                  <option value="+966">Saudi +966</option>
+                  <option value="+61">Australia +61</option>
+                </select>
+                <input type="tel" inputMode="numeric" required minLength={7} maxLength={15} pattern="[0-9]{7,15}" disabled={Boolean(order) || busy} value={whatsapp} onChange={(e) => setWhatsapp(e.target.value.replace(/\D/g, ""))} placeholder="Mobile number" className="min-w-0 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 disabled:bg-slate-50" />
+              </div>
+              <span className="mt-1 block text-xs text-slate-500">Enter the number without the country code or leading zero.</span>
             </label>
           </div>
         </section>
@@ -555,6 +558,7 @@ export default function CheckoutForm({
               [
                 ["sadapay", "SadaPay"],
                 ["bank_transfer", "UBL Bank Transfer"],
+                ["binance", "Binance Pay"],
               ] as const
             ).map(([value, label]) => (
               <label
@@ -591,27 +595,22 @@ export default function CheckoutForm({
               {accounts[method].name}
             </h3>
 
-            <AccountRow
-              label="Account Title"
-              value={accounts[method].holder}
-            />
-
-            {method === "sadapay" ? (
-              <AccountRow
-                label="SadaPay Number"
-                value={accounts.sadapay.number}
-              />
+            {method === "binance" ? (
+              <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+                Request the current Binance Pay ID or QR from SastaStore before sending funds.{" "}
+                <a href="https://wa.me/923234320196?text=Please%20share%20SastaStore%20Binance%20Pay%20details." target="_blank" rel="noreferrer" className="font-extrabold underline">Get Binance details on WhatsApp</a>
+              </div>
             ) : (
               <>
-                <AccountRow
-                  label="IBAN"
-                  value={accounts.bank_transfer.iban}
-                />
-
-                <AccountRow
-                  label="Account Number"
-                  value={accounts.bank_transfer.number}
-                />
+                <AccountRow label="Account Title" value={accounts[method].holder} />
+                {method === "sadapay" ? (
+                  <AccountRow label="SadaPay Number" value={accounts.sadapay.number} />
+                ) : (
+                  <>
+                    <AccountRow label="IBAN" value={accounts.bank_transfer.iban} />
+                    <AccountRow label="Account Number" value={accounts.bank_transfer.number} />
+                  </>
+                )}
               </>
             )}
 
@@ -622,8 +621,8 @@ export default function CheckoutForm({
           </div>
 
           <p className="mt-4 text-sm leading-6 text-slate-600">
-            Send the exact amount using your
-            chosen method. Keep the transaction
+            Send the exact PKR amount using your
+            chosen method. For Binance Pay, request the current receiving details first. Keep the transaction
             reference and payment screenshot
             for verification.
           </p>
