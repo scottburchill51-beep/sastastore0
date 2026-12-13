@@ -27,6 +27,11 @@ export async function getSession() {
   return { user, token };
 }
 export async function storeProducts(): Promise<Product[]> {
+  // Preview deployments use the branch catalogue so product and price changes
+  // can be reviewed without modifying the shared production Supabase rows.
+  if (process.env.VERCEL_ENV === "preview") {
+    return originalProducts.filter(product => product.availability !== "out-of-stock");
+  }
   if (!configured) return originalProducts.filter(product => product.availability !== "out-of-stock");
   try {
     const token = (await cookies()).get("ss_access")?.value;
