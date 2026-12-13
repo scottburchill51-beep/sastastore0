@@ -17,6 +17,7 @@ type Props = {
   planName: string;
   amount: number;
   email: string;
+  previewMode?: boolean;
 };
 
 type Order = {
@@ -163,6 +164,7 @@ export default function CheckoutForm({
   planName,
   amount,
   email,
+  previewMode = false,
 }: Props) {
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
@@ -221,6 +223,10 @@ export default function CheckoutForm({
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
+    if (previewMode) {
+      setError("This is a preview. Order submission is disabled until the live release is approved.");
+      return;
+    }
 
     if (
       submitLock.current ||
@@ -786,6 +792,12 @@ export default function CheckoutForm({
           </div>
         )}
 
+        {previewMode && (
+          <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold text-amber-900">
+            Preview mode: payment instructions and checkout layout can be reviewed, but no orders will be submitted.
+          </p>
+        )}
+
         {error && (
           <p
             role="alert"
@@ -800,7 +812,8 @@ export default function CheckoutForm({
           disabled={
             busy ||
             complete ||
-            orderUncertain
+            orderUncertain ||
+            previewMode
           }
           className="mt-6 w-full rounded-xl bg-blue-600 px-5 py-4 font-extrabold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
