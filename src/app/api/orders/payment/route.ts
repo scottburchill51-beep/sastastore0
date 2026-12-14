@@ -60,7 +60,7 @@ async function sendCustomerOrderConfirmation(
   const text = [
     "SASTASTORE ORDER CONFIRMATION",
     "",
-    `Assalam-o-Alaikum ${order.customer_name},`,
+    `Hello ${order.customer_name},`,
     "",
     "Thanks for shopping with SastaStore. We have received your order and your payment details are under verification.",
     "",
@@ -85,7 +85,7 @@ async function sendCustomerOrderConfirmation(
           <p style="margin:10px 0 0;color:#e7efff;font-size:14px">Thanks for shopping with SastaStore!</p>
         </div>
         <div style="padding:28px 30px">
-          <p style="margin:0 0 14px;font-size:15px">Assalam-o-Alaikum ${name},</p>
+          <p style="margin:0 0 14px;font-size:15px">Hello ${name},</p>
           <p style="margin:0;color:#526078;font-size:14px;line-height:1.7">We have received your order and your payment details are now awaiting verification. We will update you when your order status changes.</p>
           <div style="margin:22px 0;padding:16px 18px;border-radius:12px;background:#fff8e8;border:1px solid #f5dfad">
             <p style="margin:0;color:#8a5a00;font-size:14px;font-weight:700">Processing time: 15 to 60 minutes</p>
