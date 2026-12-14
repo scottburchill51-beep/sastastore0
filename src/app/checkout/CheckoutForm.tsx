@@ -199,7 +199,6 @@ export default function CheckoutForm({
     email,
     productSlug,
     planId,
-    couponCode,
   );
 
   const amountText = amount.toLocaleString("en-PK", {
