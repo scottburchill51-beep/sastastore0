@@ -457,14 +457,15 @@ export function Header() {
                   </div>
                 ) : (
                   <>
+                    <div className="grid grid-cols-2 gap-2">
                     <Link
                       href={accountHref}
                       onClick={() =>
                         setMenuOpen(false)
                       }
-                      className="flex w-full items-center justify-center rounded-lg bg-[#edf6f0] px-2 py-2 text-xs font-bold text-[#267253]"
+                      className="flex w-full items-center justify-center rounded-lg bg-[#edf6f0] px-2 py-2 text-center text-xs font-bold text-[#267253]"
                     >
-                      {accountLabel}
+                      {admin ? "Admin" : "Account"}
                     </Link>
 
                     <button
@@ -479,6 +480,7 @@ export function Header() {
                         ? "Signing Out..."
                         : "Logout"}
                     </button>
+                    </div>
                   </>
                 )}
               </div>
@@ -540,8 +542,7 @@ export function Header() {
                 })}
               </nav>
 
-              
-
+              <Link href="/cart" onClick={() => setMenuOpen(false)} className="mt-3 flex items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700">🛒 Basket ({count})</Link>
             </div>
           )}
         </Container>
