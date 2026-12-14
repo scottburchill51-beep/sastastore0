@@ -457,15 +457,15 @@ export function Header() {
                   </div>
                 ) : (
                   <>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="flex flex-col gap-2">
                     <Link
                       href={accountHref}
                       onClick={() =>
                         setMenuOpen(false)
                       }
-                      className="flex w-full items-center justify-center rounded-lg bg-[#edf6f0] px-2 py-2 text-center text-xs font-bold text-[#267253]"
+                      className="flex w-full items-center justify-center rounded-lg bg-[#edf6f0] px-3 py-2.5 text-center text-sm font-bold text-[#267253]"
                     >
-                      {admin ? "Admin" : "Account"}
+                      {admin ? "Admin Dashboard" : "My Account"}
                     </Link>
 
                     <button
@@ -474,7 +474,7 @@ export function Header() {
                       onClick={() =>
                         void logout()
                       }
-                      className="w-full rounded-lg border border-red-200 bg-red-50 px-2 py-2 text-xs font-bold text-red-600 disabled:opacity-50"
+                      className="w-full rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm font-bold text-red-600 disabled:opacity-50"
                     >
                       {loggingOut
                         ? "Signing Out..."
