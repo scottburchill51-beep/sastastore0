@@ -101,14 +101,12 @@ function getCheckoutStorageKey(
   email: string,
   productSlug: string,
   planId: string,
-  couponCode: string,
 ) {
   return [
     "ss-checkout-v3",
     encodeURIComponent(email.toLowerCase()),
     encodeURIComponent(productSlug),
     encodeURIComponent(planId),
-    encodeURIComponent(couponCode),
   ].join(":");
 }
 
@@ -193,14 +191,9 @@ export default function CheckoutForm({
   const submitLock = useRef(false);
   const requestIdRef = useRef<string | null>(null);
 
-  // Apply the advertised SASTASALE offer automatically to a qualifying
-  // single-plan checkout. The API revalidates the price and discount.
-  const couponEligible = Number.isFinite(amount) && amount >= 3000;
-  const couponCode = couponEligible ? "SASTASALE" : "";
-  const couponDiscount = couponEligible
-    ? Math.round(amount * 0.05 * 100) / 100
-    : 0;
-  const payableAmount = amount - couponDiscount;
+  // Checkout uses the selected plan price with no coupon applied.
+  const couponCode = "";
+  const payableAmount = amount;
 
   const storageKey = getCheckoutStorageKey(
     email,
@@ -214,10 +207,6 @@ export default function CheckoutForm({
     maximumFractionDigits: 2,
   });
   const payableAmountText = payableAmount.toLocaleString("en-PK", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  });
-  const discountText = couponDiscount.toLocaleString("en-PK", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   });
@@ -492,13 +481,25 @@ export default function CheckoutForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="grid gap-7 lg:grid-cols-[1fr_340px]"
+      className="space-y-6"
     >
+      <div className="rounded-3xl border border-blue-200 bg-gradient-to-r from-blue-50 via-white to-sky-50 p-6 shadow-sm sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
+        <div>
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-blue-700">Secure express checkout</p>
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Complete Your Order</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">Choose a payment method, then add your details and payment proof.</p>
+        </div>
+        <div className="mt-5 rounded-2xl border border-blue-100 bg-white px-5 py-4 sm:mt-0 sm:min-w-52">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Total Payable</p>
+          <p className="mt-1 text-2xl font-extrabold text-blue-700">PKR {payableAmountText}</p>
+        </div>
+      </div>
+      <div className="grid items-start gap-7 lg:grid-cols-[1fr_340px]">
       <div className="space-y-7">
         {/* Customer details */}
         <section className="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-xl font-extrabold">
-            1. Customer Details
+            2. Your Details
           </h2>
 
           <div className="mt-6 space-y-5">
@@ -561,7 +562,7 @@ export default function CheckoutForm({
         {/* Payment method */}
         <section className="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-xl font-extrabold">
-            2. Select Payment Method
+            1. Choose Payment Method
           </h2>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -627,7 +628,7 @@ export default function CheckoutForm({
 
             <AccountRow
               label="Exact Amount — PKR"
-              value={amountText}
+              value={payableAmountText}
             />
           </div>
 
@@ -643,7 +644,7 @@ export default function CheckoutForm({
         {/* Payment proof */}
         <section className="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-xl font-extrabold">
-            3. Submit Payment Proof
+            2. Submit Payment Proof
           </h2>
 
           <div className="mt-6 space-y-5">
@@ -720,34 +721,11 @@ export default function CheckoutForm({
           </div>
 
           <div className="border-t border-slate-200 pt-5">
-            <p className="text-sm text-slate-500">
-              Subtotal
-            </p>
-
-            <p className={`mt-1 text-xl font-bold ${couponEligible ? "text-slate-400 line-through" : "text-slate-900"}`}>
-              PKR {amountText}
-            </p>
-            {couponEligible && (
-              <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-sm font-extrabold text-emerald-800">SASTASALE applied</span>
-                  <span className="rounded-lg bg-white px-2 py-1 text-xs font-black tracking-wide text-emerald-800">5% OFF</span>
-                </div>
-                <div className="mt-2 flex justify-between text-sm text-emerald-800">
-                  <span>Coupon discount</span>
-                  <strong>− PKR {discountText}</strong>
-                </div>
-              </div>
-            )}
-            <p className="mt-4 text-sm font-semibold text-slate-500">Total Amount</p>
-            <p className="mt-1 text-3xl font-extrabold text-blue-600">
+            <p className="text-sm font-semibold text-slate-500">Total Payable</p>
+            <p className="mt-2 text-3xl font-extrabold text-blue-600">
               PKR {payableAmountText}
             </p>
-            {couponEligible && (
-              <p className="mt-2 text-xs text-slate-500">
-                Discount is confirmed again by the server when your order is created.
-              </p>
-            )}
+            <p className="mt-2 text-xs text-slate-500">Pay this exact amount using your selected payment method.</p>
           </div>
         </div>
 
@@ -834,6 +812,7 @@ export default function CheckoutForm({
           approval.
         </p>
       </aside>
+      </div>
     </form>
   );
 }
