@@ -428,62 +428,6 @@ export function Header() {
               className="animate-fade-up max-h-[75svh] overflow-y-auto border-t border-slate-100 pb-4 pt-3 lg:hidden"
             >
               <div className="mb-3 flex justify-end"><CurrencySwitcher /></div>
-              <div className="mb-4 border-b border-slate-100 pb-3">
-                {session === null ? (
-                  <p className="py-2 text-center text-xs text-slate-400">
-                    Checking account...
-                  </p>
-                ) : !loggedIn ? (
-                  <div className="grid grid-cols-2 gap-2">
-                    <Link
-                      href="/login"
-                      onClick={() =>
-                        setMenuOpen(false)
-                      }
-                      className="rounded-lg border border-slate-200 px-2 py-2 text-center text-xs font-bold text-slate-700"
-                    >
-                      Sign In
-                    </Link>
-
-                    <Link
-                      href="/register"
-                      onClick={() =>
-                        setMenuOpen(false)
-                      }
-                      className="rounded-lg bg-[#267253] px-2 py-2 text-center text-xs font-bold text-white"
-                    >
-                      Sign Up
-                    </Link>
-                  </div>
-                ) : (
-                  <>
-                    <div className="flex flex-col gap-2">
-                    <Link
-                      href={accountHref}
-                      onClick={() =>
-                        setMenuOpen(false)
-                      }
-                      className="flex w-full items-center justify-center rounded-lg bg-[#edf6f0] px-3 py-2.5 text-center text-sm font-bold text-[#267253]"
-                    >
-                      {admin ? "Admin Dashboard" : "My Account"}
-                    </Link>
-
-                    <button
-                      type="button"
-                      disabled={loggingOut}
-                      onClick={() =>
-                        void logout()
-                      }
-                      className="w-full rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm font-bold text-red-600 disabled:opacity-50"
-                    >
-                      {loggingOut
-                        ? "Signing Out..."
-                        : "Logout"}
-                    </button>
-                    </div>
-                  </>
-                )}
-              </div>
               <nav
                 aria-label="Mobile navigation"
                 className="flex flex-col gap-1"
@@ -543,6 +487,64 @@ export function Header() {
               </nav>
 
               <Link href="/cart" onClick={() => setMenuOpen(false)} className="mt-3 flex items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700">🛒 Basket ({count})</Link>
+
+              <div className="mt-4 border-t border-slate-100 pt-3">
+                {session === null ? (
+                  <p className="py-2 text-center text-xs text-slate-400">
+                    Checking account...
+                  </p>
+                ) : !loggedIn ? (
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      href="/login"
+                      onClick={() =>
+                        setMenuOpen(false)
+                      }
+                      className="rounded-lg border border-slate-200 px-2 py-2 text-center text-xs font-bold text-slate-700"
+                    >
+                      Sign In
+                    </Link>
+
+                    <Link
+                      href="/register"
+                      onClick={() =>
+                        setMenuOpen(false)
+                      }
+                      className="rounded-lg bg-[#267253] px-2 py-2 text-center text-xs font-bold text-white"
+                    >
+                      Sign Up
+                    </Link>
+                  </div>
+                ) : (
+                  <>
+                    <div className="flex flex-col gap-2">
+                    <Link
+                      href={accountHref}
+                      onClick={() =>
+                        setMenuOpen(false)
+                      }
+                      className="flex w-full items-center justify-center rounded-lg bg-[#edf6f0] px-3 py-2.5 text-center text-sm font-bold text-[#267253]"
+                    >
+                      {admin ? "Admin Dashboard" : "My Account"}
+                    </Link>
+
+                    <button
+                      type="button"
+                      disabled={loggingOut}
+                      onClick={() =>
+                        void logout()
+                      }
+                      className="w-full rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm font-bold text-red-600 disabled:opacity-50"
+                    >
+                      {loggingOut
+                        ? "Signing Out..."
+                        : "Logout"}
+                    </button>
+                    </div>
+                  </>
+                )}
+              </div>
+
             </div>
           )}
         </Container>
