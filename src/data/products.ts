@@ -928,7 +928,7 @@ export const products: Product[] = [
         id: "private-5-screens",
         name: "Netflix Full Account - 5 Screens",
         duration: "1 Month",
-        price: 1200,
+        price: 1900,
         warranty: "25 days",
         details: ["Full account", "Up to 5 screens", "4K quality"],
       },
@@ -936,7 +936,7 @@ export const products: Product[] = [
         id: "shared-single-screen",
         name: "Netflix Shared - Single Screen",
         duration: "1 Month",
-        price: 350,
+        price: 450,
         warranty: "25 days",
         details: ["1 screen", "1 device", "4K quality", "Sign-in code provided"],
       }
