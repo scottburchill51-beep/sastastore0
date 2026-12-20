@@ -496,85 +496,87 @@ export default function CheckoutForm({
       <div className="grid items-start gap-7 lg:grid-cols-[1fr_340px]">
       <div className="space-y-7">
         {/* Payment method */}
-        <section className="rounded-[26px] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <h2 className="text-xl font-extrabold">
-            1. Select Payment Method
-          </h2>
+        <section className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm">
+          <div className="border-b border-slate-100 px-5 py-5 sm:px-7">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-blue-700">Step 1 · Choose how to pay</p>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-950">Select Payment Method</h2>
+            <p className="mt-1 text-sm text-slate-500">Choose a method below to see the exact account details.</p>
+          </div>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            {(
-              [
-                ["sadapay", "SadaPay"],
-                ["bank_transfer", "UBL Bank Transfer"],
-                ["binance", "Binance Pay"],
-              ] as const
-            ).map(([value, label]) => (
-              <label
-                key={value}
-                className={`flex min-h-[76px] cursor-pointer items-center gap-3 rounded-2xl border p-4 transition-all ${
-                  method === value
-                    ? "border-blue-600 bg-blue-50 shadow-[0_0_0_2px_rgba(37,99,235,0.12)]"
-                    : "border-slate-200"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="paymentMethod"
-                  value={value}
-                  checked={method === value}
-                  disabled={Boolean(order) || busy}
-                  onChange={() => setMethod(value)}
-                  className="accent-blue-600"
-                />
-
-                <span className="text-sm font-bold">
-                  {label}
+          <div className="grid gap-3 p-4 sm:grid-cols-3 sm:p-6">
+            {([
+              ["sadapay", "SadaPay", "Mobile wallet"],
+              ["bank_transfer", "UBL Bank", "Bank transfer"],
+              ["binance", "Binance Pay", "Crypto payment"],
+            ] as const).map(([value, label, hint]) => (
+              <label key={value} className={`relative flex min-h-[86px] cursor-pointer items-center gap-3 rounded-2xl border-2 p-4 transition-all ${method === value ? "border-blue-600 bg-blue-50 shadow-sm" : "border-slate-200 bg-white hover:border-blue-200"}`}>
+                <input type="radio" name="paymentMethod" value={value} checked={method === value} disabled={Boolean(order) || busy} onChange={() => setMethod(value)} className="h-4 w-4 shrink-0 accent-blue-600" />
+                <span className="min-w-0">
+                  <span className="block text-sm font-extrabold text-slate-950">{label}</span>
+                  <span className="mt-1 block text-xs text-slate-500">{hint}</span>
                 </span>
+                {method === value && <span className="absolute right-3 top-3 rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-bold text-white">SELECTED</span>}
               </label>
             ))}
           </div>
 
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-[#f7f9fc] p-5">
-            <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
-              Send Your Payment To
-            </p>
+          <div className="mx-4 mb-5 overflow-hidden rounded-[24px] border border-emerald-200 bg-[#f3fff8] sm:mx-6 sm:mb-7">
+            <div className="flex items-center gap-4 border-b border-emerald-100 px-5 py-5 sm:px-7">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-slate-950 text-lg font-black text-white">
+                {method === "sadapay" ? "S" : method === "bank_transfer" ? "UBL" : "B"}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">Transfer payment to</p>
+                <h3 className="mt-1 text-xl font-extrabold text-slate-950">{accounts[method].name}</h3>
+                <p className="mt-1 text-xs text-slate-600">{method === "sadapay" ? "Send using SadaPay or supported wallet transfer." : method === "bank_transfer" ? "Send using UBL, Raast or your banking app." : "Use Binance Pay and the Pay ID below."}</p>
+              </div>
+              <span className="hidden rounded-full border border-emerald-200 bg-white px-3 py-1 text-xs font-bold text-emerald-700 sm:inline-flex">✓ Verified details</span>
+            </div>
 
-            <h3 className="mt-2 text-lg font-extrabold">
-              {accounts[method].name}
-            </h3>
+            <div className="space-y-4 p-4 sm:p-6">
+              <div className="rounded-2xl border border-emerald-200 bg-white p-5">
+                <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">Exact amount to transfer</p>
+                <p className="mt-2 text-3xl font-black tracking-tight text-emerald-700">Rs. {payableAmountText} PKR</p>
+                <button type="button" onClick={() => navigator.clipboard.writeText(payableAmountText)} className="mt-4 w-full rounded-xl bg-emerald-600 px-5 py-3 font-extrabold text-white shadow-sm transition hover:bg-emerald-700">Copy Amount</button>
+              </div>
 
-            {method === "binance" ? (
-              <>
-                <AccountRow label="Account Title" value={accounts.binance.holder} />
-                <AccountRow label="Binance Pay ID" value={accounts.binance.payId} />
-              </>
-            ) : (
-              <>
-                <AccountRow label="Account Title" value={accounts[method].holder} />
-                {method === "sadapay" ? (
-                  <AccountRow label="SadaPay Number" value={accounts.sadapay.number} />
-                ) : (
-                  <>
-                    <AccountRow label="IBAN" value={accounts.bank_transfer.iban} />
-                    <AccountRow label="Account Number" value={accounts.bank_transfer.number} />
-                  </>
-                )}
-              </>
-            )}
+              <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Official account holder title</p>
+                <p className="mt-2 text-xl font-extrabold text-slate-950">{accounts[method].holder}</p>
+                <span className="mt-3 inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">✓ SastaStore payment account</span>
+              </div>
 
-            <AccountRow
-              label="Exact Amount — PKR"
-              value={payableAmountText}
-            />
+              {method === "sadapay" && (
+                <div className="rounded-2xl bg-slate-950 p-5 text-white">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-blue-200">SadaPay / Mobile wallet number</p>
+                  <p className="mt-2 break-all text-2xl font-black tracking-wide">{accounts.sadapay.number}</p>
+                  <div className="mt-4"><CopyButton value={accounts.sadapay.number} /></div>
+                </div>
+              )}
+              {method === "bank_transfer" && (
+                <>
+                  <div className="rounded-2xl bg-slate-950 p-5 text-white">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-blue-200">UBL IBAN</p>
+                    <p className="mt-2 break-all text-xl font-black tracking-wide">{accounts.bank_transfer.iban}</p>
+                    <div className="mt-4"><CopyButton value={accounts.bank_transfer.iban} /></div>
+                  </div>
+                  <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Account number</p>
+                    <p className="mt-2 break-all text-xl font-black text-slate-950">{accounts.bank_transfer.number}</p>
+                    <div className="mt-3"><CopyButton value={accounts.bank_transfer.number} /></div>
+                  </div>
+                </>
+              )}
+              {method === "binance" && (
+                <div className="rounded-2xl bg-slate-950 p-5 text-white">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-blue-200">Binance Pay ID</p>
+                  <p className="mt-2 break-all text-2xl font-black tracking-wide">{accounts.binance.payId}</p>
+                  <div className="mt-4"><CopyButton value={accounts.binance.payId} /></div>
+                </div>
+              )}
+            </div>
           </div>
-
-          <p className="mt-4 text-sm leading-6 text-slate-600">
-            Send the exact PKR amount using your
-            chosen method. For Binance Pay, use the
-            account title and Pay ID shown above.
-            Keep the transaction reference and payment
-            screenshot for verification.
-          </p>
+          <p className="px-5 pb-5 text-sm leading-6 text-slate-600 sm:px-7">Transfer the exact amount shown above. After payment, enter your transaction reference and upload the payment screenshot in the next step. Please verify the account details before sending.</p>
         </section>
 
         {/* Customer details */}
