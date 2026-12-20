@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession, isAdmin, backend } from "@/lib/store-backend";
-import { products as preparedProducts } from "@/data/products";
 import type { Product } from "@/types/product";
 
 async function authorised() {
@@ -25,22 +24,6 @@ export async function GET() {
     );
   }
 
-  // Show the prepared ChatGPT and Netflix plans in preview while keeping the
-  // rest of the catalogue sourced from Supabase, so every DB product remains listed.
-  if (process.env.VERCEL_ENV === "preview") {
-    const preparedBySlug = new Map(
-      preparedProducts
-        .filter((product) => product.slug === "chatgpt-plus" || product.slug === "netflix")
-        .map((product) => [product.slug, product]),
-    );
-    return NextResponse.json(
-      rows.map((row) =>
-        row && typeof row === "object" && "slug" in row && typeof row.slug === "string" && preparedBySlug.has(row.slug)
-          ? { ...row, payload: preparedBySlug.get(row.slug) }
-          : row,
-      ),
-    );
-  }
 
   return NextResponse.json(rows);
 }
@@ -48,14 +31,6 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   const token = await authorised();
   if (!token) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  // Preview shares the production Supabase catalogue; block writes from preview.
-  if (process.env.VERCEL_ENV === "preview") {
-    return NextResponse.json(
-      { error: "Preview is read-only. Product changes are saved after production release." },
-      { status: 403 },
-    );
-  }
-
   let product: Product;
   try {
     product = await request.json();
