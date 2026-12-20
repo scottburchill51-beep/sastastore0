@@ -26,23 +26,21 @@ export default function CategoriesPage() {
     <main className="min-h-screen overflow-hidden bg-[#f6f8f6] text-slate-900">
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-emerald-100 bg-[#17372e] py-10 text-white sm:bg-transparent sm:py-20 sm:text-slate-900">
-        <div className="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl sm:bg-emerald-200/40" />
-        <div className="pointer-events-none absolute -right-20 bottom-0 h-64 w-64 rounded-full bg-emerald-300/10 blur-3xl sm:bg-emerald-200/40" />
 
         <Container>
           <div className="relative mx-auto max-w-4xl text-center">
-            <span className="inline-flex items-center rounded-full border border-[#267253]/30 bg-[#267253]/10 px-4 py-2 text-[10px] font-extrabold uppercase tracking-widest text-[#267253] sm:border-emerald-200 sm:bg-white sm:px-5 sm:text-xs sm:text-emerald-700 sm:shadow-sm">
+            <span className="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 text-[10px] font-extrabold uppercase tracking-widest text-emerald-100 sm:border-emerald-200 sm:bg-white sm:px-5 sm:text-xs sm:text-emerald-700 sm:shadow-sm">
               Explore SastaStore
             </span>
 
             <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:mt-7 sm:text-5xl">
               Find Your Next{" "}
-              <span className="text-[#267253] sm:text-emerald-700">
+              <span className="text-emerald-300 sm:text-emerald-700">
                 Digital Tool
               </span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-2xl text-xs leading-6 text-[#64748b] sm:mt-5 sm:text-base sm:leading-8">
+            <p className="mx-auto mt-4 max-w-2xl text-xs leading-6 text-slate-200 sm:mt-5 sm:text-base sm:leading-8 sm:text-slate-600">
               Discover AI tools, creative software,
               productivity applications, premium
               subscriptions and more. Browse the
@@ -52,7 +50,7 @@ export default function CategoriesPage() {
             <div className="mt-6 flex flex-wrap justify-center gap-2 sm:mt-8 sm:gap-3">
               <Link
                 href="/products"
-                className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#267253] px-4 py-2.5 text-xs font-extrabold text-[#17372e] transition hover:bg-[#1f5e43] sm:bg-emerald-700 sm:px-6 sm:py-3.5 sm:text-sm sm:text-white sm:hover:bg-emerald-800"
+                className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#267253] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#1f5e43] sm:bg-emerald-700 sm:px-6 sm:py-3.5 sm:text-sm sm:text-white sm:hover:bg-emerald-800"
               >
                 Browse All Products
               </Link>
@@ -129,8 +127,6 @@ export default function CategoriesPage() {
                     aria-label={`Browse ${category.name}`}
                     className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-emerald-100 bg-white p-3 shadow-[0_4px_16px_rgba(18,59,53,0.05)] transition-all duration-300 hover:border-emerald-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17372e] sm:rounded-3xl sm:border-emerald-100 sm:p-6 sm:shadow-sm sm:hover:-translate-y-1 sm:hover:border-emerald-300"
                   >
-                    {/* Decorative glow */}
-                    <div className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-emerald-100/50 blur-2xl sm:-right-14 sm:-top-14 sm:h-44 sm:w-44 sm:bg-emerald-100" />
 
                     {/* Icon and product count */}
                     <div className="relative flex items-start justify-between gap-1 sm:gap-3">
