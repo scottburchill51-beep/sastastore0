@@ -37,15 +37,14 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     window.setTimeout(() => setAdded(false), 1400);
   }
 
-  return <article data-reveal className="group relative flex h-full min-h-[520px] sm:min-h-[590px] min-w-0 flex-col overflow-hidden rounded-2xl border border-[#dce8df] bg-white p-3 shadow-[0_8px_30px_rgba(16,45,34,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#9bc9ad] hover:shadow-[0_20px_55px_rgba(18,59,53,0.13)] sm:rounded-[24px] sm:p-6">
-    <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gradient-to-br from-emerald-100/70 to-[#f5ce78]/20 blur-3xl" />
+  return <article className="group relative flex h-full min-h-[520px] sm:min-h-[590px] min-w-0 flex-col overflow-hidden rounded-2xl border border-[#dce8df] bg-white p-3 shadow-[0_8px_30px_rgba(16,45,34,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#9bc9ad] hover:shadow-[0_20px_55px_rgba(18,59,53,0.13)] sm:rounded-[24px] sm:p-6">
     <div className="relative flex h-[76px] shrink-0 items-start justify-between gap-1.5 sm:h-[88px] sm:gap-3">
       <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#dce8df] bg-gradient-to-br from-[#edf6f0] to-white p-1 shadow-sm sm:h-[76px] sm:w-[76px] sm:rounded-2xl sm:p-2">
         <ProductLogo name={product.name} slug={product.slug} logo={product.logo} priority={priority} />
       </div>
       <div className="flex max-w-[65%] flex-col items-end gap-1.5">
         {hasDiscount && <span className="rounded-full border border-[#d8e9dc] bg-[#edf6f0] px-2 py-1 text-[9px] font-extrabold text-[#267253] sm:px-3 sm:py-1.5 sm:text-xs">{discountPercent}% OFF</span>}
-        {product.badge && <span className="max-w-full break-words rounded-lg border border-[#e8d9ae] bg-[#fbf5e7] px-2 py-1 text-right text-[9px] font-bold leading-3 text-[#806022] sm:rounded-full sm:px-3 sm:py-1.5 sm:text-[11px] sm:leading-4">{product.badge}</span>}
+        {product.badge && <span className="max-w-full break-words rounded-lg border border-blue-100 bg-blue-50 px-2 py-1 text-right text-[9px] font-bold leading-3 text-blue-700 sm:rounded-full sm:px-3 sm:py-1.5 sm:text-[11px] sm:leading-4">{product.badge}</span>}
       </div>
     </div>
     <Link href={`/products/${encodeURIComponent(product.slug)}`} className="relative mt-3 block min-h-[104px] shrink-0 sm:mt-5 sm:min-h-[124px]" aria-label={`View ${product.name} product details`}>
