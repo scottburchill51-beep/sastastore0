@@ -92,6 +92,10 @@ export default async function CheckoutPage({
   const slug = params.product || "";
   const planId = params.plan || "";
 
+  if (!slug && !planId) {
+    redirect("/cart");
+  }
+
   if (
     !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ||
     !planId ||
