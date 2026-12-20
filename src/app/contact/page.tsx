@@ -15,7 +15,7 @@ const telegramId = "8161204113";
 const telegramUrl = "https://t.me/Techboyy0";
 
 const whatsappChannelUrl =
-  "https://whatsapp.com/channel/0029Vb7BXu2B4hdMiWIlwY1v";
+  "https://whatsapp.com/channel/0029Vb6WHM7CRs1sAGwmAQ3c";
 
 const facebookUrl =
   "https://www.facebook.com/share/1cbKHVxxJi/";
