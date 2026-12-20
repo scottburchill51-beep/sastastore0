@@ -433,6 +433,20 @@ export default async function AdminDashboardPage() {
           </a>
 
           <Link
+            href="/admin/custom-requests"
+            className="rounded-xl border border-[#267253] bg-[#edf6f0] px-5 py-3 text-sm font-bold text-[#267253] transition hover:bg-[#e1f0e6]"
+          >
+            Custom Requests
+          </Link>
+
+          <Link
+            href="/admin/custom-requests"
+            className="rounded-xl border border-[#267253] bg-[#edf6f0] px-5 py-3 text-sm font-bold text-[#267253] transition hover:bg-[#e1f0e6]"
+          >
+            Custom Requests
+          </Link>
+
+          <Link
             href="/admin/orders"
             className="rounded-3xl border border-[#DCE3EC] bg-white p-7 shadow-sm transition hover:border-[#9EADBF] hover:shadow-md"
           >

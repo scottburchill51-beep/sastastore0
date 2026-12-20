@@ -167,6 +167,25 @@ export default async function HomePage() {
         </section>
       )}
 
+      <section className="border-y border-[#dce8df] bg-white py-14 sm:py-16">
+        <Container>
+          <div className="grid items-center gap-8 rounded-[1.5rem] border border-[#dce8df] bg-[#edf6f0] p-6 sm:p-10 lg:grid-cols-[1.1fr_.9fr]">
+            <div>
+              <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#267253]">Custom activation service</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-[#17372e] sm:text-4xl">Looking for a premium plan?</h2>
+              <p className="mt-4 max-w-xl text-sm leading-7 text-[#64748b]">Tell us which AI tool, app or subscription you need. Our team will review your request, confirm availability and send you a final quote before payment.</p>
+              <div className="mt-5 flex flex-wrap gap-3 text-xs font-semibold text-[#267253]"><span className="rounded-lg border border-[#dce8df] bg-white px-3 py-2">Starting from $15</span><span className="rounded-lg border border-[#dce8df] bg-white px-3 py-2">Custom plan requests</span><span className="rounded-lg border border-[#dce8df] bg-white px-3 py-2">Quote before payment</span></div>
+              <Link href="/custom-activation" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#267253] px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#1f5e43]">Request a plan <ArrowRight className="h-4 w-4" /></Link>
+            </div>
+            <div className="rounded-2xl border border-[#dce8df] bg-white p-5 shadow-sm sm:p-7">
+              <div className="flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-wider text-[#64748b]">Custom order</span><span className="rounded-full bg-[#edf6f0] px-3 py-1 text-xs font-bold text-[#267253]">Request a quote</span></div>
+              <div className="mt-6 space-y-4">{["Choose your tool or service","Tell us the plan you need","Receive your confirmed quote","Pay and track activation"].map((step,index)=><div key={step} className="flex items-center gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#edf6f0] text-xs font-black text-[#267253]">{index+1}</span><span className="text-sm font-semibold text-[#17372e]">{step}</span></div>)}</div>
+              <p className="mt-6 border-t border-[#e7eee8] pt-4 text-xs leading-5 text-[#64748b]">Stripe and non-Stripe payment options can be selected after the final quote is confirmed. Payment is not collected with this request.</p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       <section className="bg-[#f6f8f6] py-14 sm:py-16">
         <Container>
           <div className="flex items-end justify-between gap-4">

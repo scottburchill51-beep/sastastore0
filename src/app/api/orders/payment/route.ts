@@ -172,10 +172,10 @@ export async function POST(request: NextRequest) {
 
     if (
       typeof reference !== "string" ||
-      reference.trim().length < 4 ||
+      (reference.trim().length > 0 && reference.trim().length < 4) ||
       reference.trim().length > 120
     ) {
-      return fail("Enter a valid transaction reference.");
+      return fail("Enter a valid transaction reference or leave it blank.");
     }
 
     if (!(file instanceof File)) {
@@ -298,7 +298,7 @@ export async function POST(request: NextRequest) {
         body: JSON.stringify({
           p_order_id: orderId,
           p_storage_path: path,
-          p_payment_reference: reference.trim(),
+          p_payment_reference: reference.trim() || null,
         }),
       },
       token,
