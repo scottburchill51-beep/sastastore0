@@ -28,6 +28,9 @@ export default function CartClient({ email }: { email: string }) {
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const discount = couponCode === "SASTA10" ? Math.round(subtotal * 0.10 * 100) / 100 : 0;
   const total = Math.max(0, subtotal - discount);
+  const transferAmountText = method === "binance"
+    ? "$" + (total / 276.31).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    : "Rs. " + money(total) + " PKR";
 
   function applyCoupon() {
     const code = couponInput.trim().toUpperCase();
@@ -167,8 +170,8 @@ export default function CartClient({ email }: { email: string }) {
           <div className="mx-4 mb-5 rounded-3xl border border-emerald-200 bg-[#f3fff8] p-4 sm:mx-5 sm:p-5">
             <div className="rounded-2xl border border-emerald-200 bg-white p-4">
               <p className="text-xs font-black uppercase tracking-wider text-slate-500">Exact amount to transfer</p>
-              <p className="mt-2 text-3xl font-black text-emerald-700">Rs. {money(total)} PKR</p>
-              <button type="button" onClick={() => navigator.clipboard.writeText(money(total))} className="mt-3 w-full rounded-xl bg-emerald-600 px-4 py-3 font-extrabold text-white">Copy Amount</button>
+              <p className="mt-2 text-3xl font-black text-emerald-700">{transferAmountText}</p>
+              <button type="button" onClick={() => navigator.clipboard.writeText(method === "binance" ? (total / 276.31).toFixed(2) : money(total))} className="mt-3 w-full rounded-xl bg-emerald-600 px-4 py-3 font-extrabold text-white">Copy Amount</button>
             </div>
             <div className="mt-3 rounded-2xl border border-slate-200 bg-white p-4">
               <p className="text-xs font-black uppercase tracking-wider text-slate-500">Account holder title</p>
