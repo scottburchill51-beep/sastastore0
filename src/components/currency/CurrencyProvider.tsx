@@ -11,15 +11,8 @@ const STORAGE_KEY = "sastastore-display-currency-v1";
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {
   const [currency, setCurrencyState] = useState<StoreCurrency>("PKR");
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "USD" || saved === "PKR") setCurrencyState(saved);
-    } catch {}
-  }, []);
-  const setCurrency = (next: StoreCurrency) => {
-    setCurrencyState(next);
-    try { window.localStorage.setItem(STORAGE_KEY, next); } catch {}
+  const setCurrency = (_next: StoreCurrency) => {
+    setCurrencyState("PKR");
   };
   return <CurrencyContext.Provider value={{ currency, setCurrency }}>{children}</CurrencyContext.Provider>;
 }
