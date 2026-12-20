@@ -512,7 +512,8 @@ export async function POST(request: NextRequest) {
 
     if (
       paymentMethod !== "sadapay" &&
-      paymentMethod !== "bank_transfer"
+      paymentMethod !== "bank_transfer" &&
+      paymentMethod !== "binance"
     ) {
       return fail("Invalid payment method.");
     }
