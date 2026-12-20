@@ -101,12 +101,14 @@ function getCheckoutStorageKey(
   email: string,
   productSlug: string,
   planId: string,
+  quantity: number,
 ) {
   return [
-    "ss-checkout-v3",
+    "ss-checkout-v4",
     encodeURIComponent(email.toLowerCase()),
     encodeURIComponent(productSlug),
     encodeURIComponent(planId),
+    String(quantity),
   ].join(":");
 }
 
@@ -187,7 +189,7 @@ export default function CheckoutForm({
   const [couponInput, setCouponInput] = useState("");
   const [couponCode, setCouponCode] = useState("");
   const [couponMessage, setCouponMessage] = useState("");
-  const [amountCopied, setAmountCopied] = useState(false);
+  const [quantity, setQuantity] = useState(1);
 
   const [orderUncertain, setOrderUncertain] =
     useState(false);
@@ -195,10 +197,11 @@ export default function CheckoutForm({
   const submitLock = useRef(false);
   const requestIdRef = useRef<string | null>(null);
 
+  const subtotal = amount * quantity;
   const discount = couponCode === "SASTA10"
-    ? Math.round(amount * 0.10 * 100) / 100
+    ? Math.round(subtotal * 0.10 * 100) / 100
     : 0;
-  const payableAmount = Math.max(0, amount - discount);
+  const payableAmount = Math.max(0, subtotal - discount);
 
   function applyCoupon() {
     const code = couponInput.trim().toUpperCase();
@@ -211,31 +214,14 @@ export default function CheckoutForm({
     setCouponMessage("SASTA10 applied — 10% discount added.");
   }
 
-  async function copyAmount() {
-    const value = transferAmountText;
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      const field = document.createElement("textarea");
-      field.value = value;
-      field.style.position = "fixed";
-      field.style.opacity = "0";
-      document.body.appendChild(field);
-      field.focus();
-      field.select();
-      document.execCommand("copy");
-      field.remove();
-    }
-    setAmountCopied(true);
-  }
-
   const storageKey = getCheckoutStorageKey(
     email,
     productSlug,
     planId,
+    quantity,
   );
 
-  const amountText = amount.toLocaleString("en-PK", {
+  const amountText = subtotal.toLocaleString("en-PK", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   });
@@ -319,7 +305,7 @@ export default function CheckoutForm({
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              items: [{ productSlug, planId, quantity: 1 }],
+              items: [{ productSlug, planId, quantity }],
               couponCode,
               customerName: name.trim(),
               whatsappNumber: fullWhatsappNumber,
@@ -532,6 +518,17 @@ export default function CheckoutForm({
       </div>
       <div className="grid items-start gap-7 lg:grid-cols-[1fr_340px]">
       <div className="space-y-7">
+        <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <h2 className="text-lg font-extrabold text-slate-950">Quantity</h2>
+          <p className="mt-1 text-sm text-slate-500">Choose how many units of this plan you want to order (up to 10).</p>
+          <div className="mt-4 inline-flex items-center gap-4 rounded-xl border border-slate-200 p-2">
+            <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1 || Boolean(order) || busy} onClick={() => setQuantity(value => Math.max(1, value - 1))} className="h-10 w-10 rounded-lg border border-slate-200 text-xl font-bold disabled:opacity-40">−</button>
+            <span className="min-w-8 text-center text-lg font-extrabold">{quantity}</span>
+            <button type="button" aria-label="Increase quantity" disabled={quantity >= 10 || Boolean(order) || busy} onClick={() => setQuantity(value => Math.min(10, value + 1))} className="h-10 w-10 rounded-lg border border-slate-200 text-xl font-bold disabled:opacity-40">+</button>
+          </div>
+          <p className="mt-3 text-sm font-semibold text-slate-700">{productName} · {planName} · Rs. {amount.toLocaleString("en-PK")} each</p>
+        </section>
+
         <section className="rounded-3xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
           <h2 className="text-lg font-extrabold text-slate-950">Have a Coupon / Promo Code?</h2>
           <p className="mt-1 text-sm text-slate-500">Enter SASTA10 to get 10% off this order.</p>
@@ -590,7 +587,6 @@ export default function CheckoutForm({
               <div className="rounded-2xl border border-emerald-200 bg-white p-5">
                 <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">Exact amount to transfer</p>
                 <p className="mt-2 text-3xl font-black tracking-tight text-emerald-700">{transferAmountText}</p>
-                <button type="button" onClick={copyAmount} className="mt-4 w-full rounded-xl bg-emerald-600 px-5 py-3 font-extrabold text-white shadow-sm transition hover:bg-emerald-700">{amountCopied ? "Amount Copied" : "Copy Amount"}</button>
               </div>
 
               <div className="rounded-2xl border border-slate-200 bg-white p-5">
