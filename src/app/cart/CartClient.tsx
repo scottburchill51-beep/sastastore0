@@ -19,11 +19,26 @@ export default function CartClient({ email }: { email: string }) {
   const [receipt, setReceipt] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [couponInput, setCouponInput] = useState("");
+  const [couponCode, setCouponCode] = useState("");
+  const [couponMessage, setCouponMessage] = useState("");
   const [order, setOrder] = useState<CreatedOrder | null>(null);
   const requestId = useRef<string | null>(null);
 
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
-  const total = subtotal;
+  const discount = couponCode === "SASTA10" ? Math.round(subtotal * 0.10 * 100) / 100 : 0;
+  const total = Math.max(0, subtotal - discount);
+
+  function applyCoupon() {
+    const code = couponInput.trim().toUpperCase();
+    if (code !== "SASTA10") {
+      setCouponCode("");
+      setCouponMessage("Invalid coupon code. Please check and try again.");
+      return;
+    }
+    setCouponCode(code);
+    setCouponMessage("SASTA10 applied — 10% discount added.");
+  }
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -50,7 +65,7 @@ export default function CartClient({ email }: { email: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           items: items.map(({ productSlug, planId, quantity }) => ({ productSlug, planId, quantity })),
-          couponCode: "",
+          couponCode,
           customerName: name.trim(), whatsappNumber: whatsapp.trim(),
           paymentMethod: method, checkoutRequestId: id,
         }),
@@ -114,6 +129,17 @@ export default function CartClient({ email }: { email: string }) {
         </div>
       </section>
 
+      <section className="rounded-3xl border border-blue-100 bg-white p-6 shadow-sm">
+        <h2 className="text-lg font-extrabold">Have a Coupon / Promo Code?</h2>
+        <p className="mt-1 text-sm text-slate-500">Enter your code to save on this order.</p>
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+          <input aria-label="Coupon code" value={couponInput} onChange={e => setCouponInput(e.target.value)} placeholder="Enter coupon code (e.g. SASTA10)" className="min-w-0 flex-1 rounded-xl border border-slate-200 px-4 py-3 uppercase" />
+          <button type="button" onClick={applyCoupon} className="rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-700">Apply Coupon</button>
+        </div>
+        {couponMessage && <p role="status" className={`mt-3 text-sm font-semibold ${couponCode ? "text-emerald-700" : "text-red-600"}`}>{couponMessage}</p>}
+        {couponCode && <button type="button" onClick={() => { setCouponCode(""); setCouponMessage("Coupon removed."); }} className="mt-2 text-sm font-semibold text-blue-700 underline">Remove coupon</button>}
+      </section>
+
       <form onSubmit={submit} className="space-y-5">
         <section className="rounded-3xl border border-slate-200 bg-white p-6">
           <h2 className="text-xl font-black">Customer details</h2>
@@ -143,7 +169,9 @@ export default function CartClient({ email }: { email: string }) {
     <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-6 lg:sticky lg:top-24">
       <h2 className="text-xl font-black">Order summary</h2>
       <div className="mt-5 flex justify-between text-sm"><span>Subtotal</span><strong>Rs. {money(subtotal)}</strong></div>
-      <div className="mt-3 border-t pt-4 text-lg font-black flex justify-between"><span>Total</span><span>Rs. {money(total)}</span></div>
+      {couponCode && <div className="mt-3 flex justify-between text-sm font-semibold text-emerald-700"><span>Promo Discount (SASTA10)</span><span>−Rs. {money(discount)}</span></div>}
+      <div className="mt-3 flex justify-between text-sm text-slate-600"><span>Digital Delivery</span><strong className="text-emerald-700">FREE</strong></div>
+      <div className="mt-3 border-t pt-4 text-lg font-black flex justify-between"><span>Total Payable</span><span className="text-blue-700">Rs. {money(total)}</span></div>
       <p className="mt-5 text-xs leading-5 text-slate-500">The server recalculates every product price and coupon discount before creating your order. Displayed browser totals are estimates until confirmed.</p>
     </aside>
   </div>;
