@@ -223,7 +223,7 @@ export function ProductCatalog() {
   return (
     <>
       {/* SEARCH AND FILTER CONTROLS */}
-      <div className="mt-10 rounded-2xl border border-[#dce8df] bg-[#173d30] p-4 text-white sm:p-5 sm:p-5">
+      <div className="mt-10 rounded-2xl border border-[#dce8df] bg-[#173d30] p-4 text-white sm:p-5">
         <div className="grid gap-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           {/* SEARCH */}
           <div className="relative">
@@ -350,7 +350,7 @@ export function ProductCatalog() {
               type="button"
               onClick={() => void loadProducts()}
               disabled={loading}
-              className="text-sm font-bold text-[#f5ce78] hover:underline disabled:opacity-50"
+              className="text-sm font-bold text-emerald-200 hover:underline disabled:opacity-50"
             >
               Refresh Products
             </button>
