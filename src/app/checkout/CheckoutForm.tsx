@@ -187,6 +187,7 @@ export default function CheckoutForm({
   const [couponInput, setCouponInput] = useState("");
   const [couponCode, setCouponCode] = useState("");
   const [couponMessage, setCouponMessage] = useState("");
+  const [amountCopied, setAmountCopied] = useState(false);
 
   const [orderUncertain, setOrderUncertain] =
     useState(false);
@@ -208,6 +209,24 @@ export default function CheckoutForm({
     }
     setCouponCode(code);
     setCouponMessage("SASTA10 applied — 10% discount added.");
+  }
+
+  async function copyAmount() {
+    const value = payableAmountText;
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = value;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.focus();
+      field.select();
+      document.execCommand("copy");
+      field.remove();
+    }
+    setAmountCopied(true);
   }
 
   const storageKey = getCheckoutStorageKey(
@@ -568,7 +587,7 @@ export default function CheckoutForm({
               <div className="rounded-2xl border border-emerald-200 bg-white p-5">
                 <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">Exact amount to transfer</p>
                 <p className="mt-2 text-3xl font-black tracking-tight text-emerald-700">Rs. {payableAmountText} PKR</p>
-                <button type="button" onClick={() => navigator.clipboard.writeText(payableAmountText)} className="mt-4 w-full rounded-xl bg-emerald-600 px-5 py-3 font-extrabold text-white shadow-sm transition hover:bg-emerald-700">Copy Amount</button>
+                <button type="button" onClick={copyAmount} className="mt-4 w-full rounded-xl bg-emerald-600 px-5 py-3 font-extrabold text-white shadow-sm transition hover:bg-emerald-700">{amountCopied ? "Amount Copied" : "Copy Amount"}</button>
               </div>
 
               <div className="rounded-2xl border border-slate-200 bg-white p-5">
