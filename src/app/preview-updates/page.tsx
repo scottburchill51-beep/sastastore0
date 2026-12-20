@@ -15,7 +15,7 @@ const reviews = [
   ["Hina", "Best place to get genuine digital tools at cheap rates. Very satisfied with my Gemini Pro subscription—no login errors or downtime."]
 ] as const;
 
-const countries = [{ code: "+92", name: "Pakistan" }, { code: "+1", name: "United States / Canada" }, { code: "+44", name: "United Kingdom" }, { code: "+971", name: "UAE" }, { code: "+ sa", name: "Other country" }];
+const countries = [{ code: "+92", name: "Pakistan" }, { code: "+1", name: "United States / Canada" }, { code: "+44", name: "United Kingdom" }, { code: "+971", name: "UAE" }, { code: "+61", name: "Australia" }, { code: "+91", name: "India" }, { code: "+966", name: "Saudi Arabia" }];
 
 export default function PreviewUpdatesPage() {
   const [rating, setRating] = useState(5);
