@@ -12,7 +12,6 @@ import {
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
 import { useBasket } from "@/components/cart/BasketProvider";
-import { CurrencySwitcher } from "@/components/currency/CurrencyProvider";
 
 const announcements = [
   "Premium Digital Tools at Sasta Prices",
@@ -375,7 +374,6 @@ export function Header() {
                 Track Order
               </Link>
               <div className="flex shrink-0 items-center gap-2 border-l border-slate-200 pl-3">
-                <CurrencySwitcher />
                 {desktopAuth()}
               </div>
             </div>
@@ -427,7 +425,6 @@ export function Header() {
               id="sastastore-mobile-menu"
               className="animate-fade-up max-h-[75svh] overflow-y-auto border-t border-slate-100 pb-4 pt-3 lg:hidden"
             >
-              <div className="mb-3 flex justify-end"><CurrencySwitcher /></div>
               <nav
                 aria-label="Mobile navigation"
                 className="flex flex-col gap-1"
