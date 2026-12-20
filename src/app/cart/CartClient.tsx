@@ -12,10 +12,6 @@ function money(value: number) {
 
 export default function CartClient({ email }: { email: string }) {
   const { items, setQuantity, removeItem, clear } = useBasket();
-  const [coupon, setCoupon] = useState("");
-  const [couponMessage, setCouponMessage] = useState("");
-  const [couponApplied, setCouponApplied] = useState(false);
-  const [couponCopied, setCouponCopied] = useState(false);
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [method, setMethod] = useState<"sadapay" | "bank_transfer">("sadapay");
@@ -27,35 +23,7 @@ export default function CartClient({ email }: { email: string }) {
   const requestId = useRef<string | null>(null);
 
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
-  const eligible = couponApplied && coupon.trim().toUpperCase() === "SASTASALE" && subtotal >= 3000;
-  const discount = eligible ? Math.round(subtotal * 0.05 * 100) / 100 : 0;
-  const total = subtotal - discount;
-
-  async function copyCoupon() {
-    try {
-      await navigator.clipboard.writeText("SASTASALE");
-      setCouponCopied(true);
-      window.setTimeout(() => setCouponCopied(false), 2000);
-    } catch {
-      setCouponMessage("Please select and copy SASTASALE manually.");
-    }
-  }
-
-  function applyCoupon() {
-    if (coupon.trim().toUpperCase() !== "SASTASALE") {
-      setCouponApplied(false);
-      setCouponMessage("Coupon code not recognised.");
-      return;
-    }
-    if (subtotal < 3000) {
-      setCouponApplied(false);
-      setCouponMessage(`Add Rs. ${money(3000 - subtotal)} more to unlock 5% off.`);
-      return;
-    }
-    setCoupon("SASTASALE");
-    setCouponApplied(true);
-    setCouponMessage("SASTASALE applied — 5% discount unlocked.");
-  }
+  const total = subtotal;
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -82,7 +50,7 @@ export default function CartClient({ email }: { email: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           items: items.map(({ productSlug, planId, quantity }) => ({ productSlug, planId, quantity })),
-          couponCode: couponApplied ? "SASTASALE" : "",
+          couponCode: "",
           customerName: name.trim(), whatsappNumber: whatsapp.trim(),
           paymentMethod: method, checkoutRequestId: id,
         }),
@@ -175,18 +143,7 @@ export default function CartClient({ email }: { email: string }) {
     <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-6 lg:sticky lg:top-24">
       <h2 className="text-xl font-black">Order summary</h2>
       <div className="mt-5 flex justify-between text-sm"><span>Subtotal</span><strong>Rs. {money(subtotal)}</strong></div>
-      <div className="mt-2 flex justify-between text-sm"><span>Coupon discount</span><strong className="text-emerald-700">− Rs. {money(discount)}</strong></div>
       <div className="mt-3 border-t pt-4 text-lg font-black flex justify-between"><span>Total</span><span>Rs. {money(total)}</span></div>
-      <div className="mt-6 rounded-2xl bg-blue-50 p-4">
-        <p className="font-black">Christmas offer</p>
-        <div className="mt-1 flex flex-wrap items-center gap-2"><span className="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-sm font-extrabold tracking-wide text-blue-800">SASTASALE</span><button type="button" onClick={copyCoupon} className="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100">{couponCopied ? "Copied!" : "Copy code"}</button></div>
-        <p className="mt-2 text-xs text-slate-600">5% off when the server-verified basket subtotal is at least Rs.3,000.</p>
-        <div className="mt-3 flex gap-2">
-          <input aria-label="Coupon code" value={coupon} onChange={e => { setCoupon(e.target.value.toUpperCase()); setCouponApplied(false); setCouponMessage(""); }} placeholder="SASTASALE" className="min-w-0 flex-1 rounded-lg border bg-white px-3 py-2 text-sm" />
-          <button type="button" onClick={applyCoupon} className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-bold text-white">Apply</button>
-        </div>
-        {couponMessage && <p className="mt-2 text-xs font-semibold text-blue-800">{couponMessage}</p>}
-      </div>
       <p className="mt-5 text-xs leading-5 text-slate-500">The server recalculates every product price and coupon discount before creating your order. Displayed browser totals are estimates until confirmed.</p>
     </aside>
   </div>;
