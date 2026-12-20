@@ -14,7 +14,7 @@ export default function CartClient({ email }: { email: string }) {
   const { items, setQuantity, removeItem, clear } = useBasket();
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
-  const [method, setMethod] = useState<"sadapay" | "bank_transfer">("sadapay");
+  const [method, setMethod] = useState<"sadapay" | "bank_transfer" | "binance">("sadapay");
   const [reference, setReference] = useState("");
   const [receipt, setReceipt] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
@@ -147,13 +147,39 @@ export default function CartClient({ email }: { email: string }) {
           <label className="mt-4 block text-sm font-semibold">Account email<input readOnly value={email} className="mt-2 w-full rounded-xl border bg-slate-50 px-4 py-3 font-normal" /></label>
           <label className="mt-4 block text-sm font-semibold">WhatsApp number<input required type="tel" value={whatsapp} onChange={e => setWhatsapp(e.target.value)} placeholder="03XXXXXXXXX" className="mt-2 w-full rounded-xl border px-4 py-3 font-normal" /></label>
         </section>
-        <section className="rounded-3xl border border-slate-200 bg-white p-6">
-          <h2 className="text-xl font-black">Payment method</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <label className="flex items-center gap-2 rounded-xl border p-4"><input type="radio" checked={method === "sadapay"} onChange={() => setMethod("sadapay")} /> SadaPay</label>
-            <label className="flex items-center gap-2 rounded-xl border p-4"><input type="radio" checked={method === "bank_transfer"} onChange={() => setMethod("bank_transfer")} /> Bank Transfer</label>
+        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+          <div className="border-b border-slate-100 p-5">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-blue-700">Step 1 · Choose how to pay</p>
+            <h2 className="mt-2 text-2xl font-black">Select Payment Method</h2>
+            <p className="mt-1 text-sm text-slate-500">Select a method to view the account details.</p>
           </div>
-          <p className="mt-4 text-sm text-slate-600">Use the payment instructions shown in your SastaStore account/payment guide. Pay the discounted total shown in the order summary.</p>
+          <div className="grid gap-3 p-4 sm:grid-cols-3 sm:p-5">
+            {([
+              ["sadapay", "SadaPay", "Mobile wallet"],
+              ["bank_transfer", "UBL Bank", "Bank transfer"],
+              ["binance", "Binance Pay", "Crypto payment"],
+            ] as const).map(([value, label, hint]) => <label key={value} className={`relative flex min-h-20 cursor-pointer items-center gap-3 rounded-2xl border-2 p-4 ${method === value ? "border-blue-600 bg-blue-50" : "border-slate-200"}`}>
+              <input type="radio" name="basketPaymentMethod" checked={method === value} onChange={() => setMethod(value)} className="accent-blue-600" />
+              <span><strong className="block text-sm">{label}</strong><small className="text-slate-500">{hint}</small></span>
+              {method === value && <span className="absolute right-2 top-2 text-[9px] font-black text-blue-700">SELECTED</span>}
+            </label>)}
+          </div>
+          <div className="mx-4 mb-5 rounded-3xl border border-emerald-200 bg-[#f3fff8] p-4 sm:mx-5 sm:p-5">
+            <div className="rounded-2xl border border-emerald-200 bg-white p-4">
+              <p className="text-xs font-black uppercase tracking-wider text-slate-500">Exact amount to transfer</p>
+              <p className="mt-2 text-3xl font-black text-emerald-700">Rs. {money(total)} PKR</p>
+              <button type="button" onClick={() => navigator.clipboard.writeText(money(total))} className="mt-3 w-full rounded-xl bg-emerald-600 px-4 py-3 font-extrabold text-white">Copy Amount</button>
+            </div>
+            <div className="mt-3 rounded-2xl border border-slate-200 bg-white p-4">
+              <p className="text-xs font-black uppercase tracking-wider text-slate-500">Official account holder title</p>
+              <p className="mt-2 text-xl font-black">{method === "binance" ? "Scott Burchill" : "Shaloom Victor"}</p>
+              <span className="mt-2 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">✓ SastaStore payment account</span>
+            </div>
+            {method === "sadapay" && <div className="mt-3 rounded-2xl bg-slate-950 p-4 text-white"><p className="text-xs font-bold uppercase tracking-wider text-blue-200">SadaPay number</p><p className="mt-2 text-2xl font-black">03462195461</p><button type="button" onClick={() => navigator.clipboard.writeText("03462195461")} className="mt-3 rounded-lg border border-white/20 px-3 py-2 text-sm font-bold">Copy Number</button></div>}
+            {method === "bank_transfer" && <><div className="mt-3 rounded-2xl bg-slate-950 p-4 text-white"><p className="text-xs font-bold uppercase tracking-wider text-blue-200">UBL IBAN</p><p className="mt-2 break-all text-lg font-black">PK39UNIL0109000330140654</p><button type="button" onClick={() => navigator.clipboard.writeText("PK39UNIL0109000330140654")} className="mt-3 rounded-lg border border-white/20 px-3 py-2 text-sm font-bold">Copy IBAN</button></div><div className="mt-3 rounded-2xl border border-slate-200 bg-white p-4"><p className="text-xs font-bold uppercase tracking-wider text-slate-500">Account number</p><p className="mt-2 text-xl font-black">1936330140654</p><button type="button" onClick={() => navigator.clipboard.writeText("1936330140654")} className="mt-3 rounded-lg border px-3 py-2 text-sm font-bold">Copy Number</button></div></>}
+            {method === "binance" && <div className="mt-3 rounded-2xl bg-slate-950 p-4 text-white"><p className="text-xs font-bold uppercase tracking-wider text-blue-200">Binance Pay ID</p><p className="mt-2 text-2xl font-black">1083609522</p><button type="button" onClick={() => navigator.clipboard.writeText("1083609522")} className="mt-3 rounded-lg border border-white/20 px-3 py-2 text-sm font-bold">Copy Pay ID</button></div>}
+          </div>
+          <p className="px-5 pb-5 text-sm leading-6 text-slate-600">Transfer the exact total above. Then enter your transaction reference and upload your payment screenshot below.</p>
         </section>
         <section className="rounded-3xl border border-slate-200 bg-white p-6">
           <h2 className="text-xl font-black">Payment proof</h2>
