@@ -171,7 +171,6 @@ export default function CartClient({ email }: { email: string }) {
             <div className="rounded-2xl border border-emerald-200 bg-white p-4">
               <p className="text-xs font-black uppercase tracking-wider text-slate-500">Exact amount to transfer</p>
               <p className="mt-2 text-3xl font-black text-emerald-700">{transferAmountText}</p>
-              <button type="button" onClick={() => navigator.clipboard.writeText(method === "binance" ? (total / 276.31).toFixed(2) : money(total))} className="mt-3 w-full rounded-xl bg-emerald-600 px-4 py-3 font-extrabold text-white">Copy Amount</button>
             </div>
             <div className="mt-3 rounded-2xl border border-slate-200 bg-white p-4">
               <p className="text-xs font-black uppercase tracking-wider text-slate-500">Account holder title</p>
