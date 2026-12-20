@@ -242,15 +242,34 @@ export default async function HomePage() {
       <section className="border-y border-[#dce8df] bg-[#f6f8f6] py-14 sm:py-16">
         <Container>
           <div className="mx-auto max-w-2xl text-center"><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#267253]">Customer feedback</p><h2 className="mt-2 text-2xl font-black text-[#17372e] sm:text-3xl">What our customers say</h2><p className="mt-3 text-sm leading-7 text-[#64748b]">Feedback shared by SastaStore customers.</p></div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[["Ahmad","I purchased CapCut Pro for editing. Overall review is good—very smooth editing with all templates and effects unlocked. Worth the price!"],["John","I purchased ChatGPT Plus for research and daily work. Fast responses and everything works smoothly without any issues. Highly recommended."],["Zainab","Bought Canva Pro from here and received my access within minutes. All premium elements and brand kits are unlocked. Great service!"],["Usman","I got Google Gemini Pro for my coding and study tasks. Amazing value for money and customer support is very quick to respond."],["Sarah","Super reliable store for digital tools! I bought ChatGPT Plus and the activation process was completely hassle-free. Will definitely buy again."],["Bilal","Purchased CapCut Pro for my YouTube Shorts and Reels. Zero lag, no watermarks, and instant delivery. Best seller in town."],["Ayesha","I ordered Canva Pro and Gemini Pro together. Both are working perfectly for over a month now. Trusted platform for affordable subscriptions."],["Hamza","Got ChatGPT Plus for content writing and freelancing. It saved me a lot of time and the price is much better than buying directly."],["David","Smooth transaction and instant support on WhatsApp. I bought CapCut Pro for client video projects and everything works just as promised."],["Hina","Best place to get genuine digital tools at cheap rates. Very satisfied with my Gemini Pro subscription—no login errors or downtime."]].map(([name, review]) => (
-              <article key={name} className="flex h-full flex-col rounded-2xl border border-[#dce8df] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#267253] hover:shadow-md">
-                <div className="flex items-center justify-between gap-3"><h3 className="text-sm font-extrabold text-[#17372e]">{name}</h3><span aria-label="5 out of 5 stars" className="shrink-0 tracking-[.12em] text-amber-500">★★★★★</span></div>
-                <p className="mt-3 flex-1 text-sm leading-6 text-[#64748b]">“{review}”</p>
-                <p className="mt-4 text-[10px] font-bold uppercase tracking-wider text-[#267253]">Customer feedback</p>
-              </article>
-            ))}
+          <div className="reviews-marquee mt-8 overflow-hidden" aria-label="Customer reviews moving horizontally">
+            <div className="reviews-marquee-track flex w-max gap-4">
+              {[...Array(2)].flatMap(() => [["Ahmad","I purchased CapCut Pro for editing. Overall review is good—very smooth editing with all templates and effects unlocked. Worth the price!"],["John","I purchased ChatGPT Plus for research and daily work. Fast responses and everything works smoothly without any issues. Highly recommended."],["Zainab","Bought Canva Pro from here and received my access within minutes. All premium elements and brand kits are unlocked. Great service!"],["Usman","I got Google Gemini Pro for my coding and study tasks. Amazing value for money and customer support is very quick to respond."],["Sarah","Super reliable store for digital tools! I bought ChatGPT Plus and the activation process was completely hassle-free. Will definitely buy again."],["Bilal","Purchased CapCut Pro for my YouTube Shorts and Reels. Zero lag, no watermarks, and instant delivery. Best seller in town."],["Ayesha","I ordered Canva Pro and Gemini Pro together. Both are working perfectly for over a month now. Trusted platform for affordable subscriptions."],["Hamza","Got ChatGPT Plus for content writing and freelancing. It saved me a lot of time and the price is much better than buying directly."],["David","Smooth transaction and instant support on WhatsApp. I bought CapCut Pro for client video projects and everything works just as promised."],["Hina","Best place to get genuine digital tools at cheap rates. Very satisfied with my Gemini Pro subscription—no login errors or downtime."]]).map(([name, review], index) => (
+                <article key={name + index} className="flex min-h-[190px] w-[min(82vw,350px)] shrink-0 flex-col rounded-2xl border border-[#dce8df] bg-white p-5 shadow-sm sm:w-[350px]">
+                  <div className="flex items-center justify-between gap-3"><h3 className="text-sm font-extrabold text-[#17372e]">{name}</h3><span aria-label="5 out of 5 stars" className="shrink-0 tracking-[.12em] text-amber-500">★★★★★</span></div>
+                  <p className="mt-3 flex-1 text-sm leading-6 text-[#64748b]">“{review}”</p>
+                  <p className="mt-4 text-[10px] font-bold uppercase tracking-wider text-[#267253]">Customer feedback</p>
+                </article>
+              ))}
+            </div>
           </div>
+          <style>{`
+            @keyframes reviews-scroll {
+              from { transform: translateX(0); }
+              to { transform: translateX(-50%); }
+            }
+            .reviews-marquee-track {
+              animation: reviews-scroll 110s linear infinite;
+              will-change: transform;
+            }
+            .reviews-marquee:hover .reviews-marquee-track {
+              animation-play-state: paused;
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .reviews-marquee-track { animation: none; }
+              .reviews-marquee { overflow-x: auto; }
+            }
+          `}</style>
         </Container>
       </section>
       <section className="border-y border-[#dce8df] bg-white py-14 sm:py-16">
