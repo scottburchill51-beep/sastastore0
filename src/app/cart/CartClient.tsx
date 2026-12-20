@@ -28,9 +28,10 @@ export default function CartClient({ email }: { email: string }) {
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const discount = couponCode === "SASTA10" ? Math.round(subtotal * 0.10 * 100) / 100 : 0;
   const total = Math.max(0, subtotal - discount);
-  const transferAmountText = method === "binance"
-    ? "$" + (total / 276.31).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-    : "Rs. " + money(total) + " PKR";
+  const displayMoney = (value: number) => method === "binance"
+    ? "$" + (value / 276.31).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    : "Rs. " + money(value) + " PKR";
+  const transferAmountText = displayMoney(total);
 
   function applyCoupon() {
     const code = couponInput.trim().toUpperCase();
@@ -189,16 +190,16 @@ export default function CartClient({ email }: { email: string }) {
           <p className="mt-2 text-xs text-slate-500">JPG, PNG or WEBP · Maximum 5 MB</p>
         </section>
         {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</p>}
-        <button disabled={busy} className="w-full rounded-xl bg-blue-600 px-6 py-4 font-extrabold text-white disabled:opacity-50">{busy ? "Submitting basket..." : `Place order · Rs. ${money(total)}`}</button>
+        <button disabled={busy} className="w-full rounded-xl bg-blue-600 px-6 py-4 font-extrabold text-white disabled:opacity-50">{busy ? "Submitting basket..." : `Place order · ${displayMoney(total)}`}</button>
       </form>
     </div>
 
     <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-6 lg:sticky lg:top-24">
       <h2 className="text-xl font-black">Order summary</h2>
       <div className="mt-5 flex justify-between text-sm"><span>Subtotal</span><strong>Rs. {money(subtotal)}</strong></div>
-      {couponCode && <div className="mt-3 flex justify-between text-sm font-semibold text-emerald-700"><span>Promo Discount (SASTA10)</span><span>−Rs. {money(discount)}</span></div>}
+      {couponCode && <div className="mt-3 flex justify-between text-sm font-semibold text-emerald-700"><span>Promo Discount (SASTA10)</span><span>−{displayMoney(discount)}</span></div>}
       <div className="mt-3 flex justify-between text-sm text-slate-600"><span>Digital Delivery</span><strong className="text-emerald-700">FREE</strong></div>
-      <div className="mt-3 border-t pt-4 text-lg font-black flex justify-between"><span>Total Payable</span><span className="text-blue-700">Rs. {money(total)}</span></div>
+      <div className="mt-3 border-t pt-4 text-lg font-black flex justify-between"><span>Total Payable</span><span className="text-blue-700">{displayMoney(total)}</span></div>
       <p className="mt-5 text-xs leading-5 text-slate-500">The server recalculates every product price and coupon discount before creating your order. Displayed browser totals are estimates until confirmed.</p>
     </aside>
   </div>;
