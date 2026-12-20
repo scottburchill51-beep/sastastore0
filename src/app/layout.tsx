@@ -121,7 +121,7 @@ const structuredData = {
       },
       sameAs: [
         "https://www.facebook.com/share/1cbKHVxxJi/",
-        "https://whatsapp.com/channel/0029Vb7BXu2B4hdMiWIlwY1v",
+        "https://whatsapp.com/channel/0029Vb6WHM7CRs1sAGwmAQ3c",
       ],
     },
     {
