@@ -26,7 +26,7 @@ export async function POST(req:NextRequest){
  try{
   const b=await req.json();
   const name=String(b.customer_name||"").trim(),email=String(b.customer_email||"").trim().toLowerCase(),tool=String(b.tool_name||"").trim(),details=String(b.plan_details||"").trim(),whatsapp=String(b.whatsapp_number||"").trim().slice(0,40),payment=["stripe","non_stripe"].includes(b.preferred_payment_method)?b.preferred_payment_method:"";
-  if(name.length<2||name.length>100||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||!/^\\+?[0-9][0-9\\s()-]{7,24}$/.test(whatsapp)||tool.length<2||tool.length>120||details.length<3||details.length>2000||!payment)return NextResponse.json({error:"Please check all required fields."},{status:400});
+  if(name.length<2||name.length>100||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!/^\+?[0-9][0-9\s()-]{7,24}$/.test(whatsapp)||tool.length<2||tool.length>120||details.length<3||details.length>2000||!payment)return NextResponse.json({error:"Please check all required fields."},{status:400});
   const r=await backend("/rest/v1/custom_activation_requests?select=id",{method:"POST",body:JSON.stringify({customer_name:name,customer_email:email,whatsapp_number:whatsapp,tool_name:tool,plan_details:details,preferred_payment_method:payment}),headers:{Prefer:"return=minimal"}});
   if(!r.ok){console.error("Custom request insert",r.status,await r.text());return NextResponse.json({error:"Could not save request. Please try again."},{status:500});}
   await notifyRequest(name,email,whatsapp,tool,details,payment);
