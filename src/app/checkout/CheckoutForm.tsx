@@ -221,17 +221,12 @@ export default function CheckoutForm({
     quantity,
   );
 
-  const amountText = subtotal.toLocaleString("en-PK", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  });
-  const payableAmountText = payableAmount.toLocaleString("en-PK", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  });
-  const transferAmountText = method === "binance"
-    ? "$" + (payableAmount / 276.31).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-    : "Rs. " + payableAmountText + " PKR";
+  const displayMoney = (value: number) => method === "binance"
+    ? "$" + (value / 276.31).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    : "Rs. " + value.toLocaleString("en-PK", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " PKR";
+  const amountText = displayMoney(subtotal);
+  const payableAmountText = displayMoney(payableAmount);
+  const transferAmountText = payableAmountText;
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -513,7 +508,7 @@ export default function CheckoutForm({
         </div>
         <div className="mt-5 rounded-2xl bg-slate-950 px-6 py-5 text-white sm:mt-0 sm:min-w-56">
           <p className="text-xs font-bold uppercase tracking-wider text-blue-200">TOTAL TO PAY</p>
-          <p className="mt-1 text-3xl font-extrabold text-white">Rs. {payableAmountText}</p>
+          <p className="mt-1 text-3xl font-extrabold text-white">{payableAmountText}</p>
         </div>
       </div>
       <div className="grid items-start gap-7 lg:grid-cols-[1fr_340px]">
@@ -526,7 +521,7 @@ export default function CheckoutForm({
             <span className="min-w-8 text-center text-lg font-extrabold">{quantity}</span>
             <button type="button" aria-label="Increase quantity" disabled={quantity >= 10 || Boolean(order) || busy} onClick={() => setQuantity(value => Math.min(10, value + 1))} className="h-10 w-10 rounded-lg border border-slate-200 text-xl font-bold disabled:opacity-40">+</button>
           </div>
-          <p className="mt-3 text-sm font-semibold text-slate-700">{productName} · {planName} · Rs. {amount.toLocaleString("en-PK")} each</p>
+          <p className="mt-3 text-sm font-semibold text-slate-700">{productName} · {planName} · {displayMoney(amount)} each</p>
         </section>
 
         <section className="rounded-3xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
@@ -539,9 +534,9 @@ export default function CheckoutForm({
           {couponMessage && <p role="status" className={`mt-3 text-sm font-semibold ${couponCode ? "text-emerald-700" : "text-red-600"}`}>{couponMessage}</p>}
           {couponCode && <button type="button" onClick={() => { setCouponCode(""); setCouponMessage("Coupon removed."); }} className="mt-2 text-sm font-semibold text-blue-700 underline">Remove coupon</button>}
           <div className="mt-4 border-t border-slate-100 pt-4 text-sm">
-            <div className="flex justify-between"><span>Subtotal</span><strong>Rs. {amountText}</strong></div>
+            <div className="flex justify-between"><span>Subtotal</span><strong>{amountText}</strong></div>
             {couponCode && <div className="mt-2 flex justify-between font-semibold text-emerald-700"><span>Promo Discount (SASTA10)</span><span>−Rs. {discount.toLocaleString("en-PK", { maximumFractionDigits: 2 })}</span></div>}
-            <div className="mt-3 flex justify-between text-base font-black"><span>Total Payable</span><span className="text-blue-700">Rs. {payableAmountText}</span></div>
+            <div className="mt-3 flex justify-between text-base font-black"><span>Total Payable</span><span className="text-blue-700">{payableAmountText}</span></div>
           </div>
         </section>
 
@@ -772,7 +767,7 @@ export default function CheckoutForm({
           <div className="border-t border-slate-200 pt-5">
             <p className="text-sm font-semibold text-slate-500">Total Payable</p>
             <p className="mt-2 text-3xl font-extrabold text-blue-600">
-              PKR {payableAmountText}
+              {payableAmountText}
             </p>
             <p className="mt-2 text-xs text-slate-500">Pay this exact amount using your selected payment method.</p>
           </div>
