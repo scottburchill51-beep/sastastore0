@@ -439,7 +439,6 @@ export async function POST(request: NextRequest) {
           p_whatsapp_number: whatsappNumber.trim(),
           p_payment_method: paymentMethod,
           p_checkout_request_id: checkoutRequestId,
-          p_coupon_code: cleanCouponCode,
         }),
       }, token);
       if (!basketResponse.ok) {
@@ -555,6 +554,7 @@ export async function POST(request: NextRequest) {
           p_whatsapp_number: whatsappNumber.trim(),
           p_payment_method: paymentMethod,
           p_checkout_request_id: checkoutRequestId,
+          p_coupon_code: cleanCouponCode,
         }),
       },
       token,
