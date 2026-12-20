@@ -14,7 +14,7 @@ export const metadata = {
 export const dynamic = "force-dynamic";
 
 const whatsappChannelUrl =
-  "https://whatsapp.com/channel/0029Vb7BXu2B4hdMiWIlwY1v";
+  "https://whatsapp.com/channel/0029Vb6WHM7CRs1sAGwmAQ3c";
 
 const telegramUrl = "https://t.me/Techboyy0";
 
