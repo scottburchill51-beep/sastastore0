@@ -265,10 +265,8 @@ export default function CheckoutForm({
       return;
     }
 
-    if (reference.trim().length < 4) {
-      setError(
-        "Enter a valid payment transaction reference.",
-      );
+    if (reference.trim().length > 0 && reference.trim().length < 4) {
+      setError("Enter a valid transaction reference or leave it blank.");
       return;
     }
 
@@ -694,19 +692,17 @@ export default function CheckoutForm({
           <div className="mt-6 space-y-5">
             <label className="block">
               <span className="text-sm font-semibold">
-                Transaction ID / Reference
+                Transaction ID / Reference (Optional)
               </span>
 
               <input
-                required
-                minLength={4}
                 maxLength={120}
                 disabled={busy}
                 value={reference}
                 onChange={(e) =>
                   setReference(e.target.value)
                 }
-                placeholder="Enter payment transaction ID"
+                placeholder="Enter transaction ID if available (optional)"
                 className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500"
               />
             </label>
