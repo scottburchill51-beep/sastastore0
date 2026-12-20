@@ -184,6 +184,9 @@ export default function CheckoutForm({
   const [busy, setBusy] = useState(false);
   const [complete, setComplete] = useState(false);
   const [error, setError] = useState("");
+  const [couponInput, setCouponInput] = useState("");
+  const [couponCode, setCouponCode] = useState("");
+  const [couponMessage, setCouponMessage] = useState("");
 
   const [orderUncertain, setOrderUncertain] =
     useState(false);
@@ -191,9 +194,21 @@ export default function CheckoutForm({
   const submitLock = useRef(false);
   const requestIdRef = useRef<string | null>(null);
 
-  // Checkout uses the selected plan price with no coupon applied.
-  const couponCode = "";
-  const payableAmount = amount;
+  const discount = couponCode === "SASTA10"
+    ? Math.round(amount * 0.10 * 100) / 100
+    : 0;
+  const payableAmount = Math.max(0, amount - discount);
+
+  function applyCoupon() {
+    const code = couponInput.trim().toUpperCase();
+    if (code !== "SASTA10") {
+      setCouponCode("");
+      setCouponMessage("Invalid coupon code. Please check and try again.");
+      return;
+    }
+    setCouponCode(code);
+    setCouponMessage("SASTA10 applied — 10% discount added.");
+  }
 
   const storageKey = getCheckoutStorageKey(
     email,
@@ -495,6 +510,22 @@ export default function CheckoutForm({
       </div>
       <div className="grid items-start gap-7 lg:grid-cols-[1fr_340px]">
       <div className="space-y-7">
+        <section className="rounded-3xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
+          <h2 className="text-lg font-extrabold text-slate-950">Have a Coupon / Promo Code?</h2>
+          <p className="mt-1 text-sm text-slate-500">Enter SASTA10 to get 10% off this order.</p>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+            <input aria-label="Coupon code" value={couponInput} onChange={event => setCouponInput(event.target.value)} placeholder="Enter coupon code" className="min-w-0 flex-1 rounded-xl border border-slate-200 px-4 py-3 uppercase" />
+            <button type="button" onClick={applyCoupon} className="rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-700">Apply Coupon</button>
+          </div>
+          {couponMessage && <p role="status" className={`mt-3 text-sm font-semibold ${couponCode ? "text-emerald-700" : "text-red-600"}`}>{couponMessage}</p>}
+          {couponCode && <button type="button" onClick={() => { setCouponCode(""); setCouponMessage("Coupon removed."); }} className="mt-2 text-sm font-semibold text-blue-700 underline">Remove coupon</button>}
+          <div className="mt-4 border-t border-slate-100 pt-4 text-sm">
+            <div className="flex justify-between"><span>Subtotal</span><strong>Rs. {amountText}</strong></div>
+            {couponCode && <div className="mt-2 flex justify-between font-semibold text-emerald-700"><span>Promo Discount (SASTA10)</span><span>−Rs. {discount.toLocaleString("en-PK", { maximumFractionDigits: 2 })}</span></div>}
+            <div className="mt-3 flex justify-between text-base font-black"><span>Total Payable</span><span className="text-blue-700">Rs. {payableAmountText}</span></div>
+          </div>
+        </section>
+
         {/* Payment method */}
         <section className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm">
           <div className="border-b border-slate-100 px-5 py-5 sm:px-7">
