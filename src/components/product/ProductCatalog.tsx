@@ -223,7 +223,7 @@ export function ProductCatalog() {
   return (
     <>
       {/* SEARCH AND FILTER CONTROLS */}
-      <div className="mt-10 rounded-2xl border border-[#d5b866]/35 bg-[#173d30] p-4 text-white shadow-[0_18px_45px_rgba(0,0,0,.18)] sm:p-5">
+      <div className="mt-10 rounded-2xl border border-[#dce8df] bg-[#173d30] p-4 text-white sm:p-5 sm:p-5">
         <div className="grid gap-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           {/* SEARCH */}
           <div className="relative">
@@ -248,7 +248,7 @@ export function ProductCatalog() {
                 setSearch(event.target.value)
               }
               placeholder="Search subscriptions..."
-              className="h-12 w-full rounded-xl border border-[#d5b866]/35 bg-[#f8fbf8] pl-12 pr-4 text-sm text-[#17372e] outline-none transition focus:border-[#267253] focus:ring-2 focus:ring-emerald-100"
+              className="h-12 w-full rounded-xl border border-[#dce8df] bg-[#f8fbf8] pl-12 pr-4 text-sm text-[#17372e] outline-none transition focus:border-[#267253] focus:ring-2 focus:ring-emerald-100"
             />
           </div>
 
@@ -340,7 +340,7 @@ export function ProductCatalog() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="text-sm font-bold text-[#f5ce78] hover:underline"
+                className="text-sm font-bold text-white hover:underline"
               >
                 Clear Filters
               </button>
@@ -413,11 +413,11 @@ export function ProductCatalog() {
         !error &&
         filteredProducts.length === 0 && (
           <div className="mt-8 rounded-2xl border border-blue-100 bg-white px-6 py-16 text-center">
-            <h2 className="text-xl font-extrabold text-white">
+            <h2 className="text-xl font-extrabold text-slate-900">
               No Products Found
             </h2>
 
-            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#c0d5ca]">
+            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-600">
               {products.length === 0
                 ? "No subscriptions are currently listed."
                 : "Try another search term or clear your filters."}
