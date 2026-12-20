@@ -191,10 +191,10 @@ export default function ProductsPage() {
       {/* Customer Dashboard */}
       <section className="py-16">
         <Container>
-          <div className="rounded-3xl bg-gradient-to-r from-[#123b32] to-[#267253] p-8 text-white shadow-xl shadow-[#123b32]/15 sm:p-12">
+          <div className="rounded-3xl bg-gradient-to-r from-[#123b32] to-[#267253] p-8 text-white shadow-sm sm:p-12">
             <div className="flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-center">
               <div className="max-w-xl">
-                <p className="text-xs font-extrabold uppercase tracking-widest text-[#f5ce78]">
+                <p className="text-xs font-extrabold uppercase tracking-widest text-emerald-200">
                   SastaStore Customer Experience
                 </p>
 
