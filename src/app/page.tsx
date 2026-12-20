@@ -167,24 +167,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="border-y border-[#dce8df] bg-white py-14 sm:py-16">
-        <Container>
-          <div className="grid items-center gap-8 rounded-[1.5rem] border border-[#dce8df] bg-[#edf6f0] p-6 sm:p-10 lg:grid-cols-[1.1fr_.9fr]">
-            <div>
-              <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#267253]">Custom activation service</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight text-[#17372e] sm:text-4xl">Looking for a premium plan?</h2>
-              <p className="mt-4 max-w-xl text-sm leading-7 text-[#64748b]">Tell us which AI tool, app or subscription you need. Our team will review your request, confirm availability and send you a final quote before payment.</p>
-              <div className="mt-5 flex flex-wrap gap-3 text-xs font-semibold text-[#267253]"><span className="rounded-lg border border-[#dce8df] bg-white px-3 py-2">Starting from $15</span><span className="rounded-lg border border-[#dce8df] bg-white px-3 py-2">Custom plan requests</span><span className="rounded-lg border border-[#dce8df] bg-white px-3 py-2">Quote before payment</span></div>
-              <Link href="/custom-activation" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#267253] px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#1f5e43]">Request a plan <ArrowRight className="h-4 w-4" /></Link>
-            </div>
-            <div className="rounded-2xl border border-[#dce8df] bg-white p-5 shadow-sm sm:p-7">
-              <div className="flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-wider text-[#64748b]">Custom order</span><span className="rounded-full bg-[#edf6f0] px-3 py-1 text-xs font-bold text-[#267253]">Request a quote</span></div>
-              <div className="mt-6 space-y-4">{["Choose your tool or service","Tell us the plan you need","Receive your confirmed quote","Pay and track activation"].map((step,index)=><div key={step} className="flex items-center gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#edf6f0] text-xs font-black text-[#267253]">{index+1}</span><span className="text-sm font-semibold text-[#17372e]">{step}</span></div>)}</div>
-              <p className="mt-6 border-t border-[#e7eee8] pt-4 text-xs leading-5 text-[#64748b]">Stripe and non-Stripe payment options can be selected after the final quote is confirmed. Payment is not collected with this request.</p>
-            </div>
-          </div>
-        </Container>
-      </section>
+
 
       <section className="bg-[#f6f8f6] py-14 sm:py-16">
         <Container>
@@ -237,6 +220,39 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      <section className="border-y border-[#dce8df] bg-white py-14 sm:py-16">
+        <Container>
+          <div className="grid items-center gap-8 rounded-[1.5rem] border border-[#dce8df] bg-[#edf6f0] p-6 sm:p-10 lg:grid-cols-[1.1fr_.9fr]">
+            <div>
+              <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#267253]">Custom activation service</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-[#17372e] sm:text-4xl">Looking for a premium plan?</h2>
+              <p className="mt-4 max-w-xl text-sm leading-7 text-[#64748b]">Tell us which AI tool, app or subscription you need. Our team will review your request, confirm availability and send you a final quote before payment.</p>
+              <div className="mt-5 flex flex-wrap gap-3 text-xs font-semibold text-[#267253]"><span className="rounded-lg border border-[#dce8df] bg-white px-3 py-2">Starting from $15</span><span className="rounded-lg border border-[#dce8df] bg-white px-3 py-2">Custom plan requests</span><span className="rounded-lg border border-[#dce8df] bg-white px-3 py-2">Quote before payment</span></div>
+              <Link href="/custom-activation" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#267253] px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#1f5e43]">Request a plan <ArrowRight className="h-4 w-4" /></Link>
+            </div>
+            <div className="rounded-2xl border border-[#dce8df] bg-white p-5 shadow-sm sm:p-7">
+              <div className="flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-wider text-[#64748b]">Custom order</span><span className="rounded-full bg-[#edf6f0] px-3 py-1 text-xs font-bold text-[#267253]">Request a quote</span></div>
+              <div className="mt-6 space-y-4">{["Choose your tool or service","Tell us the plan you need","Receive your confirmed quote","Pay and track activation"].map((step,index)=><div key={step} className="flex items-center gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#edf6f0] text-xs font-black text-[#267253]">{index+1}</span><span className="text-sm font-semibold text-[#17372e]">{step}</span></div>)}</div>
+              <p className="mt-6 border-t border-[#e7eee8] pt-4 text-xs leading-5 text-[#64748b]">Stripe and non-Stripe payment options can be selected after the final quote is confirmed. Payment is not collected with this request.</p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-y border-[#dce8df] bg-[#f6f8f6] py-14 sm:py-16">
+        <Container>
+          <div className="mx-auto max-w-2xl text-center"><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#267253]">Customer feedback</p><h2 className="mt-2 text-2xl font-black text-[#17372e] sm:text-3xl">What our customers say</h2><p className="mt-3 text-sm leading-7 text-[#64748b]">Feedback shared by SastaStore customers.</p></div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[["Ahmad","I purchased CapCut Pro for editing. Overall review is good—very smooth editing with all templates and effects unlocked. Worth the price!"],["John","I purchased ChatGPT Plus for research and daily work. Fast responses and everything works smoothly without any issues. Highly recommended."],["Zainab","Bought Canva Pro from here and received my access within minutes. All premium elements and brand kits are unlocked. Great service!"],["Usman","I got Google Gemini Pro for my coding and study tasks. Amazing value for money and customer support is very quick to respond."],["Sarah","Super reliable store for digital tools! I bought ChatGPT Plus and the activation process was completely hassle-free. Will definitely buy again."],["Bilal","Purchased CapCut Pro for my YouTube Shorts and Reels. Zero lag, no watermarks, and instant delivery. Best seller in town."],["Ayesha","I ordered Canva Pro and Gemini Pro together. Both are working perfectly for over a month now. Trusted platform for affordable subscriptions."],["Hamza","Got ChatGPT Plus for content writing and freelancing. It saved me a lot of time and the price is much better than buying directly."],["David","Smooth transaction and instant support on WhatsApp. I bought CapCut Pro for client video projects and everything works just as promised."],["Hina","Best place to get genuine digital tools at cheap rates. Very satisfied with my Gemini Pro subscription—no login errors or downtime."]].map(([name, review]) => (
+              <article key={name} className="flex h-full flex-col rounded-2xl border border-[#dce8df] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#267253] hover:shadow-md">
+                <div className="flex items-center justify-between gap-3"><h3 className="text-sm font-extrabold text-[#17372e]">{name}</h3><span aria-label="5 out of 5 stars" className="shrink-0 tracking-[.12em] text-amber-500">★★★★★</span></div>
+                <p className="mt-3 flex-1 text-sm leading-6 text-[#64748b]">“{review}”</p>
+                <p className="mt-4 text-[10px] font-bold uppercase tracking-wider text-[#267253]">Customer feedback</p>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
       <section className="border-y border-[#dce8df] bg-white py-14 sm:py-16">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
