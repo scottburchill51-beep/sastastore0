@@ -212,7 +212,7 @@ export default function CheckoutForm({
   }
 
   async function copyAmount() {
-    const value = payableAmountText;
+    const value = transferAmountText;
     try {
       await navigator.clipboard.writeText(value);
     } catch {
@@ -243,6 +243,9 @@ export default function CheckoutForm({
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   });
+  const transferAmountText = method === "binance"
+    ? "$" + (payableAmount / 276.31).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    : "Rs. " + payableAmountText + " PKR";
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -586,7 +589,7 @@ export default function CheckoutForm({
             <div className="space-y-4 p-4 sm:p-6">
               <div className="rounded-2xl border border-emerald-200 bg-white p-5">
                 <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">Exact amount to transfer</p>
-                <p className="mt-2 text-3xl font-black tracking-tight text-emerald-700">Rs. {payableAmountText} PKR</p>
+                <p className="mt-2 text-3xl font-black tracking-tight text-emerald-700">{transferAmountText}</p>
                 <button type="button" onClick={copyAmount} className="mt-4 w-full rounded-xl bg-emerald-600 px-5 py-3 font-extrabold text-white shadow-sm transition hover:bg-emerald-700">{amountCopied ? "Amount Copied" : "Copy Amount"}</button>
               </div>
 
