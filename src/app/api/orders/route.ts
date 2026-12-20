@@ -439,6 +439,7 @@ export async function POST(request: NextRequest) {
           p_whatsapp_number: whatsappNumber.trim(),
           p_payment_method: paymentMethod,
           p_checkout_request_id: checkoutRequestId,
+          p_coupon_code: cleanCouponCode,
         }),
       }, token);
       if (!basketResponse.ok) {
@@ -474,6 +475,7 @@ export async function POST(request: NextRequest) {
       whatsappNumber,
       paymentMethod,
       checkoutRequestId,
+      couponCode,
     } = body;
 
     if (
@@ -516,6 +518,14 @@ export async function POST(request: NextRequest) {
       paymentMethod !== "binance"
     ) {
       return fail("Invalid payment method.");
+    }
+
+    if (couponCode !== undefined && typeof couponCode !== "string") {
+      return fail("Invalid coupon code.");
+    }
+    const cleanCouponCode = typeof couponCode === "string" ? couponCode.trim().toUpperCase() : "";
+    if (cleanCouponCode && cleanCouponCode !== "SASTA10") {
+      return fail("Coupon code is not valid.");
     }
 
     if (
