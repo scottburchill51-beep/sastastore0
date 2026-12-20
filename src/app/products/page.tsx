@@ -39,8 +39,6 @@ export default function ProductsPage() {
     <main className="min-h-screen flex-1 overflow-hidden bg-[#f6f8f6] text-[#17372e]">
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-[#dce8df] py-14 sm:py-20">
-        <div className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-sky-200/40 blur-3xl" />
-        <div className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-emerald-200/40 blur-3xl" />
 
         <Container>
           <div className="relative mx-auto max-w-4xl text-center">
@@ -67,7 +65,7 @@ export default function ProductsPage() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
                 href="#product-catalog"
-                className="rounded-xl bg-[#123b32] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-blue-200 transition hover:bg-[#1c5746]"
+                className="rounded-xl bg-[#123b32] px-7 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#1c5746]"
               >
                 Browse Products
               </a>
