@@ -66,7 +66,6 @@ export default async function CategoryPage({
     <main className="min-h-screen overflow-hidden bg-gradient-to-b from-[#EFF8FF] via-white to-[#ECFDF5] text-slate-900">
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-emerald-100 py-12 sm:py-16">
-        <div className="pointer-events-none absolute -left-20 top-0 h-56 w-56 rounded-full bg-emerald-200/40 blur-3xl" />
 
         <Container>
           <nav
@@ -97,7 +96,7 @@ export default async function CategoryPage({
           </nav>
 
           <div className="relative flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl border border-emerald-200 bg-white text-emerald-700 shadow-md shadow-emerald-100">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl border border-emerald-200 bg-white text-emerald-700">
               <CategoryIcon slug={category.slug} />
             </div>
 
@@ -150,7 +149,7 @@ export default async function CategoryPage({
       {/* Bottom CTA */}
       <section className="border-t border-emerald-100 bg-white/60 py-14">
         <Container>
-          <div className="rounded-3xl bg-gradient-to-r from-emerald-700 to-emerald-700 p-8 text-white shadow-lg shadow-emerald-100 sm:p-10">
+          <div className="rounded-3xl bg-emerald-700 p-8 text-white sm:p-10">
             <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
               <div>
                 <h2 className="text-2xl font-extrabold">
