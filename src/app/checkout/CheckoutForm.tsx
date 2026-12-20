@@ -541,9 +541,8 @@ export default function CheckoutForm({
               </div>
 
               <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Official account holder title</p>
+                <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Account holder title</p>
                 <p className="mt-2 text-xl font-extrabold text-slate-950">{accounts[method].holder}</p>
-                <span className="mt-3 inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">✓ SastaStore payment account</span>
               </div>
 
               {method === "sadapay" && (
