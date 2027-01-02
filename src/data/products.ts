@@ -285,9 +285,17 @@ export const products: Product[] = [
         id: "chatgpt-plus-monthly",
         name: "ChatGPT Plus Monthly",
         duration: "1 Month",
-        price: 2500,
+        price: 2700,
         warranty: "20 days",
         details: ["Email and password provided", "2FA key provided", "Personal email activation or ready-made account available"],
+      },
+      {
+        id: "chatgpt-plus-extension-30-days",
+        name: "ChatGPT Plus — 30 Days Extension Based",
+        duration: "1 Month",
+        price: 550,
+        warranty: "20 Days Replacement Warranty",
+        details: ["ChatGPT Plus — 30 Days Extension Access", "Validity: 30 Days", "Browser extension-based access for PC and mobile", "Digital activation key + browser extension", "1 key = 1 device", "PC support: Chrome, Edge and Brave", "Mobile support via Lemur Browser", "Codex works on web only, not in the ChatGPT app", "AI image generation, file upload, PDF and data analysis", "Live web search, Deep Research and Custom GPTs", "Portal: gptbypak.site", "Do not remove the extension or revoke the key; access cannot be restored or refunded"],
       },
       {
         id: "chatgpt-renewal",
@@ -419,6 +427,14 @@ export const products: Product[] = [
         price: 15000,
         warranty: "2 months",
         details: ["Manual delivery within 24 hours"],
+      },
+      {
+        id: "grok-premium-30-days",
+        name: "Grok Premium — 30 Days",
+        duration: "30 Days",
+        price: 3500,
+        warranty: "25 Days",
+        details: ["Grok Premium access for 30 days", "25 days warranty"],
       }
     ],
     features: [
