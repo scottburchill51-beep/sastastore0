@@ -9,7 +9,6 @@ const shopLinks = [
   { label: "All Products", href: "/products" },
   { label: "Browse Categories", href: "/categories" },
   { label: "Special Deals", href: "/deals" },
-  { label: "Free Course Library", href: "/courses" },
   { label: "Our Services", href: "/services" },
 ];
 const helpLinks = [
@@ -58,7 +57,7 @@ export function Footer() {
 
       <div className="border-b border-[#e3ece5] bg-[#e5efe6] py-3">
         <div className="sastastore-footer-marquee flex w-max items-center gap-8 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-[.18em] text-[#65776a]">
-          {[0, 1].map((copy) => <div key={copy} aria-hidden={copy === 1} className="flex items-center gap-8 pr-8"><span>AI tools</span><span className="text-[#267253]">✦</span><span>Creative software</span><span className="text-[#267253]">✦</span><span>Digital subscriptions</span><span className="text-[#267253]">✦</span><span>Productivity apps</span><span className="text-[#267253]">✦</span><span>Learning resources</span><span className="text-[#267253]">✦</span></div>)}
+          {[0, 1].map((copy) => <div key={copy} aria-hidden={copy === 1} className="flex items-center gap-8 pr-8"><span>AI tools</span><span className="text-[#267253]">✦</span><span>Creative software</span><span className="text-[#267253]">✦</span><span>Digital subscriptions</span><span className="text-[#267253]">✦</span><span>Productivity apps</span><span className="text-[#267253]">✦</span><span>Digital tools</span><span className="text-[#267253]">✦</span></div>)}
         </div>
       </div>
 
