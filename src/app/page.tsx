@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, BookOpen, CheckCircle2, ChevronRight, Headphones, MessageCircle, Send, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, BadgeCheck, CheckCircle2, ChevronRight, Headphones, MessageCircle, Send, ShieldCheck, Sparkles, Zap } from "lucide-react";
 
 import { BrandLogoMarquee } from "@/components/product/BrandLogoMarquee";
 import { ProductLogo } from "@/components/product/ProductLogo";
@@ -23,7 +23,6 @@ const categories = [
   { title: "AI & Automation", subtitle: "ChatGPT, Claude, AI assistants", icon: "✦", href: "/categories?category=ai-tools", count: "AI tools" },
   { title: "Design & Video", subtitle: "Canva, CapCut, Figma and more", icon: "◈", href: "/categories?category=design-creative", count: "Creative tools" },
   { title: "Work & Productivity", subtitle: "Writing, planning and workflow", icon: "▤", href: "/categories?category=productivity-business", count: "Work tools" },
-  { title: "Learning", subtitle: "Courses and skill development", icon: "⌘", href: "/courses", count: "Learning" },
 ];
 
 const benefits = [
@@ -57,7 +56,6 @@ export default async function HomePage() {
                 <span className="text-[#267253]">✦</span>
                 <span>Explore AI, design and productivity tools</span>
                 <span className="text-[#267253]">✦</span>
-                <span>Digital courses and learning resources</span>
                 <span className="text-[#267253]">✦</span>
               </div>
               <div aria-hidden="true" className="flex shrink-0 items-center gap-6 pr-6">
@@ -221,18 +219,6 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section className="bg-[#f6f8f6] py-14 sm:py-16">
-        <Container>
-          <div className="relative overflow-hidden rounded-[1.5rem] bg-[#edf6f0] px-6 py-9 text-[#17372e] sm:px-10 sm:py-12">
-            <div className="absolute -right-10 -top-20 h-64 w-64 rounded-full border border-[#dce8df]" />
-            <div className="absolute -right-1 -top-11 h-44 w-44 rounded-full border border-[#267253]/20" />
-            <div className="relative flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-center">
-              <div className="max-w-2xl"><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#267253]">SastaStore learning</p><h2 className="mt-3 text-2xl font-black sm:text-3xl">Your next skill starts here.</h2><p className="mt-3 text-sm leading-7 text-[#64748b]">Explore course listings in AI, design, marketing, freelancing and more. Review the details and ask our team about access.</p></div>
-              <Link href="/courses" className="button-shine inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#267253] px-6 py-3.5 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[#267253]">Explore Courses <BookOpen className="h-4 w-4" /></Link>
-            </div>
-          </div>
-        </Container>
-      </section>
 
       <section className="border-y border-[#dce8df] bg-white py-14 sm:py-16">
         <Container>
