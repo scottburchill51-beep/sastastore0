@@ -15,21 +15,6 @@ function visibleProducts(products: Product[]): Product[] {
 }
 
 export async function GET() {
-  // Preview must use the branch's prepared catalogue so stale shared
-  // database rows cannot hide newly added or updated plans. Production
-  // continues to use the database as its source of truth.
-  if (process.env.VERCEL_ENV === "preview") {
-    const products = visibleProducts(preparedProducts);
-    return NextResponse.json(
-      {
-        products,
-        count: products.length,
-        source: "prepared-preview",
-      },
-      { headers: { "Cache-Control": "no-store" } },
-    );
-  }
-
   try {
     const response = await backend(
       "/rest/v1/store_products?select=payload&order=created_at.desc",
@@ -78,7 +63,7 @@ export async function GET() {
       {
         products,
         count: products.length,
-        source: databaseProducts.length > 0 ? "database" : "prepared-preview",
+        source: databaseProducts.length > 0 ? "database" : "prepared-fallback",
       },
       {
         headers: { "Cache-Control": "no-store" },
